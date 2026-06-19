@@ -619,7 +619,7 @@ function generateDashboardReportPdf(pdf: PdfDocument, dashboard: DashboardData, 
   drawLineReportChart(pdf, 'Respuesta a alertas', dashboard.trend, [
     { key: 'tiempo_respuesta_alertas_min', label: 'Minutos', color: IBCS.highlight },
   ], 110, y, 90, 34, ' min');
-  y += 53;
+  y += 64;
   drawDependencyBars(pdf, dashboard, 10, y, 58);
   drawHorizontalBars(pdf, 'Resultado de admisiones', dashboard.admissionFunnel, 76, y, 58, IBCS.accent);
   drawHorizontalBars(pdf, 'Cobertura por obra social', dashboard.payerMix, 142, y, 58, IBCS.actual);
