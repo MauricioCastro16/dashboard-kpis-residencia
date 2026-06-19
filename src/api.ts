@@ -7,12 +7,21 @@ export async function apiRequest<T>(path: string, options?: RequestInit) {
     ...options,
   });
 
-  const payload = await response.json().catch(() => null) as T | { error?: string } | null;
+  const rawBody = await response.text();
+  let payload: T | { error?: string } | null = null;
+
+  if (rawBody) {
+    try {
+      payload = JSON.parse(rawBody) as T | { error?: string };
+    } catch {
+      payload = { error: rawBody };
+    }
+  }
 
   if (!response.ok) {
     const errorMessage =
       payload && typeof payload === 'object' && 'error' in payload ? payload.error : null;
-    throw new Error(errorMessage || `HTTP ${response.status}`);
+    throw new Error(errorMessage || rawBody || `HTTP ${response.status}`);
   }
 
   if (payload === null) {

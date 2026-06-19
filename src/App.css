@@ -35,13 +35,13 @@
 }
 
 .brand-logo {
-  width: clamp(96px, 12vw, 148px);
-  height: clamp(96px, 12vw, 148px);
+  width: clamp(92px, 10vw, 132px);
+  height: clamp(92px, 10vw, 132px);
   object-fit: contain;
-  padding: 10px;
-  border-radius: 28px;
-  background: #0b0d0c;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .eyebrow {
@@ -131,7 +131,6 @@ button:hover {
 .summary-tile span,
 .summary-tile small,
 .kpi-card p,
-.panel p,
 .dataset-menu span,
 .data-header p,
 .activity-list span,
@@ -705,11 +704,6 @@ th {
   text-transform: uppercase;
 }
 
-.powerbi-dashboard .panel p {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.72rem;
-}
-
 .powerbi-dashboard .chart-grid {
   grid-template-columns: 1.35fr 0.9fr 0.75fr 0.85fr;
 }
@@ -1017,7 +1011,6 @@ th {
 .powerbi-dashboard .summary-tile small,
 .powerbi-dashboard .kpi-card p,
 .powerbi-dashboard .kpi-card__head span,
-.powerbi-dashboard .panel p,
 .powerbi-dashboard .activity-list span,
 .powerbi-dashboard .activity-list small {
   color: #607872;

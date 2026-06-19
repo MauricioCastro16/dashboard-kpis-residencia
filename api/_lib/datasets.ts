@@ -15,6 +15,7 @@ type DatasetConfig = {
   table: string;
   idKey: string;
   orderBy: string;
+  limit?: number;
   columns: DatasetColumn[];
 };
 
@@ -39,6 +40,7 @@ const datasetConfigs = {
     table: 'registros_clinicos',
     idKey: 'id',
     orderBy: 'fecha DESC, hora DESC, id DESC',
+    limit: 120,
     columns: [
       { key: 'id', db: 'id', type: 'number', generated: true },
       { key: 'residente_id', db: 'residente_id', type: 'text' },
@@ -127,7 +129,7 @@ export type DatasetName = keyof typeof datasetConfigs;
 
 export const datasetNames = Object.keys(datasetConfigs) as DatasetName[];
 
-function getConfig(name: string | undefined) {
+function getConfig(name: string | undefined): DatasetConfig | null {
   if (!name || !(name in datasetConfigs)) {
     return null;
   }
@@ -136,7 +138,19 @@ function getConfig(name: string | undefined) {
 }
 
 function selectList(config: DatasetConfig) {
-  return config.columns.map((column) => `${column.db} AS "${column.key}"`).join(', ');
+  return config.columns
+    .map((column) => {
+      if (column.type === 'date') {
+        return `${column.db}::text AS "${column.key}"`;
+      }
+
+      if (column.generated) {
+        return `${column.db}::text AS "${column.key}"`;
+      }
+
+      return `${column.db} AS "${column.key}"`;
+    })
+    .join(', ');
 }
 
 function parseBody(request: VercelRequest) {
@@ -189,7 +203,7 @@ export async function handleDatasetCollection(request: VercelRequest, response: 
   try {
     if (request.method === 'GET') {
       const rows = await queryRows(
-        `SELECT ${selectList(config)} FROM ${config.table} ORDER BY ${config.orderBy} LIMIT 600`,
+        `SELECT ${selectList(config)} FROM ${config.table} ORDER BY ${config.orderBy} LIMIT ${config.limit ?? 600}`,
       );
       sendJson(response, 200, { name, idKey: config.idKey, columns: config.columns, rows });
       return;

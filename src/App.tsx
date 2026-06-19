@@ -250,10 +250,10 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
         </section>
 
         <section className="executive-strip">
-          <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años promedio`} />
-          <SummaryTile label="Alertas urgentes" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones EME`} />
-          <SummaryTile label="VGI completa" value={`${dashboard.summary.completitudVgiPct}%`} detail="Sobre admisiones aceptadas" />
-          <SummaryTile label="Satisfacción interna" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Uso de Nexup" />
+          <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años prom.`} />
+          <SummaryTile label="Alertas" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones`} />
+          <SummaryTile label="VGI" value={`${dashboard.summary.completitudVgiPct}%`} detail="Admisiones" />
+          <SummaryTile label="Satisfacción" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Equipo interno" />
         </section>
 
         <section className="kpi-grid">
@@ -274,7 +274,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
                 </span>
                 <small>{card.comparisonLabel}</small>
               </div>
-              <p>{card.targetLabel}</p>
+              <p>{card.targetLabel.replace('Meta ', '')}</p>
               <div className="target-line">
                 {card.target ? <progress max={Math.max(card.target, card.value)} value={Math.min(card.value, card.target)} /> : null}
               </div>
@@ -283,7 +283,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
         </section>
 
         <section className="chart-grid">
-          <Panel title="Evolución semanal de KPIs" subtitle="Registros, actividades y comunicación familiar">
+          <Panel title="Evolución semanal">
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -297,7 +297,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             </ResponsiveContainer>
           </Panel>
 
-          <Panel title="Respuesta a alertas" subtitle="Menos minutos es mejor">
+          <Panel title="Respuesta a alertas">
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <defs>
@@ -315,7 +315,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             </ResponsiveContainer>
           </Panel>
 
-          <Panel title="Distribución de dependencia" subtitle="Grupos A-D de residentes">
+          <Panel title="Perfil de dependencia">
             <ResponsiveContainer width="100%" height={184}>
               <PieChart>
                 <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
@@ -336,7 +336,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             </div>
           </Panel>
 
-          <Panel title="Admisiones por resultado" subtitle="Funnel comercial y operativo">
+          <Panel title="Resultado de admisiones">
             <ResponsiveContainer width="100%" height={196}>
               <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ top: 4, right: 8, bottom: 4, left: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -350,7 +350,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
         </section>
 
         <section className="bottom-grid">
-          <Panel title="Mix de obra social" subtitle="Base de residentes actual">
+          <Panel title="Cobertura por obra social">
             <ResponsiveContainer width="100%" height={196}>
               <BarChart data={dashboard.payerMix} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -362,7 +362,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             </ResponsiveContainer>
           </Panel>
 
-          <Panel title="Actividades recientes" subtitle="Participación y ejecución">
+          <Panel title="Actividades recientes">
             <div className="activity-list">
               {dashboard.activities.map((activity) => (
                 <div key={activity.id}>
@@ -405,13 +405,12 @@ function SummaryTile({ label, value, detail }: { label: string; value: number | 
   );
 }
 
-function Panel({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="panel">
       <header>
         <div>
           <h2>{title}</h2>
-          <p>{subtitle}</p>
         </div>
       </header>
       {children}

@@ -6,7 +6,10 @@ export function getRouteParam(value: string | string[] | undefined) {
 
 export function sendJson(response: VercelResponse, status: number, body: unknown) {
   response.setHeader('Content-Type', 'application/json');
-  response.status(status).json(body);
+  const json = JSON.stringify(body, (_key, value) =>
+    typeof value === 'bigint' ? value.toString() : value,
+  );
+  response.status(status).send(json);
 }
 
 export function handleOptions(request: VercelRequest, response: VercelResponse) {
