@@ -1357,6 +1357,16 @@ th {
   fill: #607872;
 }
 
+.pie-sector-label {
+  fill: #ffffff;
+  stroke: rgba(16, 47, 44, 0.56);
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-size: 0.72rem;
+  font-weight: 900;
+  pointer-events: none;
+}
+
 .chart-tooltip {
   display: grid;
   gap: 6px;
@@ -1393,10 +1403,10 @@ th {
 }
 
 .powerbi-dashboard.pdf-exporting {
-  width: 1500px;
+  width: 900px;
   max-width: none;
   margin: 0;
-  padding: 18px;
+  padding: 16px;
   background: #ffffff;
 }
 
@@ -1422,6 +1432,7 @@ th {
 }
 
 .pdf-exporting .cmi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1445,11 +1456,11 @@ th {
 }
 
 .pdf-exporting .dropdown-chart-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
 }
 
 .pdf-exporting .dropdown-bottom-grid {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
 }
 
 .pdf-exporting .chart-dropdown summary {
@@ -1590,7 +1601,7 @@ th {
   }
 
   @page {
-    size: A4 landscape;
+    size: A4 portrait;
     margin: 10mm;
   }
 
@@ -1637,7 +1648,7 @@ th {
   }
 
   .cmi-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
@@ -1659,12 +1670,12 @@ th {
   }
 
   .dropdown-chart-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 8px;
   }
 
   .dropdown-bottom-grid {
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns: 1fr;
     gap: 8px;
   }
 

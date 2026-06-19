@@ -33,6 +33,7 @@ const IBCS = {
 };
 const COLORS = [IBCS.actual, IBCS.comparison, IBCS.accent, IBCS.highlight, IBCS.positive];
 const ALL_FILTER = 'Todos';
+const RADIAN = Math.PI / 180;
 const MONTHS = [
   { value: '01', label: 'ene' },
   { value: '02', label: 'feb' },
@@ -174,6 +175,37 @@ function CleanChartTooltip({
         </span>
       ))}
     </div>
+  );
+}
+
+type DependencyPieLabelProps = {
+  cx?: number;
+  cy?: number;
+  midAngle?: number;
+  innerRadius?: number;
+  outerRadius?: number;
+  grupo?: string;
+  porcentaje?: number;
+};
+
+function DependencyPieLabel({
+  cx = 0,
+  cy = 0,
+  midAngle = 0,
+  innerRadius = 0,
+  outerRadius = 0,
+  grupo,
+  porcentaje,
+}: DependencyPieLabelProps) {
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.58;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+  return (
+    <text className="pie-sector-label" x={x} y={y} textAnchor="middle" dominantBaseline="central">
+      <tspan x={x} dy="-0.35em">Grupo {grupo}</tspan>
+      <tspan x={x} dy="1.15em">{porcentaje}%</tspan>
+    </text>
   );
 }
 
@@ -479,7 +511,7 @@ function App() {
         scale: 2,
         useCORS: true,
       });
-      const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
       const margin = 8;
@@ -801,9 +833,18 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
         </ChartDropdown>
 
         <ChartDropdown forceOpen={forceOpen} title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia.">
-          <ResponsiveContainer width="100%" height={184}>
+          <ResponsiveContainer width="100%" height={204}>
             <PieChart>
-              <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
+              <Pie
+                data={dashboard.distribution}
+                dataKey="cantidad"
+                nameKey="grupo"
+                innerRadius={36}
+                outerRadius={94}
+                paddingAngle={3}
+                label={DependencyPieLabel}
+                labelLine={false}
+              >
                 {dashboard.distribution.map((entry, index) => (
                   <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
                 ))}
@@ -811,14 +852,6 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
               <Tooltip formatter={(value, name) => [`${value} residentes`, `Grupo ${name}`]} />
             </PieChart>
           </ResponsiveContainer>
-          <div className="legend-list">
-            {dashboard.distribution.map((item, index) => (
-              <span key={item.grupo} title={item.descripcion}>
-                <i style={{ background: COLORS[index % COLORS.length] }} />
-                Grupo {item.grupo}: {item.porcentaje}%
-              </span>
-            ))}
-          </div>
         </ChartDropdown>
 
         <ChartDropdown forceOpen={forceOpen} title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
