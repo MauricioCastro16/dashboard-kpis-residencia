@@ -975,12 +975,37 @@ th {
 }
 
 .filter-group h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   color: #155a55;
   font-size: 0.78rem;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.info-hint {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: rgba(21, 90, 85, 0.1);
+  color: #155a55;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: help;
+}
+
+.summary-tile span,
+.panel h2,
+.editor-form label span {
+  display: inline-flex;
+  align-items: center;
 }
 
 .filter-options {
@@ -1166,6 +1191,18 @@ th {
 .powerbi-dashboard .activity-list div {
   border: 1px solid rgba(21, 90, 85, 0.1);
   background: #f8fbf3;
+}
+
+.empty-inline {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  margin: 0;
+  border: 1px dashed rgba(21, 90, 85, 0.18);
+  border-radius: 16px;
+  color: #607872;
+  font-weight: 800;
+  text-align: center;
 }
 
 .powerbi-dashboard .kpi-grid,

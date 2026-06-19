@@ -23,6 +23,21 @@ import laFabianaLogo from '../la-fabiana-logo.png';
 import pinguinosLogo from '../pinguinos-del-nordeste.png';
 
 const COLORS = ['#99C259', '#155A55', '#950346', '#E1B84E', '#6BAF92'];
+const ALL_FILTER = 'Todos';
+const MONTHS = [
+  { value: '01', label: 'ene' },
+  { value: '02', label: 'feb' },
+  { value: '03', label: 'mar' },
+  { value: '04', label: 'abr' },
+  { value: '05', label: 'may' },
+  { value: '06', label: 'jun' },
+  { value: '07', label: 'jul' },
+  { value: '08', label: 'ago' },
+  { value: '09', label: 'sep' },
+  { value: '10', label: 'oct' },
+  { value: '11', label: 'nov' },
+  { value: '12', label: 'dic' },
+];
 
 function formatNumber(value: number, unit = '') {
   return `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value)}${unit}`;
@@ -44,6 +59,28 @@ function trendClass(card: KpiCard) {
   if (card.isImprovement === false) return 'worse';
   if (card.changeDirection === 'flat') return 'stable';
   return 'neutral';
+}
+
+function uniqueSorted(values: string[]) {
+  return [...new Set(values.filter(Boolean))].sort();
+}
+
+function columnTooltip(column: DatasetColumn) {
+  const base = `${column.label}: campo ${column.type}`;
+
+  if (column.generated) {
+    return `${base}. Se genera automaticamente en la base y no se edita manualmente.`;
+  }
+
+  if (column.options?.length) {
+    return `${base}. Valores sugeridos: ${column.options.join(', ')}.`;
+  }
+
+  if (column.type === 'json') {
+    return `${base}. Debe cargarse como JSON valido.`;
+  }
+
+  return base;
 }
 
 function valueForInput(column: DatasetColumn, value: unknown) {
@@ -308,20 +345,50 @@ function App() {
 }
 
 function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null; loading: boolean }) {
+  const [selectedYear, setSelectedYear] = useState(ALL_FILTER);
+  const [selectedMonth, setSelectedMonth] = useState(ALL_FILTER);
+  const [selectedGroup, setSelectedGroup] = useState(ALL_FILTER);
+
   if (loading || !dashboard) {
     return <section className="empty-state">Cargando indicadores...</section>;
   }
 
+  const yearOptions = [ALL_FILTER, ...uniqueSorted(dashboard.trend.map((point) => point.semana.slice(0, 4)))];
+  const monthOptions = [
+    ALL_FILTER,
+    ...MONTHS.filter((month) =>
+      dashboard.trend.some((point) =>
+        (selectedYear === ALL_FILTER || point.semana.startsWith(selectedYear)) && point.semana.slice(5, 7) === month.value,
+      ),
+    ).map((month) => month.label),
+  ];
+  const selectedMonthValue = MONTHS.find((month) => month.label === selectedMonth)?.value;
+  const filteredTrend = dashboard.trend.filter((point) => {
+    const matchesYear = selectedYear === ALL_FILTER || point.semana.startsWith(selectedYear);
+    const matchesMonth = selectedMonth === ALL_FILTER || point.semana.slice(5, 7) === selectedMonthValue;
+    return matchesYear && matchesMonth;
+  });
+  const filteredDistribution =
+    selectedGroup === ALL_FILTER
+      ? dashboard.distribution
+      : dashboard.distribution.filter((item) => item.grupo === selectedGroup);
+  const filteredActivities = dashboard.activities.filter((activity) => {
+    const matchesYear = selectedYear === ALL_FILTER || activity.fecha.startsWith(selectedYear);
+    const matchesMonth = selectedMonth === ALL_FILTER || activity.fecha.slice(5, 7) === selectedMonthValue;
+    return matchesYear && matchesMonth;
+  });
+  const groupOptions = [ALL_FILTER, ...dashboard.distribution.map((item) => item.grupo)];
   const priorityCards = dashboard.cards
     .filter((card) => card.status !== 'Óptimo' || card.isImprovement === false)
     .slice(0, 3);
   const optimalCount = dashboard.cards.filter((card) => card.status === 'Óptimo').length;
   const healthScore = Math.round((optimalCount / dashboard.cards.length) * 100);
+  const filterSummary = `Filtros activos: año ${selectedYear}, mes ${selectedMonth}, grupo ${selectedGroup}.`;
 
   return (
     <section className="powerbi-dashboard">
       <div className="powerbi-main">
-        <section className="powerbi-titlebar">
+        <section className="powerbi-titlebar" title="Resumen ejecutivo del tablero y porcentaje de KPIs actualmente en estado óptimo.">
           <div>
             <span>Residencia para adultos mayores</span>
             <h2>Tablero ejecutivo de KPIs</h2>
@@ -333,19 +400,40 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
         </section>
 
         <section className="powerbi-filters" aria-label="Filtros visuales">
-          <FilterGroup title="Año" options={['2026', '2025']} checked="2026" />
-          <FilterGroup title="Mes" options={['ene', 'feb', 'mar', 'abr', 'may', 'jun']} checked="jun" />
-          <FilterGroup title="Grupo" options={['A', 'B', 'C', 'D']} checked="Todas" />
+          <FilterGroup
+            title="Año"
+            options={yearOptions}
+            checked={selectedYear}
+            tooltip="Filtra la evolución semanal y las actividades por año."
+            onChange={(value) => {
+              setSelectedYear(value);
+              setSelectedMonth(ALL_FILTER);
+            }}
+          />
+          <FilterGroup
+            title="Mes"
+            options={monthOptions}
+            checked={monthOptions.includes(selectedMonth) ? selectedMonth : ALL_FILTER}
+            tooltip="Filtra la evolución semanal y actividades por mes dentro del año elegido."
+            onChange={setSelectedMonth}
+          />
+          <FilterGroup
+            title="Grupo"
+            options={groupOptions}
+            checked={selectedGroup}
+            tooltip="Filtra el perfil de dependencia por grupo de residentes."
+            onChange={setSelectedGroup}
+          />
         </section>
 
         <section className="executive-strip">
-          <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años prom.`} />
-          <SummaryTile label="Alertas" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones`} />
-          <SummaryTile label="VGI" value={`${dashboard.summary.completitudVgiPct}%`} detail="Admisiones" />
-          <SummaryTile label="Satisfacción" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Equipo interno" />
+          <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años prom.`} tooltip="Cantidad total de residentes activos y edad promedio." />
+          <SummaryTile label="Alertas" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones`} tooltip="Novedades clínicas urgentes y derivaciones EME registradas." />
+          <SummaryTile label="VGI" value={`${dashboard.summary.completitudVgiPct}%`} detail="Admisiones" tooltip="Porcentaje de admisiones aceptadas con valoración geriátrica integral completa." />
+          <SummaryTile label="Satisfacción" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Equipo interno" tooltip="Satisfacción operativa del equipo interno con el sistema." />
         </section>
 
-        <section className="insight-strip" aria-label="Prioridades ejecutivas">
+        <section className="insight-strip" aria-label="Prioridades ejecutivas" title={filterSummary}>
           <strong>Prioridades</strong>
           {priorityCards.length ? (
             priorityCards.map((card) => (
@@ -361,16 +449,18 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 
         <section className="kpi-grid">
           {dashboard.cards.slice(0, 7).map((card) => (
-            <article className="kpi-card" key={card.id}>
+            <article className="kpi-card" key={card.id} title={card.description}>
               <div className="kpi-card__head">
                 <span>{card.section}</span>
-                <strong className={`status-pill ${statusClass(card.status)}`}>{card.status}</strong>
+                <strong className={`status-pill ${statusClass(card.status)}`} title={`Estado actual del KPI: ${card.status}`}>
+                  {card.status}
+                </strong>
               </div>
               <h2>{card.title}</h2>
               <div className="kpi-value">
                 {formatNumber(card.value, card.unit)}
               </div>
-              <div className={`trend-badge ${trendClass(card)}`}>
+              <div className={`trend-badge ${trendClass(card)}`} title={`Valor previo: ${card.previousValue ?? 'sin dato'}. ${card.description}`}>
                 <strong>{trendIcon(card)}</strong>
                 <span>
                   {card.delta !== null ? `${card.delta >= 0 ? '+' : ''}${formatNumber(card.delta, card.unit)}` : 'Sin histórico'}
@@ -386,43 +476,51 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
         </section>
 
         <section className="chart-grid">
-          <Panel title="Evolución semanal">
-            <ResponsiveContainer width="100%" height={220}>
-              <LineChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
-                <YAxis axisLine={false} tickLine={false} width={30} />
-                <Tooltip />
-                <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
-              </LineChart>
-            </ResponsiveContainer>
+          <Panel title="Evolución semanal" tooltip="Muestra la tendencia de completitud de registros, participación y comunicación familiar según los filtros de año y mes.">
+            {filteredTrend.length ? (
+              <ResponsiveContainer width="100%" height={220}>
+                <LineChart data={filteredTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
+                  <YAxis axisLine={false} tickLine={false} width={30} />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
+                  <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
+                  <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="empty-inline">Sin datos para los filtros seleccionados.</p>
+            )}
           </Panel>
 
-          <Panel title="Respuesta a alertas">
-            <ResponsiveContainer width="100%" height={220}>
-              <AreaChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-                <defs>
-                  <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
-                    <stop offset="95%" stopColor="#950346" stopOpacity={0.04} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
-                <YAxis axisLine={false} tickLine={false} width={30} />
-                <Tooltip />
-                <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
-              </AreaChart>
-            </ResponsiveContainer>
+          <Panel title="Respuesta a alertas" tooltip="Evolución del tiempo promedio de respuesta ante alertas urgentes; menor valor es mejor.">
+            {filteredTrend.length ? (
+              <ResponsiveContainer width="100%" height={220}>
+                <AreaChart data={filteredTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                  <defs>
+                    <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
+                      <stop offset="95%" stopColor="#950346" stopOpacity={0.04} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
+                  <YAxis axisLine={false} tickLine={false} width={30} />
+                  <Tooltip />
+                  <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="empty-inline">Sin datos para los filtros seleccionados.</p>
+            )}
           </Panel>
 
-          <Panel title="Perfil de dependencia">
+          <Panel title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia. El filtro de grupo permite aislar un segmento.">
             <ResponsiveContainer width="100%" height={184}>
               <PieChart>
-                <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
-                  {dashboard.distribution.map((entry, index) => (
+                <Pie data={filteredDistribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
+                  {filteredDistribution.map((entry, index) => (
                     <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
@@ -430,8 +528,8 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
               </PieChart>
             </ResponsiveContainer>
             <div className="legend-list">
-              {dashboard.distribution.map((item, index) => (
-                <span key={item.grupo}>
+              {filteredDistribution.map((item, index) => (
+                <span key={item.grupo} title={item.descripcion}>
                   <i style={{ background: COLORS[index % COLORS.length] }} />
                   Grupo {item.grupo}: {item.porcentaje}%
                 </span>
@@ -439,7 +537,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             </div>
           </Panel>
 
-          <Panel title="Resultado de admisiones">
+          <Panel title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
             <ResponsiveContainer width="100%" height={196}>
               <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ top: 4, right: 8, bottom: 4, left: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -453,7 +551,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
         </section>
 
         <section className="bottom-grid">
-          <Panel title="Cobertura por obra social">
+          <Panel title="Cobertura por obra social" tooltip="Cantidad de residentes por obra social o cobertura declarada.">
             <ResponsiveContainer width="100%" height={196}>
               <BarChart data={dashboard.payerMix} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -465,16 +563,16 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             </ResponsiveContainer>
           </Panel>
 
-          <Panel title="Actividades recientes">
+          <Panel title="Actividades recientes" tooltip="Últimas actividades registradas y su nivel de participación; responde a los filtros de año y mes.">
             <div className="activity-list">
-              {dashboard.activities.map((activity) => (
-                <div key={activity.id}>
+              {filteredActivities.length ? filteredActivities.map((activity) => (
+                <div key={activity.id} title={`${activity.participantes} de ${activity.residentes_habilitados} residentes habilitados participaron.`}>
                   <strong>{activity.nombre}</strong>
                   <span>{activity.fecha} · {activity.realizada ? 'Realizada' : 'Suspendida'}</span>
                   <progress max={100} value={activity.participacion_pct} />
                   <small>{activity.participantes}/{activity.residentes_habilitados} participantes · {activity.participacion_pct}%</small>
                 </div>
-              ))}
+              )) : <p className="empty-inline">Sin actividades para los filtros seleccionados.</p>}
             </div>
           </Panel>
         </section>
@@ -483,13 +581,35 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
   );
 }
 
-function FilterGroup({ title, options, checked }: { title: string; options: string[]; checked: string }) {
+function FilterGroup({
+  title,
+  options,
+  checked,
+  tooltip,
+  onChange,
+}: {
+  title: string;
+  options: string[];
+  checked: string;
+  tooltip: string;
+  onChange: (value: string) => void;
+}) {
   return (
-    <section className="filter-group">
-      <h3>{title}</h3>
+    <section className="filter-group" title={tooltip}>
+      <h3>
+        {title}
+        <InfoHint text={tooltip} />
+      </h3>
       <div className="filter-options">
         {options.map((option) => (
-          <button className={option === checked || checked === 'Todas' ? 'active' : ''} key={option} type="button">
+          <button
+            aria-pressed={option === checked}
+            className={option === checked ? 'active' : ''}
+            key={option}
+            onClick={() => onChange(option)}
+            title={`${title}: ${option}`}
+            type="button"
+          >
             {option}
           </button>
         ))}
@@ -498,26 +618,50 @@ function FilterGroup({ title, options, checked }: { title: string; options: stri
   );
 }
 
-function SummaryTile({ label, value, detail }: { label: string; value: number | string; detail: string }) {
+function SummaryTile({
+  label,
+  value,
+  detail,
+  tooltip,
+}: {
+  label: string;
+  value: number | string;
+  detail: string;
+  tooltip: string;
+}) {
   return (
-    <article className="summary-tile">
-      <span>{label}</span>
+    <article className="summary-tile" title={tooltip}>
+      <span>
+        {label}
+        <InfoHint text={tooltip} />
+      </span>
       <strong>{value}</strong>
       <small>{detail}</small>
     </article>
   );
 }
 
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+function Panel({ title, tooltip, children }: { title: string; tooltip: string; children: React.ReactNode }) {
   return (
-    <section className="panel">
+    <section className="panel" title={tooltip}>
       <header>
         <div>
-          <h2>{title}</h2>
+          <h2>
+            {title}
+            <InfoHint text={tooltip} />
+          </h2>
         </div>
       </header>
       {children}
     </section>
+  );
+}
+
+function InfoHint({ text }: { text: string }) {
+  return (
+    <span aria-label={text} className="info-hint" role="img" title={text}>
+      i
+    </span>
   );
 }
 
@@ -667,9 +811,15 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
         {message ? <p className="form-message">{message}</p> : null}
 
         <form className="editor-form" onSubmit={submit}>
-          {config.columns.filter((column) => !column.generated).map((column) => (
-            <label className={column.type === 'json' || column.key === 'observaciones' ? 'wide' : ''} key={column.key}>
-              <span>{column.label}</span>
+          {config.columns.filter((column) => !column.generated).map((column) => {
+            const tooltip = columnTooltip(column);
+
+            return (
+            <label className={column.type === 'json' || column.key === 'observaciones' ? 'wide' : ''} key={column.key} title={tooltip}>
+              <span>
+                {column.label}
+                <InfoHint text={tooltip} />
+              </span>
               <Field
                 column={column}
                 value={form[column.key]}
@@ -677,7 +827,8 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
                 disabled={Boolean(editingId && column.key === config.idKey)}
               />
             </label>
-          ))}
+            );
+          })}
           <div className="form-actions">
             <button type="submit">{editingId ? 'Guardar cambios' : 'Crear registro'}</button>
             {editingId ? <button type="button" className="ghost-button" onClick={() => { setEditingId(null); setForm(defaultForm(config)); }}>Cancelar</button> : null}
@@ -691,19 +842,25 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
             <table>
               <thead>
                 <tr>
-                  {config.columns.slice(0, 7).map((column) => <th key={column.key}>{column.label}</th>)}
-                  <th>Acciones</th>
+                  {config.columns.slice(0, 7).map((column) => (
+                    <th key={column.key} title={columnTooltip(column)}>
+                      {column.label}
+                    </th>
+                  ))}
+                  <th title="Editar o eliminar el registro seleccionado.">Acciones</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.slice(0, 120).map((row) => (
                   <tr key={String(row[config.idKey])}>
                     {config.columns.slice(0, 7).map((column) => (
-                      <td key={column.key}>{formatCell(row[column.key])}</td>
+                      <td key={column.key} title={`${columnTooltip(column)} Valor: ${formatCell(row[column.key])}`}>
+                        {formatCell(row[column.key])}
+                      </td>
                     ))}
                     <td className="row-actions">
-                      <button onClick={() => editRow(row)}>Editar</button>
-                      <button onClick={() => deleteRow(row)}>Eliminar</button>
+                      <button onClick={() => editRow(row)} title="Cargar este registro en el formulario para modificarlo.">Editar</button>
+                      <button onClick={() => deleteRow(row)} title="Eliminar este registro de la base de datos.">Eliminar</button>
                     </td>
                   </tr>
                 ))}
