@@ -378,6 +378,16 @@ progress::-webkit-progress-value {
   font-weight: 800;
 }
 
+.source-pill {
+  align-self: start;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(149, 3, 70, 0.1);
+  color: #950346;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
 .editor-form {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -634,6 +644,7 @@ th {
 }
 
 .powerbi-dashboard .executive-strip,
+.powerbi-dashboard .insight-strip,
 .powerbi-dashboard .kpi-grid,
 .powerbi-dashboard .chart-grid,
 .powerbi-dashboard .bottom-grid {
@@ -1002,9 +1013,59 @@ th {
 }
 
 .powerbi-dashboard .summary-tile,
+.powerbi-dashboard .insight-strip,
 .powerbi-dashboard .kpi-card,
 .powerbi-dashboard .panel {
   border-radius: 20px;
+}
+
+.insight-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(21, 90, 85, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 46px rgba(21, 90, 85, 0.08);
+}
+
+.insight-strip strong {
+  color: #155a55;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.insight-strip span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.insight-strip em {
+  margin-left: auto;
+  color: #607872;
+  font-size: 0.76rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.insight-strip .improved {
+  background: rgba(46, 160, 67, 0.14);
+  color: #1f7a34;
+}
+
+.insight-strip .worse {
+  background: rgba(149, 3, 70, 0.12);
+  color: #950346;
+}
+
+.insight-strip .stable,
+.insight-strip .neutral {
+  background: rgba(246, 179, 35, 0.18);
+  color: #98620b;
 }
 
 .powerbi-dashboard .summary-tile span,
@@ -1143,5 +1204,10 @@ th {
 
   .filter-group {
     grid-template-columns: 1fr;
+  }
+
+  .insight-strip em {
+    width: 100%;
+    margin-left: 0;
   }
 }

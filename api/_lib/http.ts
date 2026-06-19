@@ -9,7 +9,8 @@ export function sendJson(response: VercelResponse, status: number, body: unknown
   const json = JSON.stringify(body, (_key, value) =>
     typeof value === 'bigint' ? value.toString() : value,
   );
-  response.status(status).send(json);
+  response.statusCode = status;
+  response.end(json);
 }
 
 export function handleOptions(request: VercelRequest, response: VercelResponse) {

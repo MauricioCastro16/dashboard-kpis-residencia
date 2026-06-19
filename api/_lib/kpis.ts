@@ -102,7 +102,7 @@ function buildCard(
     previousValue: previousValue ?? null,
     changeDirection,
     isImprovement,
-    comparisonLabel: previousValue === undefined ? 'Sin periodo previo' : 'vs periodo anterior',
+    comparisonLabel: previousValue === undefined ? 'Sin histórico' : 'vs previo',
   };
 }
 

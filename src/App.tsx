@@ -125,14 +125,97 @@ function normalizePayload(config: DatasetConfig, form: Record<string, unknown>, 
   return payload;
 }
 
-async function fetchDatasetRows(datasetName: string) {
-  const data = await apiRequest<DatasetResponse>(`/api/datasets/${datasetName}`);
+type DatasetLoadResult = {
+  rows: DatasetRow[];
+  source: 'api' | 'seed';
+};
 
-  if (!data || !Array.isArray(data.rows)) {
-    throw new Error(`La API de ${datasetName} no devolvio una lista de datos valida.`);
+async function fetchDatasetRows(datasetName: string): Promise<DatasetLoadResult> {
+  try {
+    const data = await apiRequest<DatasetResponse>(`/api/datasets/${datasetName}`);
+
+    if (!data || !Array.isArray(data.rows)) {
+      throw new Error(`La API de ${datasetName} no devolvio una lista de datos valida.`);
+    }
+
+    return { rows: data.rows, source: 'api' };
+  } catch (error) {
+    const fallbackRows = await getSeedRows(datasetName);
+
+    if (fallbackRows.length) {
+      return { rows: fallbackRows, source: 'seed' };
+    }
+
+    throw error;
+  }
+}
+
+async function getSeedRows(datasetName: string): Promise<DatasetRow[]> {
+  if (datasetName === 'residentes') {
+    const residentesSeed = (await import('../Datos para el dashboard/residentes.json')).default;
+    return residentesSeed as DatasetRow[];
   }
 
-  return data.rows;
+  if (datasetName === 'registros_clinicos') {
+    const registrosClinicosSeed = (await import('../Datos para el dashboard/registros_clinicos.json')).default;
+    return (registrosClinicosSeed as DatasetRow[]).slice(0, 120).map((row, index) => ({
+      id: String(index + 1),
+      ...row,
+    }));
+  }
+
+  if (datasetName === 'admisiones') {
+    const admisionesSeed = (await import('../Datos para el dashboard/admisiones.json')).default;
+    return admisionesSeed as DatasetRow[];
+  }
+
+  if (datasetName === 'actividades_bienestar') {
+    const actividadesSeed = (await import('../Datos para el dashboard/actividades_bienestar.json')).default;
+    return actividadesSeed as DatasetRow[];
+  }
+
+  if (datasetName === 'reportes_familiares') {
+    const comunicacionSeed = (await import('../Datos para el dashboard/comunicacion_familiar.json')).default;
+    return (comunicacionSeed as { reportes_diarios: DatasetRow[] }).reportes_diarios;
+  }
+
+  if (datasetName === 'reuniones_familiares') {
+    const comunicacionSeed = (await import('../Datos para el dashboard/comunicacion_familiar.json')).default;
+    return (comunicacionSeed as { reuniones_mensuales: DatasetRow[] }).reuniones_mensuales;
+  }
+
+  if (datasetName === 'indicadores_operativos') {
+    const kpisSeed = (await import('../Datos para el dashboard/kpis.json')).default;
+    const kpis = kpisSeed as {
+      objetivo_1_integracion_tecnologica: Record<string, { valor: number }>;
+      objetivo_3_seguridad_clinica: Record<string, { valor: number }>;
+    };
+
+    return [
+      {
+        clave: 'tiempo_respuesta_alertas_min',
+        valor: kpis.objetivo_1_integracion_tecnologica.tiempo_respuesta_alertas_min.valor,
+        descripcion: 'Tiempo promedio de respuesta ante alertas clinicas urgentes',
+      },
+      {
+        clave: 'satisfaccion_usuario_interno_pct',
+        valor: kpis.objetivo_1_integracion_tecnologica.satisfaccion_usuario_interno_pct.valor,
+        descripcion: 'Satisfaccion del equipo interno con Nexup',
+      },
+      {
+        clave: 'discrepancias_facturacion_pct',
+        valor: kpis.objetivo_1_integracion_tecnologica.discrepancias_facturacion_pct.valor,
+        descripcion: 'Facturas con discrepancias Nexup-Aconpy',
+      },
+      {
+        clave: 'incidentes_medicacion',
+        valor: kpis.objetivo_3_seguridad_clinica.incidentes_medicacion.valor,
+        descripcion: 'Incidentes de medicacion registrados',
+      },
+    ];
+  }
+
+  return [];
 }
 
 function App() {
@@ -229,6 +312,12 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
     return <section className="empty-state">Cargando indicadores...</section>;
   }
 
+  const priorityCards = dashboard.cards
+    .filter((card) => card.status !== 'Óptimo' || card.isImprovement === false)
+    .slice(0, 3);
+  const optimalCount = dashboard.cards.filter((card) => card.status === 'Óptimo').length;
+  const healthScore = Math.round((optimalCount / dashboard.cards.length) * 100);
+
   return (
     <section className="powerbi-dashboard">
       <div className="powerbi-main">
@@ -238,8 +327,8 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             <h2>Tablero ejecutivo de KPIs</h2>
           </div>
           <div className="titlebar-meta">
-            <strong>{new Date(dashboard.generatedAt).toLocaleDateString('es-AR')}</strong>
-            <small>Actualización automática</small>
+            <strong>{healthScore}% saludable</strong>
+            <small>{new Date(dashboard.generatedAt).toLocaleDateString('es-AR')}</small>
           </div>
         </section>
 
@@ -254,6 +343,20 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           <SummaryTile label="Alertas" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones`} />
           <SummaryTile label="VGI" value={`${dashboard.summary.completitudVgiPct}%`} detail="Admisiones" />
           <SummaryTile label="Satisfacción" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Equipo interno" />
+        </section>
+
+        <section className="insight-strip" aria-label="Prioridades ejecutivas">
+          <strong>Prioridades</strong>
+          {priorityCards.length ? (
+            priorityCards.map((card) => (
+              <span className={trendClass(card)} key={card.id}>
+                {trendIcon(card)} {card.title}
+              </span>
+            ))
+          ) : (
+            <span className="improved">Indicadores bajo control</span>
+          )}
+          <em>Actual: 30 días · Admisiones: 90 días</em>
         </section>
 
         <section className="kpi-grid">
@@ -429,13 +532,16 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
+  const [dataSource, setDataSource] = useState<'api' | 'seed'>('api');
 
   const loadRows = async () => {
     setLoading(true);
     setMessage(null);
 
     try {
-      setRows(await fetchDatasetRows(config.name));
+      const result = await fetchDatasetRows(config.name);
+      setRows(result.rows);
+      setDataSource(result.source);
     } catch (requestError) {
       setMessage(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dataset.');
     } finally {
@@ -447,9 +553,10 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
     let cancelled = false;
 
     fetchDatasetRows(config.name)
-      .then((datasetRows) => {
+      .then((result) => {
         if (!cancelled) {
-          setRows(datasetRows);
+          setRows(result.rows);
+          setDataSource(result.source);
         }
       })
       .catch((requestError: unknown) => {
@@ -545,6 +652,7 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
             <h2>{config.label}</h2>
             <p>{config.description}</p>
           </div>
+          {dataSource === 'seed' ? <span className="source-pill">Respaldo local</span> : null}
           <button
             className="ghost-button"
             onClick={() => {
