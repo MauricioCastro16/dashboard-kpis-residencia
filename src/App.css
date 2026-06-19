@@ -921,7 +921,28 @@ th {
 
 .powerbi-dashboard {
   display: block;
+  position: relative;
   margin-top: 18px;
+}
+
+.powerbi-dashboard.is-updating {
+  pointer-events: none;
+}
+
+.updating-pill {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+  width: fit-content;
+  margin: 0 0 -38px auto;
+  padding: 9px 14px;
+  border: 1px solid rgba(21, 90, 85, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #155a55;
+  box-shadow: 0 14px 34px rgba(21, 90, 85, 0.14);
+  font-size: 0.78rem;
+  font-weight: 900;
 }
 
 .powerbi-main {
@@ -1207,6 +1228,52 @@ th {
   color: #607872;
   font-weight: 800;
   text-align: center;
+}
+
+.skeleton-dashboard {
+  pointer-events: none;
+}
+
+.skeleton-block,
+.skeleton-card,
+.skeleton-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 92px;
+  border: 1px solid rgba(21, 90, 85, 0.1);
+  background: #ffffff;
+  box-shadow: 0 18px 46px rgba(21, 90, 85, 0.08);
+}
+
+.skeleton-title {
+  min-height: 86px;
+  border-radius: 24px;
+}
+
+.skeleton-card {
+  min-height: 148px;
+}
+
+.skeleton-panel {
+  min-height: 250px;
+  border-radius: 20px;
+}
+
+.skeleton-block::after,
+.skeleton-card::after,
+.skeleton-panel::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(153, 194, 89, 0.16), transparent);
+  animation: skeleton-shimmer 1.2s infinite;
+  transform: translateX(-100%);
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .powerbi-dashboard .kpi-grid,

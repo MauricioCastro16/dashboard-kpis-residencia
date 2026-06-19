@@ -414,8 +414,8 @@ function DashboardView({
   loading: boolean;
   onFiltersChange: (filters: DashboardFilterState) => Promise<void>;
 }) {
-  if (loading || !dashboard) {
-    return <section className="empty-state">Cargando indicadores...</section>;
+  if (!dashboard) {
+    return <DashboardSkeleton />;
   }
 
   const yearOptions = [ALL_FILTER, '2025', '2026'];
@@ -432,7 +432,8 @@ function DashboardView({
   const filterSummary = `Filtros activos: año ${filters.year}, meses ${selectedMonthLabels.join(', ') || ALL_FILTER}, grupos ${filters.groups.join(', ') || ALL_FILTER}.`;
 
   return (
-    <section className="powerbi-dashboard">
+    <section className={`powerbi-dashboard ${loading ? 'is-updating' : ''}`} aria-busy={loading}>
+      {loading ? <div className="updating-pill">Actualizando tablero...</div> : null}
       <div className="powerbi-main">
         <section className="powerbi-titlebar" title="Resumen ejecutivo del tablero y porcentaje de KPIs actualmente en estado óptimo.">
           <div>
@@ -632,6 +633,41 @@ function DashboardView({
               )) : <p className="empty-inline">Sin actividades para los filtros seleccionados.</p>}
             </div>
           </Panel>
+        </section>
+      </div>
+    </section>
+  );
+}
+
+function DashboardSkeleton() {
+  return (
+    <section className="powerbi-dashboard skeleton-dashboard" aria-busy="true" aria-label="Cargando tablero">
+      <div className="powerbi-main">
+        <section className="powerbi-titlebar skeleton-block skeleton-title" />
+        <section className="powerbi-filters">
+          <div className="filter-group skeleton-block" />
+          <div className="filter-group skeleton-block" />
+          <div className="filter-group skeleton-block" />
+        </section>
+        <section className="executive-strip">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <article className="summary-tile skeleton-card" key={index} />
+          ))}
+        </section>
+        <section className="insight-strip skeleton-block" />
+        <section className="kpi-grid">
+          {Array.from({ length: 7 }).map((_, index) => (
+            <article className="kpi-card skeleton-card" key={index} />
+          ))}
+        </section>
+        <section className="chart-grid">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <section className="panel skeleton-panel" key={index} />
+          ))}
+        </section>
+        <section className="bottom-grid">
+          <section className="panel skeleton-panel" />
+          <section className="panel skeleton-panel" />
         </section>
       </div>
     </section>
