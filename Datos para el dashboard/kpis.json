@@ -15,8 +15,18 @@
       "estado": "Óptimo",
       "meta_optimo": 85
     },
+    "satisfaccion_usuario_interno_previo_pct": {
+      "valor": 87.6,
+      "estado": "Óptimo",
+      "meta_optimo": 85
+    },
     "discrepancias_facturacion_pct": {
       "valor": 7.2,
+      "estado": "Tolerable",
+      "meta_optimo": 5
+    },
+    "discrepancias_facturacion_previo_pct": {
+      "valor": 10.4,
       "estado": "Tolerable",
       "meta_optimo": 5
     }
@@ -81,6 +91,11 @@
     "satisfaccion_familiares_pct": {
       "valor": 91.2,
       "estado": "Óptimo",
+      "meta_optimo": 90
+    },
+    "satisfaccion_familiares_previo_pct": {
+      "valor": 86.9,
+      "estado": "Tolerable",
       "meta_optimo": 90
     }
   }

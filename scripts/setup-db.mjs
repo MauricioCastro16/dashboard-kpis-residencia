@@ -302,14 +302,29 @@ const indicadores = [
     'Satisfaccion del equipo interno con Nexup',
   ],
   [
+    'satisfaccion_usuario_interno_previo_pct',
+    kpis.objetivo_1_integracion_tecnologica.satisfaccion_usuario_interno_previo_pct.valor,
+    'Satisfaccion del equipo interno con Nexup en el semestre anterior',
+  ],
+  [
     'discrepancias_facturacion_pct',
     kpis.objetivo_1_integracion_tecnologica.discrepancias_facturacion_pct.valor,
     'Facturas con discrepancias Nexup-Aconpy',
   ],
   [
+    'discrepancias_facturacion_previo_pct',
+    kpis.objetivo_1_integracion_tecnologica.discrepancias_facturacion_previo_pct.valor,
+    'Facturas con discrepancias Nexup-Aconpy en el mes anterior',
+  ],
+  [
     'satisfaccion_familiares_pct',
     kpis.comunicacion_familiar.satisfaccion_familiares_pct.valor,
     'Encuestas familiares positivas sobre trazabilidad y claridad de informacion',
+  ],
+  [
+    'satisfaccion_familiares_previo_pct',
+    kpis.comunicacion_familiar.satisfaccion_familiares_previo_pct.valor,
+    'Encuestas familiares positivas sobre trazabilidad y claridad de informacion en el trimestre anterior',
   ],
   [
     'incidentes_medicacion',

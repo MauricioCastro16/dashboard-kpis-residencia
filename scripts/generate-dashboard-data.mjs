@@ -339,7 +339,9 @@ function buildKpis(series) {
       tasa_completitud_registros_pct: { valor: latest.completitud_registros_pct, estado: 'Tolerable', meta_optimo: 98 },
       tiempo_respuesta_alertas_min: { valor: latest.tiempo_respuesta_alertas_min, estado: 'Tolerable', meta_optimo: 15 },
       satisfaccion_usuario_interno_pct: { valor: 91.4, estado: 'Óptimo', meta_optimo: 85 },
+      satisfaccion_usuario_interno_previo_pct: { valor: 87.6, estado: 'Óptimo', meta_optimo: 85 },
       discrepancias_facturacion_pct: { valor: 7.2, estado: 'Tolerable', meta_optimo: 5 },
+      discrepancias_facturacion_previo_pct: { valor: 10.4, estado: 'Tolerable', meta_optimo: 5 },
     },
     objetivo_2_diversificacion_financiera: {
       tasa_conversion_admisiones_pct: { valor: 57.8, estado: 'Tolerable', meta_optimo: 60 },
@@ -359,6 +361,7 @@ function buildKpis(series) {
       cobertura_reporte_diario_pct: { valor: latest.cobertura_familiar_pct, estado: 'Tolerable', meta_optimo: 100 },
       asistencia_reuniones_mensuales_pct: { valor: 87.3, estado: 'Óptimo', meta_optimo: 80 },
       satisfaccion_familiares_pct: { valor: 91.2, estado: 'Óptimo', meta_optimo: 90 },
+      satisfaccion_familiares_previo_pct: { valor: 86.9, estado: 'Tolerable', meta_optimo: 90 },
     },
   };
 }

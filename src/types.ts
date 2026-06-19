@@ -41,8 +41,11 @@ export type DashboardData = {
     completitudVgiPct: number;
     asistenciaReunionesPct: number;
     discrepanciasFacturacionPct: number;
+    discrepanciasFacturacionPrevPct: number;
     satisfaccionFamiliaresPct: number;
+    satisfaccionFamiliaresPrevPct: number;
     satisfaccionUsuarioInternoPct: number;
+    satisfaccionUsuarioInternoPrevPct: number;
     incidentesMedicacion: number;
   };
   cards: KpiCard[];
