@@ -1034,18 +1034,26 @@ function DashboardView({
 
 function CmiSection({ items }: { items: CmiKpi[] }) {
   const [activeKpiId, setActiveKpiId] = useState<string | null>(null);
+  const [isClosingHistory, setIsClosingHistory] = useState(false);
   const activeKpi = items.find((item) => item.id === activeKpiId) ?? null;
   const visibleItems = activeKpi ? [activeKpi] : items;
+  const closeHistory = () => {
+    setIsClosingHistory(true);
+    window.setTimeout(() => {
+      setActiveKpiId(null);
+      setIsClosingHistory(false);
+    }, 220);
+  };
 
   return (
-    <section className={`cmi-section ${activeKpi ? 'is-expanded' : ''}`} aria-label="KPIs del Cuadro de Mando Integral">
+    <section className={`cmi-section ${activeKpi ? 'is-expanded' : ''} ${isClosingHistory ? 'is-closing' : ''}`} aria-label="KPIs del Cuadro de Mando Integral">
       <header>
         <div>
           <span>Cuadro de Mando Integral</span>
           <h2>{activeKpi ? 'Historial del indicador' : 'KPIs estratégicos'}</h2>
         </div>
         {activeKpi ? (
-          <button className="cmi-reset-button" onClick={() => setActiveKpiId(null)} type="button">
+          <button className="cmi-reset-button" onClick={closeHistory} type="button">
             Ver todos los KPIs
           </button>
         ) : null}
@@ -1063,11 +1071,15 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
               className={`cmi-card ${activeKpi ? 'is-expanded' : ''}`}
               key={item.indicator}
               onClick={() => {
-                if (!activeKpi) setActiveKpiId(item.id);
+                if (!activeKpi) {
+                  setIsClosingHistory(false);
+                  setActiveKpiId(item.id);
+                }
               }}
               onKeyDown={(event) => {
                 if (!activeKpi && (event.key === 'Enter' || event.key === ' ')) {
                   event.preventDefault();
+                  setIsClosingHistory(false);
                   setActiveKpiId(item.id);
                 }
               }}
@@ -1099,21 +1111,23 @@ function KpiHistoryPanel({ item }: { item: CmiKpi }) {
   const history = item.history.length
     ? item.history
     : makePeriodHistory(item.value, item.previousValue, recentPeriodLabels(item.frequency), item);
+  const values = history.map((point) => point.valor);
+  const minReference = Math.min(...values, item.optimal, item.tolerable);
+  const maxReference = Math.max(...values, item.optimal, item.tolerable);
+  const padding = Math.max((maxReference - minReference) * 0.18, item.unit === '%' ? 3 : 1);
+  const yDomain: [number, number] = [
+    Math.max(0, Math.floor((minReference - padding) * 10) / 10),
+    Math.ceil((maxReference + padding) * 10) / 10,
+  ];
 
   return (
     <div className="kpi-history">
-      <div className="kpi-history__meta">
-        <span>Frecuencia: {item.frequency}</span>
-        <span>{item.frequencyParameter}</span>
-        <span>Responsable: {item.responsible}</span>
-      </div>
-      <p className="kpi-history__formula">{item.formula}</p>
       <div className="kpi-history__chart">
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={history} margin={{ top: 14, right: 20, bottom: 4, left: -8 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis axisLine={false} dataKey="period" tickLine={false} />
-            <YAxis axisLine={false} tickLine={false} width={34} />
+            <YAxis axisLine={false} domain={yDomain} tickLine={false} width={34} />
             <Tooltip formatter={(value) => [`${value}${item.unit}`, 'Valor real']} />
             <ReferenceLine
               y={item.optimal}
@@ -1289,7 +1303,7 @@ function DependencyStackedBar({
             key={item.grupo}
             style={{
               '--segment-color': COLORS[index % COLORS.length],
-              width: `${item.porcentaje}%`,
+              '--segment-size': `${item.porcentaje}%`,
             } as React.CSSProperties}
             title={`Grupo ${item.grupo}: ${item.porcentaje}% · ${item.cantidad} residentes. ${item.descripcion}`}
           >
