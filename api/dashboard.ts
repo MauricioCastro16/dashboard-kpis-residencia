@@ -2,6 +2,15 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getDashboardData } from './_lib/kpis.js';
 import { handleError, handleOptions, sendJson } from './_lib/http.js';
 
+function firstParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function csvParam(value: string | string[] | undefined) {
+  const text = firstParam(value);
+  return text ? text.split(',').map((item) => item.trim()).filter(Boolean) : [];
+}
+
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   if (handleOptions(request, response)) {
     return;
@@ -13,7 +22,12 @@ export default async function handler(request: VercelRequest, response: VercelRe
   }
 
   try {
-    const dashboard = await getDashboardData();
+    const year = firstParam(request.query.year);
+    const dashboard = await getDashboardData({
+      year: year && /^\d{4}$/.test(year) ? year : undefined,
+      months: csvParam(request.query.months).filter((month) => /^(0[1-9]|1[0-2])$/.test(month)),
+      groups: csvParam(request.query.groups).filter((group) => /^[A-D]$/.test(group)),
+    });
     sendJson(response, 200, dashboard);
   } catch (error) {
     handleError(response, error);

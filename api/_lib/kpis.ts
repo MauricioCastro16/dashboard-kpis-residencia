@@ -32,6 +32,17 @@ type ActivityRow = {
   estados_animo: Record<string, unknown>;
 };
 
+type DashboardFilters = {
+  year?: string;
+  months?: string[];
+  groups?: string[];
+};
+
+type SqlFilter = {
+  clause: string;
+  params: unknown[];
+};
+
 function toNumber(value: unknown, fallback = 0) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
@@ -77,6 +88,48 @@ function toDateLabel(value: unknown) {
   return Number.isNaN(parsed.getTime()) ? text.slice(0, 10) : parsed.toISOString().slice(0, 10);
 }
 
+function dateFilter(column: string, filters: DashboardFilters, startIndex = 1): SqlFilter {
+  const clauses: string[] = [];
+  const params: unknown[] = [];
+
+  if (filters.year) {
+    params.push(Number(filters.year));
+    clauses.push(`EXTRACT(YEAR FROM ${column}) = $${startIndex + params.length - 1}`);
+  }
+
+  if (filters.months?.length) {
+    params.push(filters.months.map((month) => Number(month)));
+    clauses.push(`EXTRACT(MONTH FROM ${column}) = ANY($${startIndex + params.length - 1}::int[])`);
+  }
+
+  return { clause: clauses.length ? `WHERE ${clauses.join(' AND ')}` : '', params };
+}
+
+function groupFilter(column: string, filters: DashboardFilters, startIndex = 1): SqlFilter {
+  if (!filters.groups?.length) {
+    return { clause: '', params: [] };
+  }
+
+  return { clause: `WHERE ${column} = ANY($${startIndex}::text[])`, params: [filters.groups] };
+}
+
+function andFilter(filters: SqlFilter[]) {
+  const clauses: string[] = [];
+  const params: unknown[] = [];
+
+  for (const filter of filters) {
+    if (!filter.clause) {
+      params.push(...filter.params);
+      continue;
+    }
+
+    clauses.push(filter.clause.replace(/^WHERE\s+/i, ''));
+    params.push(...filter.params);
+  }
+
+  return { clause: clauses.length ? `WHERE ${clauses.join(' AND ')}` : '', params };
+}
+
 function buildCard(
   card: Omit<KpiCard, 'delta' | 'previousValue' | 'changeDirection' | 'isImprovement' | 'comparisonLabel'>,
   previousValue?: number,
@@ -106,7 +159,21 @@ function buildCard(
   };
 }
 
-export async function getDashboardData() {
+export async function getDashboardData(filters: DashboardFilters = {}) {
+  const residentFilter = groupFilter('grupo', filters);
+  const clinicalFilter = andFilter([
+    dateFilter('rc.fecha', filters),
+    groupFilter('r.grupo', filters, 1 + dateFilter('rc.fecha', filters).params.length),
+  ]);
+  const admissionFilter = andFilter([
+    dateFilter('fecha_consulta', filters),
+    groupFilter('grupo_asignado', filters, 1 + dateFilter('fecha_consulta', filters).params.length),
+  ]);
+  const activityFilter = dateFilter('fecha', filters);
+  const reportFilter = dateFilter('fecha', filters);
+  const meetingFilter = dateFilter('fecha', filters);
+  const seriesFilter = dateFilter('semana', filters);
+
   const [
     residentRows,
     groupRows,
@@ -123,16 +190,18 @@ export async function getDashboardData() {
     admissionPeriodRows,
     reportPeriodRows,
   ] = await Promise.all([
-    queryRows(`SELECT COUNT(*) AS total, AVG(edad) AS edad_promedio, AVG(dias_internado) AS dias_promedio FROM residentes`),
-    queryRows(`SELECT grupo, descripcion_grupo, COUNT(*) AS cantidad FROM residentes GROUP BY grupo, descripcion_grupo ORDER BY grupo`),
+    queryRows(`SELECT COUNT(*) AS total, AVG(edad) AS edad_promedio, AVG(dias_internado) AS dias_promedio FROM residentes ${residentFilter.clause}`, residentFilter.params),
+    queryRows(`SELECT grupo, descripcion_grupo, COUNT(*) AS cantidad FROM residentes ${residentFilter.clause} GROUP BY grupo, descripcion_grupo ORDER BY grupo`, residentFilter.params),
     queryRows(`
       SELECT
         COUNT(*) AS total,
         COUNT(*) FILTER (WHERE registro_completo) AS completos,
         COUNT(*) FILTER (WHERE novedad_urgente) AS alertas,
         COUNT(*) FILTER (WHERE derivacion_eme) AS derivaciones
-      FROM registros_clinicos
-    `),
+      FROM registros_clinicos rc
+      JOIN residentes r ON r.id = rc.residente_id
+      ${clinicalFilter.clause}
+    `, clinicalFilter.params),
     queryRows(`
       SELECT
         COUNT(*) AS total,
@@ -140,15 +209,17 @@ export async function getDashboardData() {
         AVG(dias_hasta_ingreso) FILTER (WHERE resultado = 'Aceptado' AND dias_hasta_ingreso IS NOT NULL) AS dias_promedio,
         COUNT(*) FILTER (WHERE resultado = 'Aceptado' AND vgi_completa) AS vgi_completas
       FROM admisiones
-    `),
-    queryRows(`SELECT AVG(cobertura_pct) AS cobertura_promedio FROM comunicacion_reportes_diarios`),
-    queryRows(`SELECT AVG(asistencia_pct) AS asistencia_promedio FROM comunicacion_reuniones_mensuales`),
+      ${admissionFilter.clause}
+    `, admissionFilter.params),
+    queryRows(`SELECT AVG(cobertura_pct) AS cobertura_promedio FROM comunicacion_reportes_diarios ${reportFilter.clause}`, reportFilter.params),
+    queryRows(`SELECT AVG(asistencia_pct) AS asistencia_promedio FROM comunicacion_reuniones_mensuales ${meetingFilter.clause}`, meetingFilter.params),
     queryRows(`SELECT clave, valor FROM indicadores_operativos`),
     queryRows(`
       SELECT id, nombre, fecha::text AS fecha, realizada, participantes, residentes_habilitados, participacion_pct, estados_animo
       FROM actividades_bienestar
+      ${activityFilter.clause}
       ORDER BY fecha DESC
-    `),
+    `, activityFilter.params),
     queryRows(`
       SELECT
         semana::text AS semana,
@@ -157,10 +228,11 @@ export async function getDashboardData() {
         cobertura_familiar_pct,
         tiempo_respuesta_alertas_min
       FROM serie_temporal_kpis
+      ${seriesFilter.clause}
       ORDER BY semana ASC
-    `),
-    queryRows(`SELECT resultado AS label, COUNT(*) AS value FROM admisiones GROUP BY resultado ORDER BY value DESC`),
-    queryRows(`SELECT obra_social AS label, COUNT(*) AS value FROM residentes GROUP BY obra_social ORDER BY value DESC`),
+    `, seriesFilter.params),
+    queryRows(`SELECT resultado AS label, COUNT(*) AS value FROM admisiones ${admissionFilter.clause} GROUP BY resultado ORDER BY value DESC`, admissionFilter.params),
+    queryRows(`SELECT obra_social AS label, COUNT(*) AS value FROM residentes ${residentFilter.clause} GROUP BY obra_social ORDER BY value DESC`, residentFilter.params),
     queryRows(`
       WITH bounds AS (
         SELECT MAX(fecha)::date AS max_fecha FROM registros_clinicos
@@ -269,6 +341,7 @@ export async function getDashboardData() {
   const actualReports = periodReports.get('actual') ?? {};
   const previousReports = periodReports.get('previo') ?? {};
   const seriesPrevious = trend.length >= 5 ? trend[trend.length - 5] : trend.length >= 2 ? trend[trend.length - 2] : undefined;
+  const hasActiveFilters = Boolean(filters.year || filters.months?.length || filters.groups?.length);
 
   const activityDates = activities
     .map((activity) => new Date(toDateLabel(activity.fecha)).getTime())
@@ -298,22 +371,35 @@ export async function getDashboardData() {
   };
 
   const previousValues = {
-    completitud_registros_pct: percent(toNumber(previousClinical.completos), toNumber(previousClinical.total)) || seriesPrevious?.completitud_registros_pct,
+    completitud_registros_pct: hasActiveFilters
+      ? seriesPrevious?.completitud_registros_pct
+      : percent(toNumber(previousClinical.completos), toNumber(previousClinical.total)) || seriesPrevious?.completitud_registros_pct,
     tiempo_respuesta_alertas_min: seriesPrevious?.tiempo_respuesta_alertas_min,
-    conversion_admisiones_pct: percent(toNumber(previousAdmissions.aceptadas), toNumber(previousAdmissions.total)),
-    tiempo_promedio_admision_dias: round(toNumber(previousAdmissions.dias_promedio)),
+    conversion_admisiones_pct: hasActiveFilters ? undefined : percent(toNumber(previousAdmissions.aceptadas), toNumber(previousAdmissions.total)),
+    tiempo_promedio_admision_dias: hasActiveFilters ? undefined : round(toNumber(previousAdmissions.dias_promedio)),
     participacion_actividades_pct: averageActivityParticipation(previousActivities) ?? seriesPrevious?.participacion_actividades_pct,
-    cobertura_familiar_pct: round(toNumber(previousReports.cobertura_promedio)) || seriesPrevious?.cobertura_familiar_pct,
+    cobertura_familiar_pct: hasActiveFilters
+      ? seriesPrevious?.cobertura_familiar_pct
+      : round(toNumber(previousReports.cobertura_promedio)) || seriesPrevious?.cobertura_familiar_pct,
     estado_animico_positivo_pct: positiveMoodPct(previousActivities),
   };
 
-  current.completitud_registros_pct = percent(toNumber(actualClinical.completos), toNumber(actualClinical.total)) || current.completitud_registros_pct;
-  current.participacion_actividades_pct =
-    averageActivityParticipation(actualActivities) ?? current.participacion_actividades_pct;
-  current.cobertura_familiar_pct = round(toNumber(actualReports.cobertura_promedio)) || current.cobertura_familiar_pct;
-  const currentAdmissionConversion = percent(toNumber(actualAdmissions.aceptadas), toNumber(actualAdmissions.total)) || percent(acceptedAdmissions, totalAdmissions);
-  const currentAdmissionDays = round(toNumber(actualAdmissions.dias_promedio)) || round(toNumber(admissions.dias_promedio));
-  const currentPositiveMood = positiveMoodPct(actualActivities) ?? percent(moodTotals.positive, moodTotals.total);
+  if (!hasActiveFilters) {
+    current.completitud_registros_pct = percent(toNumber(actualClinical.completos), toNumber(actualClinical.total)) || current.completitud_registros_pct;
+    current.participacion_actividades_pct =
+      averageActivityParticipation(actualActivities) ?? current.participacion_actividades_pct;
+    current.cobertura_familiar_pct = round(toNumber(actualReports.cobertura_promedio)) || current.cobertura_familiar_pct;
+  }
+
+  const currentAdmissionConversion = hasActiveFilters
+    ? percent(acceptedAdmissions, totalAdmissions)
+    : percent(toNumber(actualAdmissions.aceptadas), toNumber(actualAdmissions.total)) || percent(acceptedAdmissions, totalAdmissions);
+  const currentAdmissionDays = hasActiveFilters
+    ? round(toNumber(admissions.dias_promedio))
+    : round(toNumber(actualAdmissions.dias_promedio)) || round(toNumber(admissions.dias_promedio));
+  const currentPositiveMood = hasActiveFilters
+    ? percent(moodTotals.positive, moodTotals.total)
+    : positiveMoodPct(actualActivities) ?? percent(moodTotals.positive, moodTotals.total);
 
   if (trend.length) {
     trend[trend.length - 1] = {

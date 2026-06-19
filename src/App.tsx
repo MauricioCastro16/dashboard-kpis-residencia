@@ -39,8 +39,60 @@ const MONTHS = [
   { value: '12', label: 'dic' },
 ];
 
+type DashboardFilterState = {
+  year: string;
+  months: string[];
+  groups: string[];
+};
+
+const DEFAULT_DASHBOARD_FILTERS: DashboardFilterState = {
+  year: ALL_FILTER,
+  months: [],
+  groups: [],
+};
+
 function formatNumber(value: number, unit = '') {
   return `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value)}${unit}`;
+}
+
+function formatDateDisplay(value: unknown) {
+  const text = String(value ?? '');
+  const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+  if (match) {
+    return `${match[3]}-${match[2]}-${match[1]}`;
+  }
+
+  const parsed = new Date(text);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return text;
+  }
+
+  return new Intl.DateTimeFormat('es-AR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(parsed).replace(/\//g, '-');
+}
+
+function buildDashboardPath(filters: DashboardFilterState) {
+  const params = new URLSearchParams();
+
+  if (filters.year !== ALL_FILTER) {
+    params.set('year', filters.year);
+  }
+
+  if (filters.months.length) {
+    params.set('months', filters.months.join(','));
+  }
+
+  if (filters.groups.length) {
+    params.set('groups', filters.groups.join(','));
+  }
+
+  const query = params.toString();
+  return query ? `/api/dashboard?${query}` : '/api/dashboard';
 }
 
 function statusClass(status: KpiCard['status']) {
@@ -59,10 +111,6 @@ function trendClass(card: KpiCard) {
   if (card.isImprovement === false) return 'worse';
   if (card.changeDirection === 'flat') return 'stable';
   return 'neutral';
-}
-
-function uniqueSorted(values: string[]) {
-  return [...new Set(values.filter(Boolean))].sort();
 }
 
 function columnTooltip(column: DatasetColumn) {
@@ -258,15 +306,16 @@ async function getSeedRows(datasetName: string): Promise<DatasetRow[]> {
 function App() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'datos'>('dashboard');
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [dashboardFilters, setDashboardFilters] = useState<DashboardFilterState>(DEFAULT_DASHBOARD_FILTERS);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const loadDashboard = async () => {
+  const loadDashboard = async (filters = dashboardFilters) => {
     setLoading(true);
     setError(null);
 
     try {
-      setDashboard(await apiRequest<DashboardData>('/api/dashboard'));
+      setDashboard(await apiRequest<DashboardData>(buildDashboardPath(filters)));
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dashboard.');
     } finally {
@@ -277,7 +326,7 @@ function App() {
   useEffect(() => {
     let cancelled = false;
 
-    apiRequest<DashboardData>('/api/dashboard')
+    apiRequest<DashboardData>(buildDashboardPath(DEFAULT_DASHBOARD_FILTERS))
       .then((data) => {
         if (!cancelled) {
           setDashboard(data);
@@ -298,6 +347,11 @@ function App() {
       cancelled = true;
     };
   }, []);
+
+  const updateDashboardFilters = async (nextFilters: DashboardFilterState) => {
+    setDashboardFilters(nextFilters);
+    await loadDashboard(nextFilters);
+  };
 
   return (
     <main className="app-shell">
@@ -325,10 +379,15 @@ function App() {
           <h2>No se pudo conectar con Neon</h2>
           <p>{error}</p>
           <p>Configurá `DATABASE_URL` o `POSTGRES_URL` en `.env` y ejecutá `npm run db:setup`.</p>
-          <button onClick={loadDashboard}>Reintentar</button>
+          <button onClick={() => void loadDashboard()}>Reintentar</button>
         </section>
       ) : activeTab === 'dashboard' ? (
-        <DashboardView dashboard={dashboard} loading={loading} />
+        <DashboardView
+          dashboard={dashboard}
+          filters={dashboardFilters}
+          loading={loading}
+          onFiltersChange={updateDashboardFilters}
+        />
       ) : (
         <DataManager onChanged={loadDashboard} />
       )}
@@ -344,46 +403,33 @@ function App() {
   );
 }
 
-function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null; loading: boolean }) {
-  const [selectedYear, setSelectedYear] = useState(ALL_FILTER);
-  const [selectedMonth, setSelectedMonth] = useState(ALL_FILTER);
-  const [selectedGroup, setSelectedGroup] = useState(ALL_FILTER);
-
+function DashboardView({
+  dashboard,
+  filters,
+  loading,
+  onFiltersChange,
+}: {
+  dashboard: DashboardData | null;
+  filters: DashboardFilterState;
+  loading: boolean;
+  onFiltersChange: (filters: DashboardFilterState) => Promise<void>;
+}) {
   if (loading || !dashboard) {
     return <section className="empty-state">Cargando indicadores...</section>;
   }
 
-  const yearOptions = [ALL_FILTER, ...uniqueSorted(dashboard.trend.map((point) => point.semana.slice(0, 4)))];
-  const monthOptions = [
-    ALL_FILTER,
-    ...MONTHS.filter((month) =>
-      dashboard.trend.some((point) =>
-        (selectedYear === ALL_FILTER || point.semana.startsWith(selectedYear)) && point.semana.slice(5, 7) === month.value,
-      ),
-    ).map((month) => month.label),
-  ];
-  const selectedMonthValue = MONTHS.find((month) => month.label === selectedMonth)?.value;
-  const filteredTrend = dashboard.trend.filter((point) => {
-    const matchesYear = selectedYear === ALL_FILTER || point.semana.startsWith(selectedYear);
-    const matchesMonth = selectedMonth === ALL_FILTER || point.semana.slice(5, 7) === selectedMonthValue;
-    return matchesYear && matchesMonth;
-  });
-  const filteredDistribution =
-    selectedGroup === ALL_FILTER
-      ? dashboard.distribution
-      : dashboard.distribution.filter((item) => item.grupo === selectedGroup);
-  const filteredActivities = dashboard.activities.filter((activity) => {
-    const matchesYear = selectedYear === ALL_FILTER || activity.fecha.startsWith(selectedYear);
-    const matchesMonth = selectedMonth === ALL_FILTER || activity.fecha.slice(5, 7) === selectedMonthValue;
-    return matchesYear && matchesMonth;
-  });
-  const groupOptions = [ALL_FILTER, ...dashboard.distribution.map((item) => item.grupo)];
+  const yearOptions = [ALL_FILTER, '2025', '2026'];
+  const monthOptions = [ALL_FILTER, ...MONTHS.map((month) => month.label)];
+  const selectedMonthLabels = filters.months
+    .map((value) => MONTHS.find((month) => month.value === value)?.label)
+    .filter((value): value is string => Boolean(value));
+  const groupOptions = [ALL_FILTER, 'A', 'B', 'C', 'D'];
   const priorityCards = dashboard.cards
     .filter((card) => card.status !== 'Óptimo' || card.isImprovement === false)
     .slice(0, 3);
   const optimalCount = dashboard.cards.filter((card) => card.status === 'Óptimo').length;
   const healthScore = Math.round((optimalCount / dashboard.cards.length) * 100);
-  const filterSummary = `Filtros activos: año ${selectedYear}, mes ${selectedMonth}, grupo ${selectedGroup}.`;
+  const filterSummary = `Filtros activos: año ${filters.year}, meses ${selectedMonthLabels.join(', ') || ALL_FILTER}, grupos ${filters.groups.join(', ') || ALL_FILTER}.`;
 
   return (
     <section className="powerbi-dashboard">
@@ -395,7 +441,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           </div>
           <div className="titlebar-meta">
             <strong>{healthScore}% saludable</strong>
-            <small>{new Date(dashboard.generatedAt).toLocaleDateString('es-AR')}</small>
+            <small>{formatDateDisplay(dashboard.generatedAt)}</small>
           </div>
         </section>
 
@@ -403,26 +449,37 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           <FilterGroup
             title="Año"
             options={yearOptions}
-            checked={selectedYear}
-            tooltip="Filtra la evolución semanal y las actividades por año."
+            selected={[filters.year]}
+            tooltip="Filtra todo el tablero por año."
+            allowMultiple={false}
             onChange={(value) => {
-              setSelectedYear(value);
-              setSelectedMonth(ALL_FILTER);
+              void onFiltersChange({ ...filters, year: value[0] ?? ALL_FILTER });
             }}
           />
           <FilterGroup
             title="Mes"
             options={monthOptions}
-            checked={monthOptions.includes(selectedMonth) ? selectedMonth : ALL_FILTER}
-            tooltip="Filtra la evolución semanal y actividades por mes dentro del año elegido."
-            onChange={setSelectedMonth}
+            selected={selectedMonthLabels.length ? selectedMonthLabels : [ALL_FILTER]}
+            tooltip="Filtra todo el tablero por uno o varios meses."
+            allowMultiple
+            onChange={(values) => {
+              void onFiltersChange({
+                ...filters,
+                months: values
+                  .map((label) => MONTHS.find((month) => month.label === label)?.value)
+                  .filter((value): value is string => Boolean(value)),
+              });
+            }}
           />
           <FilterGroup
             title="Grupo"
             options={groupOptions}
-            checked={selectedGroup}
-            tooltip="Filtra el perfil de dependencia por grupo de residentes."
-            onChange={setSelectedGroup}
+            selected={filters.groups.length ? filters.groups : [ALL_FILTER]}
+            tooltip="Filtra todo el tablero por uno o varios grupos de residentes."
+            allowMultiple
+            onChange={(values) => {
+              void onFiltersChange({ ...filters, groups: values.filter((value) => value !== ALL_FILTER) });
+            }}
           />
         </section>
 
@@ -477,13 +534,13 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 
         <section className="chart-grid">
           <Panel title="Evolución semanal" tooltip="Muestra la tendencia de completitud de registros, participación y comunicación familiar según los filtros de año y mes.">
-            {filteredTrend.length ? (
+            {dashboard.trend.length ? (
               <ResponsiveContainer width="100%" height={220}>
-                <LineChart data={filteredTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                <LineChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
+                  <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                   <YAxis axisLine={false} tickLine={false} width={30} />
-                  <Tooltip />
+                  <Tooltip labelFormatter={formatDateDisplay} />
                   <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
                   <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
                   <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
@@ -495,9 +552,9 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           </Panel>
 
           <Panel title="Respuesta a alertas" tooltip="Evolución del tiempo promedio de respuesta ante alertas urgentes; menor valor es mejor.">
-            {filteredTrend.length ? (
+            {dashboard.trend.length ? (
               <ResponsiveContainer width="100%" height={220}>
-                <AreaChart data={filteredTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                <AreaChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                   <defs>
                     <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
                       <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
@@ -505,9 +562,9 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
+                  <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                   <YAxis axisLine={false} tickLine={false} width={30} />
-                  <Tooltip />
+                  <Tooltip labelFormatter={formatDateDisplay} />
                   <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
                 </AreaChart>
               </ResponsiveContainer>
@@ -519,8 +576,8 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           <Panel title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia. El filtro de grupo permite aislar un segmento.">
             <ResponsiveContainer width="100%" height={184}>
               <PieChart>
-                <Pie data={filteredDistribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
-                  {filteredDistribution.map((entry, index) => (
+                <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
+                  {dashboard.distribution.map((entry, index) => (
                     <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
@@ -528,7 +585,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
               </PieChart>
             </ResponsiveContainer>
             <div className="legend-list">
-              {filteredDistribution.map((item, index) => (
+              {dashboard.distribution.map((item, index) => (
                 <span key={item.grupo} title={item.descripcion}>
                   <i style={{ background: COLORS[index % COLORS.length] }} />
                   Grupo {item.grupo}: {item.porcentaje}%
@@ -565,10 +622,10 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 
           <Panel title="Actividades recientes" tooltip="Últimas actividades registradas y su nivel de participación; responde a los filtros de año y mes.">
             <div className="activity-list">
-              {filteredActivities.length ? filteredActivities.map((activity) => (
+              {dashboard.activities.length ? dashboard.activities.map((activity) => (
                 <div key={activity.id} title={`${activity.participantes} de ${activity.residentes_habilitados} residentes habilitados participaron.`}>
                   <strong>{activity.nombre}</strong>
-                  <span>{activity.fecha} · {activity.realizada ? 'Realizada' : 'Suspendida'}</span>
+                  <span>{formatDateDisplay(activity.fecha)} · {activity.realizada ? 'Realizada' : 'Suspendida'}</span>
                   <progress max={100} value={activity.participacion_pct} />
                   <small>{activity.participantes}/{activity.residentes_habilitados} participantes · {activity.participacion_pct}%</small>
                 </div>
@@ -584,16 +641,20 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 function FilterGroup({
   title,
   options,
-  checked,
+  selected,
   tooltip,
+  allowMultiple,
   onChange,
 }: {
   title: string;
   options: string[];
-  checked: string;
+  selected: string[];
   tooltip: string;
-  onChange: (value: string) => void;
+  allowMultiple?: boolean;
+  onChange: (value: string[]) => void;
 }) {
+  const activeValues = selected.length ? selected : [ALL_FILTER];
+
   return (
     <section className="filter-group" title={tooltip}>
       <h3>
@@ -603,10 +664,21 @@ function FilterGroup({
       <div className="filter-options">
         {options.map((option) => (
           <button
-            aria-pressed={option === checked}
-            className={option === checked ? 'active' : ''}
+            aria-pressed={activeValues.includes(option)}
+            className={activeValues.includes(option) ? 'active' : ''}
             key={option}
-            onClick={() => onChange(option)}
+            onClick={() => {
+              if (!allowMultiple || option === ALL_FILTER) {
+                onChange([option]);
+                return;
+              }
+
+              const withoutAll = activeValues.filter((value) => value !== ALL_FILTER);
+              const next = withoutAll.includes(option)
+                ? withoutAll.filter((value) => value !== option)
+                : [...withoutAll, option];
+              onChange(next.length ? next : [ALL_FILTER]);
+            }}
             title={`${title}: ${option}`}
             type="button"
           >
@@ -659,8 +731,8 @@ function Panel({ title, tooltip, children }: { title: string; tooltip: string; c
 
 function InfoHint({ text }: { text: string }) {
   return (
-    <span aria-label={text} className="info-hint" role="img" title={text}>
-      i
+    <span aria-label={text} className="info-hint" title={text}>
+      ?
     </span>
   );
 }
@@ -922,6 +994,10 @@ function Field({
 function formatCell(value: unknown) {
   if (typeof value === 'boolean') {
     return value ? 'Sí' : 'No';
+  }
+
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    return formatDateDisplay(value);
   }
 
   if (value && typeof value === 'object') {

@@ -987,18 +987,22 @@ th {
 }
 
 .info-hint {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
   width: 16px;
   height: 16px;
   margin-left: 6px;
   border-radius: 50%;
   background: rgba(21, 90, 85, 0.1);
   color: #155a55;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 900;
-  line-height: 1;
+  line-height: 16px;
   cursor: help;
+  text-align: center;
+  text-transform: none;
 }
 
 .summary-tile span,
