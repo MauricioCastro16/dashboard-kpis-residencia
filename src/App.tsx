@@ -138,6 +138,45 @@ function withLinearTrend<T extends Record<string, unknown>>(rows: T[], key: keyo
   }));
 }
 
+type ChartTooltipPayload = {
+  color?: string;
+  dataKey?: string | number;
+  name?: string | number;
+  value?: unknown;
+};
+
+function CleanChartTooltip({
+  active,
+  label,
+  payload,
+}: {
+  active?: boolean;
+  label?: unknown;
+  payload?: ChartTooltipPayload[];
+}) {
+  if (!active || !payload?.length) {
+    return null;
+  }
+
+  const visibleItems = payload.filter((item) => !String(item.dataKey ?? '').startsWith('tendencia_'));
+
+  if (!visibleItems.length) {
+    return null;
+  }
+
+  return (
+    <div className="chart-tooltip">
+      <strong>{formatDateDisplay(label)}</strong>
+      {visibleItems.map((item) => (
+        <span key={String(item.dataKey)}>
+          <i style={{ background: item.color }} />
+          {item.name}: {String(item.value)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function statusClass(status: KpiCard['status']) {
   return status.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -370,6 +409,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [printMode, setPrintMode] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
 
   const loadDashboard = async (filters = dashboardFilters) => {
     setLoading(true);
@@ -414,21 +454,59 @@ function App() {
     await loadDashboard(nextFilters);
   };
 
-  const printDashboard = () => {
+  const exportDashboardPdf = async () => {
+    if (exportingPdf) {
+      return;
+    }
+
+    setExportingPdf(true);
     setPrintMode(true);
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => window.print());
-    });
+
+    try {
+      await new Promise((resolve) => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
+      const target = document.querySelector<HTMLElement>('.powerbi-dashboard');
+
+      if (!target) {
+        throw new Error('No se encontró el dashboard para exportar.');
+      }
+
+      const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
+      const canvas = await html2canvas(target, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        useCORS: true,
+      });
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 8;
+      const imageWidth = pageWidth - margin * 2;
+      const imageHeight = (canvas.height * imageWidth) / canvas.width;
+      const image = canvas.toDataURL('image/png', 1);
+      let remainingHeight = imageHeight;
+      let y = margin;
+
+      pdf.addImage(image, 'PNG', margin, y, imageWidth, imageHeight);
+      remainingHeight -= pageHeight - margin * 2;
+
+      while (remainingHeight > 0) {
+        pdf.addPage();
+        y = margin - (imageHeight - remainingHeight);
+        pdf.addImage(image, 'PNG', margin, y, imageWidth, imageHeight);
+        remainingHeight -= pageHeight - margin * 2;
+      }
+
+      pdf.save(`dashboard-la-fabiana-${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'No se pudo generar el PDF.');
+    } finally {
+      setPrintMode(false);
+      setExportingPdf(false);
+    }
   };
-
-  useEffect(() => {
-    const closePrintMode = () => setPrintMode(false);
-    window.addEventListener('afterprint', closePrintMode);
-
-    return () => {
-      window.removeEventListener('afterprint', closePrintMode);
-    };
-  }, []);
 
   return (
     <main className="app-shell">
@@ -464,7 +542,8 @@ function App() {
           filters={dashboardFilters}
           loading={loading}
           onFiltersChange={updateDashboardFilters}
-          onPrint={printDashboard}
+          exportingPdf={exportingPdf}
+          onExportPdf={exportDashboardPdf}
           printMode={printMode}
         />
       ) : (
@@ -487,14 +566,16 @@ function DashboardView({
   filters,
   loading,
   onFiltersChange,
-  onPrint,
+  exportingPdf,
+  onExportPdf,
   printMode,
 }: {
   dashboard: DashboardData | null;
   filters: DashboardFilterState;
   loading: boolean;
   onFiltersChange: (filters: DashboardFilterState) => Promise<void>;
-  onPrint: () => void;
+  exportingPdf: boolean;
+  onExportPdf: () => void;
   printMode: boolean;
 }) {
   if (!dashboard) {
@@ -559,7 +640,7 @@ function DashboardView({
   ];
 
   return (
-    <section className={`powerbi-dashboard ${loading ? 'is-updating' : ''}`} aria-busy={loading}>
+    <section className={`powerbi-dashboard ${loading ? 'is-updating' : ''} ${printMode ? 'pdf-exporting' : ''}`} aria-busy={loading}>
       {loading ? <div className="updating-pill">Actualizando tablero...</div> : null}
       <div className="powerbi-main">
         <section className="powerbi-titlebar" title="Resumen ejecutivo del tablero y porcentaje de KPIs actualmente en estado óptimo.">
@@ -567,8 +648,8 @@ function DashboardView({
             <span>Residencia para adultos mayores</span>
             <h2>Tablero ejecutivo de KPIs</h2>
           </div>
-          <button className="print-button" onClick={onPrint} type="button">
-            Imprimir PDF
+          <button className="print-button" disabled={exportingPdf} onClick={onExportPdf} type="button">
+            {exportingPdf ? 'Generando PDF...' : 'Exportar PDF'}
           </button>
         </section>
 
@@ -661,7 +742,15 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
 }
 
 function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData; forceOpen: boolean }) {
-  const weeklyTrend = withLinearTrend(dashboard.trend, 'completitud_registros_pct', 'tendencia_completitud_registros_pct');
+  const weeklyTrend = withLinearTrend(
+    withLinearTrend(
+      withLinearTrend(dashboard.trend, 'completitud_registros_pct', 'tendencia_completitud_registros_pct'),
+      'participacion_actividades_pct',
+      'tendencia_participacion_actividades_pct',
+    ),
+    'cobertura_familiar_pct',
+    'tendencia_cobertura_familiar_pct',
+  );
   const alertTrend = withLinearTrend(dashboard.trend, 'tiempo_respuesta_alertas_min', 'tendencia_tiempo_respuesta_alertas_min');
 
   return (
@@ -674,11 +763,13 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
-                <Tooltip labelFormatter={formatDateDisplay} />
+                <Tooltip content={<CleanChartTooltip />} />
                 <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke={IBCS.actual} strokeWidth={3} dot={false} />
-                <Line type="linear" dataKey="tendencia_completitud_registros_pct" name="Tendencia registros %" stroke={IBCS.comparison} strokeDasharray="6 6" strokeWidth={2} dot={false} />
+                <Line type="linear" dataKey="tendencia_completitud_registros_pct" name="Tendencia registros %" stroke={IBCS.actual} strokeDasharray="6 6" strokeWidth={2.2} dot={false} />
                 <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke={IBCS.accent} strokeWidth={3} dot={false} />
+                <Line type="linear" dataKey="tendencia_participacion_actividades_pct" name="Tendencia participación %" stroke={IBCS.accent} strokeDasharray="6 6" strokeWidth={2.2} dot={false} />
                 <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke={IBCS.highlight} strokeWidth={3} dot={false} />
+                <Line type="linear" dataKey="tendencia_cobertura_familiar_pct" name="Tendencia cobertura %" stroke={IBCS.highlight} strokeDasharray="6 6" strokeWidth={2.2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -699,9 +790,9 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
-                <Tooltip labelFormatter={formatDateDisplay} />
+                <Tooltip content={<CleanChartTooltip />} />
                 <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke={IBCS.highlight} strokeWidth={3} fill="url(#alertGradient)" />
-                <Line type="linear" dataKey="tendencia_tiempo_respuesta_alertas_min" name="Tendencia minutos" stroke={IBCS.comparison} strokeDasharray="6 6" strokeWidth={2} dot={false} />
+                <Line type="linear" dataKey="tendencia_tiempo_respuesta_alertas_min" name="Tendencia minutos" stroke={IBCS.actual} strokeDasharray="6 6" strokeWidth={2.6} dot={false} />
               </AreaChart>
             </ResponsiveContainer>
           ) : (

@@ -7,6 +7,10 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
+          if (/node_modules[\\/](jspdf|html2canvas|canvg|dompurify|fflate|rgbcolor|svg-pathdata)/.test(id)) {
+            return 'pdf-export';
+          }
+
           if (id.includes('node_modules/recharts')) {
             return 'charts';
           }

@@ -1357,6 +1357,115 @@ th {
   fill: #607872;
 }
 
+.chart-tooltip {
+  display: grid;
+  gap: 6px;
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid rgba(21, 90, 85, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px rgba(21, 90, 85, 0.12);
+  color: #173f3a;
+  font-size: 0.78rem;
+}
+
+.chart-tooltip strong {
+  color: #155a55;
+}
+
+.chart-tooltip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+}
+
+.chart-tooltip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.print-button:disabled {
+  cursor: progress;
+  opacity: 0.74;
+}
+
+.powerbi-dashboard.pdf-exporting {
+  width: 1500px;
+  max-width: none;
+  margin: 0;
+  padding: 18px;
+  background: #ffffff;
+}
+
+.pdf-exporting .print-button,
+.pdf-exporting .powerbi-filters,
+.pdf-exporting .updating-pill {
+  display: none !important;
+}
+
+.pdf-exporting .powerbi-titlebar,
+.pdf-exporting .cmi-section,
+.pdf-exporting .chart-dropdown {
+  box-shadow: none;
+}
+
+.pdf-exporting .powerbi-titlebar {
+  padding: 18px 22px;
+  border-radius: 18px;
+}
+
+.pdf-exporting .cmi-section {
+  padding: 14px;
+}
+
+.pdf-exporting .cmi-grid {
+  gap: 10px;
+}
+
+.pdf-exporting .cmi-card {
+  min-height: 172px;
+  padding: 12px;
+}
+
+.pdf-exporting .cmi-card h3 {
+  font-size: 0.86rem;
+}
+
+.pdf-exporting .cmi-value {
+  font-size: 1.6rem;
+}
+
+.pdf-exporting .dashboard-dropdowns,
+.pdf-exporting .dropdown-chart-grid,
+.pdf-exporting .dropdown-bottom-grid {
+  gap: 10px;
+}
+
+.pdf-exporting .dropdown-chart-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pdf-exporting .dropdown-bottom-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pdf-exporting .chart-dropdown summary {
+  padding: 10px 12px;
+  font-size: 0.78rem;
+}
+
+.pdf-exporting .chart-dropdown summary::after,
+.pdf-exporting .chart-dropdown .info-hint {
+  display: none;
+}
+
+.pdf-exporting .chart-dropdown__content {
+  padding: 0 12px 12px;
+}
+
 .powerbi-dashboard .activity-list div {
   border: 1px solid rgba(21, 90, 85, 0.1);
   background: #f8fbf3;
