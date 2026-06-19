@@ -966,6 +966,14 @@ th {
   border-radius: 24px;
 }
 
+.print-button {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: #ffffff;
+  color: #155a55;
+  box-shadow: none;
+}
+
 .powerbi-titlebar span {
   color: #cfe7a6;
 }
@@ -1449,5 +1457,118 @@ th {
 @media (max-width: 640px) {
   .cmi-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .topbar,
+  .tabs,
+  .powerbi-filters,
+  .print-button,
+  .updating-pill,
+  .team-footer {
+    display: none !important;
+  }
+
+  .powerbi-dashboard {
+    margin-top: 0;
+  }
+
+  .powerbi-main {
+    display: grid;
+    gap: 10px;
+  }
+
+  .powerbi-titlebar,
+  .cmi-section,
+  .chart-dropdown {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .powerbi-titlebar {
+    padding: 12px 16px;
+  }
+
+  .cmi-section {
+    padding: 12px;
+  }
+
+  .cmi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cmi-card {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .cmi-card h3 {
+    font-size: 0.78rem;
+  }
+
+  .cmi-value {
+    font-size: 1.45rem;
+  }
+
+  .dashboard-dropdowns {
+    gap: 8px;
+  }
+
+  .dropdown-chart-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dropdown-bottom-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 8px;
+  }
+
+  .chart-dropdown {
+    border-radius: 12px;
+  }
+
+  .chart-dropdown summary {
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  .chart-dropdown summary::after,
+  .chart-dropdown .info-hint {
+    display: none;
+  }
+
+  .chart-dropdown__content {
+    display: block !important;
+    padding: 0 8px 8px;
+  }
+
+  .activity-list {
+    gap: 6px;
+  }
+
+  .activity-list div {
+    padding: 8px;
   }
 }

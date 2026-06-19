@@ -95,6 +95,32 @@ function buildDashboardPath(filters: DashboardFilterState) {
   return query ? `/api/dashboard?${query}` : '/api/dashboard';
 }
 
+function withLinearTrend<T extends Record<string, unknown>>(rows: T[], key: keyof T, trendKey: string) {
+  if (rows.length < 2) {
+    return rows.map((row) => ({ ...row, [trendKey]: row[key] }));
+  }
+
+  const points = rows.map((row, index) => ({ x: index, y: Number(row[key]) })).filter((point) => Number.isFinite(point.y));
+  const n = points.length;
+
+  if (n < 2) {
+    return rows.map((row) => ({ ...row, [trendKey]: row[key] }));
+  }
+
+  const sumX = points.reduce((sum, point) => sum + point.x, 0);
+  const sumY = points.reduce((sum, point) => sum + point.y, 0);
+  const sumXY = points.reduce((sum, point) => sum + point.x * point.y, 0);
+  const sumXX = points.reduce((sum, point) => sum + point.x * point.x, 0);
+  const denominator = n * sumXX - sumX * sumX;
+  const slope = denominator === 0 ? 0 : (n * sumXY - sumX * sumY) / denominator;
+  const intercept = (sumY - slope * sumX) / n;
+
+  return rows.map((row, index) => ({
+    ...row,
+    [trendKey]: Math.round((intercept + slope * index) * 10) / 10,
+  }));
+}
+
 function statusClass(status: KpiCard['status']) {
   return status.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -326,6 +352,7 @@ function App() {
   const [dashboardFilters, setDashboardFilters] = useState<DashboardFilterState>(DEFAULT_DASHBOARD_FILTERS);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [printMode, setPrintMode] = useState(false);
 
   const loadDashboard = async (filters = dashboardFilters) => {
     setLoading(true);
@@ -370,6 +397,22 @@ function App() {
     await loadDashboard(nextFilters);
   };
 
+  const printDashboard = () => {
+    setPrintMode(true);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => window.print());
+    });
+  };
+
+  useEffect(() => {
+    const closePrintMode = () => setPrintMode(false);
+    window.addEventListener('afterprint', closePrintMode);
+
+    return () => {
+      window.removeEventListener('afterprint', closePrintMode);
+    };
+  }, []);
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -404,6 +447,8 @@ function App() {
           filters={dashboardFilters}
           loading={loading}
           onFiltersChange={updateDashboardFilters}
+          onPrint={printDashboard}
+          printMode={printMode}
         />
       ) : (
         <DataManager onChanged={loadDashboard} />
@@ -425,11 +470,15 @@ function DashboardView({
   filters,
   loading,
   onFiltersChange,
+  onPrint,
+  printMode,
 }: {
   dashboard: DashboardData | null;
   filters: DashboardFilterState;
   loading: boolean;
   onFiltersChange: (filters: DashboardFilterState) => Promise<void>;
+  onPrint: () => void;
+  printMode: boolean;
 }) {
   if (!dashboard) {
     return <DashboardSkeleton />;
@@ -501,6 +550,9 @@ function DashboardView({
             <span>Residencia para adultos mayores</span>
             <h2>Tablero ejecutivo de KPIs</h2>
           </div>
+          <button className="print-button" onClick={onPrint} type="button">
+            Imprimir PDF
+          </button>
         </section>
 
         <section className="powerbi-filters" aria-label="Filtros visuales">
@@ -543,7 +595,7 @@ function DashboardView({
 
         <CmiSection items={cmiKpis} />
 
-        <DashboardDropdowns dashboard={dashboard} />
+        <DashboardDropdowns dashboard={dashboard} forceOpen={printMode} />
       </div>
     </section>
   );
@@ -587,19 +639,23 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
   );
 }
 
-function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
+function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData; forceOpen: boolean }) {
+  const weeklyTrend = withLinearTrend(dashboard.trend, 'completitud_registros_pct', 'tendencia_completitud_registros_pct');
+  const alertTrend = withLinearTrend(dashboard.trend, 'tiempo_respuesta_alertas_min', 'tendencia_tiempo_respuesta_alertas_min');
+
   return (
     <section className="dashboard-dropdowns" aria-label="Gráficos desplegables">
       <div className="chart-grid dropdown-chart-grid">
-        <ChartDropdown title="Evolución semanal" tooltip="Tendencia de completitud de registros, participación y cobertura familiar.">
+        <ChartDropdown forceOpen={forceOpen} title="Evolución semanal" tooltip="Tendencia de completitud de registros, participación y cobertura familiar.">
           {dashboard.trend.length ? (
             <ResponsiveContainer width="100%" height={220}>
-              <LineChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+              <LineChart data={weeklyTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip labelFormatter={formatDateDisplay} />
                 <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
+                <Line type="linear" dataKey="tendencia_completitud_registros_pct" name="Tendencia registros %" stroke="#155A55" strokeDasharray="6 6" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
                 <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
               </LineChart>
@@ -609,10 +665,10 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
           )}
         </ChartDropdown>
 
-        <ChartDropdown title="Respuesta a alertas" tooltip="Evolución del tiempo promedio de respuesta ante alertas urgentes.">
+        <ChartDropdown forceOpen={forceOpen} title="Respuesta a alertas" tooltip="Evolución del tiempo promedio de respuesta ante alertas urgentes.">
           {dashboard.trend.length ? (
             <ResponsiveContainer width="100%" height={220}>
-              <AreaChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+              <AreaChart data={alertTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <defs>
                   <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
                     <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
@@ -624,6 +680,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
                 <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip labelFormatter={formatDateDisplay} />
                 <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
+                <Line type="linear" dataKey="tendencia_tiempo_respuesta_alertas_min" name="Tendencia minutos" stroke="#155A55" strokeDasharray="6 6" strokeWidth={2} dot={false} />
               </AreaChart>
             </ResponsiveContainer>
           ) : (
@@ -631,7 +688,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
           )}
         </ChartDropdown>
 
-        <ChartDropdown title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia.">
+        <ChartDropdown forceOpen={forceOpen} title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia.">
           <ResponsiveContainer width="100%" height={184}>
             <PieChart>
               <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
@@ -652,7 +709,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
           </div>
         </ChartDropdown>
 
-        <ChartDropdown title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
+        <ChartDropdown forceOpen={forceOpen} title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
           <ResponsiveContainer width="100%" height={196}>
             <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ top: 4, right: 8, bottom: 4, left: 8 }}>
               <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -666,7 +723,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
       </div>
 
       <div className="bottom-grid dropdown-bottom-grid">
-        <ChartDropdown title="Cobertura por obra social" tooltip="Cantidad de residentes por obra social o cobertura declarada.">
+        <ChartDropdown forceOpen={forceOpen} title="Cobertura por obra social" tooltip="Cantidad de residentes por obra social o cobertura declarada.">
           <ResponsiveContainer width="100%" height={196}>
             <BarChart data={dashboard.payerMix} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -678,7 +735,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
           </ResponsiveContainer>
         </ChartDropdown>
 
-        <ChartDropdown title="Actividades recientes" tooltip="Últimas actividades registradas y su nivel de participación.">
+        <ChartDropdown forceOpen={forceOpen} title="Actividades recientes" tooltip="Últimas actividades registradas y su nivel de participación.">
           <div className="activity-list">
             {dashboard.activities.length ? dashboard.activities.map((activity) => (
               <div key={activity.id} title={`${activity.participantes} de ${activity.residentes_habilitados} residentes habilitados participaron.`}>
@@ -696,16 +753,18 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
 }
 
 function ChartDropdown({
+  forceOpen,
   title,
   tooltip,
   children,
 }: {
+  forceOpen: boolean;
   title: string;
   tooltip: string;
   children: React.ReactNode;
 }) {
   return (
-    <details className="chart-dropdown">
+    <details className="chart-dropdown" open={forceOpen || undefined}>
       <summary title={tooltip}>
         <span>{title}</span>
         <InfoHint text={tooltip} />
