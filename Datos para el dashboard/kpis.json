@@ -6,7 +6,7 @@
       "meta_optimo": 98
     },
     "tiempo_respuesta_alertas_min": {
-      "valor": 13.1,
+      "valor": 13,
       "estado": "Tolerable",
       "meta_optimo": 15
     },
@@ -69,7 +69,7 @@
   },
   "comunicacion_familiar": {
     "cobertura_reporte_diario_pct": {
-      "valor": 96.2,
+      "valor": 98.1,
       "estado": "Tolerable",
       "meta_optimo": 100
     },
@@ -77,6 +77,11 @@
       "valor": 87.3,
       "estado": "Óptimo",
       "meta_optimo": 80
+    },
+    "satisfaccion_familiares_pct": {
+      "valor": 91.2,
+      "estado": "Óptimo",
+      "meta_optimo": 90
     }
   }
 }

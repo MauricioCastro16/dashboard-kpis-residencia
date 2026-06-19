@@ -1,737 +1,737 @@
 [
   {
     "semana": "2025-01-01",
-    "completitud_registros_pct": 90.2,
-    "participacion_actividades_pct": 59.4,
-    "cobertura_familiar_pct": 90.4,
-    "tiempo_respuesta_alertas_min": 24.2
+    "completitud_registros_pct": 93.5,
+    "participacion_actividades_pct": 63.4,
+    "cobertura_familiar_pct": 87.6,
+    "tiempo_respuesta_alertas_min": 23.3
   },
   {
     "semana": "2025-01-08",
-    "completitud_registros_pct": 87,
-    "participacion_actividades_pct": 56.3,
-    "cobertura_familiar_pct": 88.2,
-    "tiempo_respuesta_alertas_min": 26.3
+    "completitud_registros_pct": 90.9,
+    "participacion_actividades_pct": 59.8,
+    "cobertura_familiar_pct": 90.1,
+    "tiempo_respuesta_alertas_min": 23.2
   },
   {
     "semana": "2025-01-15",
-    "completitud_registros_pct": 93.5,
-    "participacion_actividades_pct": 61.9,
-    "cobertura_familiar_pct": 89.6,
-    "tiempo_respuesta_alertas_min": 24.2
+    "completitud_registros_pct": 91.5,
+    "participacion_actividades_pct": 66.4,
+    "cobertura_familiar_pct": 89.3,
+    "tiempo_respuesta_alertas_min": 23.1
   },
   {
     "semana": "2025-01-22",
-    "completitud_registros_pct": 88.1,
-    "participacion_actividades_pct": 65.9,
-    "cobertura_familiar_pct": 89.6,
-    "tiempo_respuesta_alertas_min": 22
-  },
-  {
-    "semana": "2025-01-29",
-    "completitud_registros_pct": 92.9,
-    "participacion_actividades_pct": 58,
-    "cobertura_familiar_pct": 90.7,
-    "tiempo_respuesta_alertas_min": 26.5
-  },
-  {
-    "semana": "2025-02-05",
-    "completitud_registros_pct": 90.7,
-    "participacion_actividades_pct": 64.8,
-    "cobertura_familiar_pct": 89.6,
-    "tiempo_respuesta_alertas_min": 23.8
-  },
-  {
-    "semana": "2025-02-12",
-    "completitud_registros_pct": 92.5,
-    "participacion_actividades_pct": 64.8,
+    "completitud_registros_pct": 93.2,
+    "participacion_actividades_pct": 59.5,
     "cobertura_familiar_pct": 89.3,
-    "tiempo_respuesta_alertas_min": 26
-  },
-  {
-    "semana": "2025-02-19",
-    "completitud_registros_pct": 91.7,
-    "participacion_actividades_pct": 64.6,
-    "cobertura_familiar_pct": 89.9,
-    "tiempo_respuesta_alertas_min": 22.1
-  },
-  {
-    "semana": "2025-02-26",
-    "completitud_registros_pct": 94,
-    "participacion_actividades_pct": 68,
-    "cobertura_familiar_pct": 90.9,
     "tiempo_respuesta_alertas_min": 26.1
   },
   {
+    "semana": "2025-01-29",
+    "completitud_registros_pct": 90.4,
+    "participacion_actividades_pct": 59.5,
+    "cobertura_familiar_pct": 89,
+    "tiempo_respuesta_alertas_min": 23.2
+  },
+  {
+    "semana": "2025-02-05",
+    "completitud_registros_pct": 89.5,
+    "participacion_actividades_pct": 65.3,
+    "cobertura_familiar_pct": 89,
+    "tiempo_respuesta_alertas_min": 22.9
+  },
+  {
+    "semana": "2025-02-12",
+    "completitud_registros_pct": 94.5,
+    "participacion_actividades_pct": 65.8,
+    "cobertura_familiar_pct": 90.1,
+    "tiempo_respuesta_alertas_min": 23.8
+  },
+  {
+    "semana": "2025-02-19",
+    "completitud_registros_pct": 88.3,
+    "participacion_actividades_pct": 64.1,
+    "cobertura_familiar_pct": 90.4,
+    "tiempo_respuesta_alertas_min": 22.8
+  },
+  {
+    "semana": "2025-02-26",
+    "completitud_registros_pct": 92.3,
+    "participacion_actividades_pct": 63,
+    "cobertura_familiar_pct": 89.6,
+    "tiempo_respuesta_alertas_min": 24.7
+  },
+  {
     "semana": "2025-03-05",
-    "completitud_registros_pct": 91.2,
-    "participacion_actividades_pct": 63.8,
-    "cobertura_familiar_pct": 89.9,
+    "completitud_registros_pct": 91,
+    "participacion_actividades_pct": 62.8,
+    "cobertura_familiar_pct": 91.2,
     "tiempo_respuesta_alertas_min": 24.5
   },
   {
     "semana": "2025-03-12",
-    "completitud_registros_pct": 89.3,
-    "participacion_actividades_pct": 64.6,
-    "cobertura_familiar_pct": 90.9,
-    "tiempo_respuesta_alertas_min": 24.8
-  },
-  {
-    "semana": "2025-03-19",
-    "completitud_registros_pct": 91.2,
-    "participacion_actividades_pct": 61.3,
+    "completitud_registros_pct": 92,
+    "participacion_actividades_pct": 70.6,
     "cobertura_familiar_pct": 90.1,
-    "tiempo_respuesta_alertas_min": 23.4
-  },
-  {
-    "semana": "2025-03-26",
-    "completitud_registros_pct": 87.6,
-    "participacion_actividades_pct": 58,
-    "cobertura_familiar_pct": 90.9,
-    "tiempo_respuesta_alertas_min": 25.4
-  },
-  {
-    "semana": "2025-04-02",
-    "completitud_registros_pct": 88.5,
-    "participacion_actividades_pct": 66.6,
-    "cobertura_familiar_pct": 90.4,
-    "tiempo_respuesta_alertas_min": 25.6
-  },
-  {
-    "semana": "2025-04-09",
-    "completitud_registros_pct": 88.4,
-    "participacion_actividades_pct": 66.2,
-    "cobertura_familiar_pct": 90.4,
     "tiempo_respuesta_alertas_min": 22.4
   },
   {
-    "semana": "2025-04-16",
-    "completitud_registros_pct": 89.1,
-    "participacion_actividades_pct": 66.5,
-    "cobertura_familiar_pct": 90.1,
-    "tiempo_respuesta_alertas_min": 24.3
+    "semana": "2025-03-19",
+    "completitud_registros_pct": 93.8,
+    "participacion_actividades_pct": 63.3,
+    "cobertura_familiar_pct": 90.4,
+    "tiempo_respuesta_alertas_min": 22.3
   },
   {
-    "semana": "2025-04-23",
-    "completitud_registros_pct": 92.2,
-    "participacion_actividades_pct": 68.5,
-    "cobertura_familiar_pct": 92.6,
+    "semana": "2025-03-26",
+    "completitud_registros_pct": 91.2,
+    "participacion_actividades_pct": 64.7,
+    "cobertura_familiar_pct": 89.9,
+    "tiempo_respuesta_alertas_min": 21.2
+  },
+  {
+    "semana": "2025-04-02",
+    "completitud_registros_pct": 91.5,
+    "participacion_actividades_pct": 67.1,
+    "cobertura_familiar_pct": 89.9,
     "tiempo_respuesta_alertas_min": 21.3
   },
   {
+    "semana": "2025-04-09",
+    "completitud_registros_pct": 91.8,
+    "participacion_actividades_pct": 59.2,
+    "cobertura_familiar_pct": 89.9,
+    "tiempo_respuesta_alertas_min": 25
+  },
+  {
+    "semana": "2025-04-16",
+    "completitud_registros_pct": 90.9,
+    "participacion_actividades_pct": 66.8,
+    "cobertura_familiar_pct": 90.1,
+    "tiempo_respuesta_alertas_min": 22.8
+  },
+  {
+    "semana": "2025-04-23",
+    "completitud_registros_pct": 87.2,
+    "participacion_actividades_pct": 64,
+    "cobertura_familiar_pct": 91.2,
+    "tiempo_respuesta_alertas_min": 24
+  },
+  {
     "semana": "2025-04-30",
-    "completitud_registros_pct": 89.8,
-    "participacion_actividades_pct": 58.2,
+    "completitud_registros_pct": 91.3,
+    "participacion_actividades_pct": 63.2,
     "cobertura_familiar_pct": 90.7,
-    "tiempo_respuesta_alertas_min": 20.8
+    "tiempo_respuesta_alertas_min": 23.8
   },
   {
     "semana": "2025-05-07",
-    "completitud_registros_pct": 88.6,
-    "participacion_actividades_pct": 65.2,
-    "cobertura_familiar_pct": 90.7,
-    "tiempo_respuesta_alertas_min": 22
-  },
-  {
-    "semana": "2025-05-14",
-    "completitud_registros_pct": 90.4,
-    "participacion_actividades_pct": 63.5,
-    "cobertura_familiar_pct": 92.3,
-    "tiempo_respuesta_alertas_min": 23
-  },
-  {
-    "semana": "2025-05-21",
-    "completitud_registros_pct": 92,
-    "participacion_actividades_pct": 0,
-    "cobertura_familiar_pct": 90.9,
+    "completitud_registros_pct": 86.2,
+    "participacion_actividades_pct": 60.8,
+    "cobertura_familiar_pct": 91.5,
     "tiempo_respuesta_alertas_min": 20.8
   },
   {
+    "semana": "2025-05-14",
+    "completitud_registros_pct": 94.8,
+    "participacion_actividades_pct": 62.5,
+    "cobertura_familiar_pct": 91.5,
+    "tiempo_respuesta_alertas_min": 23.8
+  },
+  {
+    "semana": "2025-05-21",
+    "completitud_registros_pct": 87.6,
+    "participacion_actividades_pct": 60.2,
+    "cobertura_familiar_pct": 91.2,
+    "tiempo_respuesta_alertas_min": 22.5
+  },
+  {
     "semana": "2025-05-28",
-    "completitud_registros_pct": 89.8,
-    "participacion_actividades_pct": 64.8,
-    "cobertura_familiar_pct": 93.4,
-    "tiempo_respuesta_alertas_min": 20.7
+    "completitud_registros_pct": 92,
+    "participacion_actividades_pct": 58.3,
+    "cobertura_familiar_pct": 92,
+    "tiempo_respuesta_alertas_min": 23.4
   },
   {
     "semana": "2025-06-04",
-    "completitud_registros_pct": 90.8,
+    "completitud_registros_pct": 94.6,
     "participacion_actividades_pct": 61.5,
-    "cobertura_familiar_pct": 92.3,
-    "tiempo_respuesta_alertas_min": 20.6
+    "cobertura_familiar_pct": 92.8,
+    "tiempo_respuesta_alertas_min": 21.3
   },
   {
     "semana": "2025-06-11",
-    "completitud_registros_pct": 95.2,
-    "participacion_actividades_pct": 57.6,
+    "completitud_registros_pct": 93.9,
+    "participacion_actividades_pct": 66.6,
     "cobertura_familiar_pct": 90.9,
     "tiempo_respuesta_alertas_min": 21.3
   },
   {
     "semana": "2025-06-18",
-    "completitud_registros_pct": 88.8,
-    "participacion_actividades_pct": 61.8,
-    "cobertura_familiar_pct": 92,
-    "tiempo_respuesta_alertas_min": 22.5
+    "completitud_registros_pct": 91.6,
+    "participacion_actividades_pct": 60.4,
+    "cobertura_familiar_pct": 91.2,
+    "tiempo_respuesta_alertas_min": 21.2
   },
   {
     "semana": "2025-06-25",
-    "completitud_registros_pct": 94.5,
-    "participacion_actividades_pct": 68,
-    "cobertura_familiar_pct": 90.7,
-    "tiempo_respuesta_alertas_min": 22.5
+    "completitud_registros_pct": 97.3,
+    "participacion_actividades_pct": 64,
+    "cobertura_familiar_pct": 92.3,
+    "tiempo_respuesta_alertas_min": 24.2
   },
   {
     "semana": "2025-07-02",
-    "completitud_registros_pct": 94.5,
-    "participacion_actividades_pct": 58.6,
-    "cobertura_familiar_pct": 90.4,
-    "tiempo_respuesta_alertas_min": 22.2
-  },
-  {
-    "semana": "2025-07-09",
-    "completitud_registros_pct": 91.5,
-    "participacion_actividades_pct": 59.2,
-    "cobertura_familiar_pct": 92.6,
+    "completitud_registros_pct": 86.4,
+    "participacion_actividades_pct": 64.6,
+    "cobertura_familiar_pct": 92.3,
     "tiempo_respuesta_alertas_min": 22.1
   },
   {
+    "semana": "2025-07-09",
+    "completitud_registros_pct": 89.2,
+    "participacion_actividades_pct": 61.9,
+    "cobertura_familiar_pct": 92.3,
+    "tiempo_respuesta_alertas_min": 21.7
+  },
+  {
     "semana": "2025-07-16",
-    "completitud_registros_pct": 92.8,
-    "participacion_actividades_pct": 58.9,
-    "cobertura_familiar_pct": 91.5,
-    "tiempo_respuesta_alertas_min": 20.3
+    "completitud_registros_pct": 94.7,
+    "participacion_actividades_pct": 65.9,
+    "cobertura_familiar_pct": 92.6,
+    "tiempo_respuesta_alertas_min": 24.3
   },
   {
     "semana": "2025-07-23",
-    "completitud_registros_pct": 92.6,
-    "participacion_actividades_pct": 56,
-    "cobertura_familiar_pct": 93.7,
-    "tiempo_respuesta_alertas_min": 23.3
-  },
-  {
-    "semana": "2025-07-30",
-    "completitud_registros_pct": 93.8,
-    "participacion_actividades_pct": 56.5,
-    "cobertura_familiar_pct": 92.3,
-    "tiempo_respuesta_alertas_min": 23.8
-  },
-  {
-    "semana": "2025-08-06",
-    "completitud_registros_pct": 95.3,
-    "participacion_actividades_pct": 57.4,
-    "cobertura_familiar_pct": 92.6,
-    "tiempo_respuesta_alertas_min": 24
-  },
-  {
-    "semana": "2025-08-13",
-    "completitud_registros_pct": 93,
-    "participacion_actividades_pct": 62,
-    "cobertura_familiar_pct": 91.8,
-    "tiempo_respuesta_alertas_min": 19.9
-  },
-  {
-    "semana": "2025-08-20",
-    "completitud_registros_pct": 94.7,
-    "participacion_actividades_pct": 59,
-    "cobertura_familiar_pct": 90.9,
-    "tiempo_respuesta_alertas_min": 22.6
-  },
-  {
-    "semana": "2025-08-27",
-    "completitud_registros_pct": 89.1,
-    "participacion_actividades_pct": 58.1,
+    "completitud_registros_pct": 91.8,
+    "participacion_actividades_pct": 63.5,
     "cobertura_familiar_pct": 91.2,
     "tiempo_respuesta_alertas_min": 23.7
   },
   {
+    "semana": "2025-07-30",
+    "completitud_registros_pct": 94.3,
+    "participacion_actividades_pct": 64,
+    "cobertura_familiar_pct": 91.5,
+    "tiempo_respuesta_alertas_min": 23.7
+  },
+  {
+    "semana": "2025-08-06",
+    "completitud_registros_pct": 91,
+    "participacion_actividades_pct": 57.4,
+    "cobertura_familiar_pct": 92.3,
+    "tiempo_respuesta_alertas_min": 20.6
+  },
+  {
+    "semana": "2025-08-13",
+    "completitud_registros_pct": 92.7,
+    "participacion_actividades_pct": 61,
+    "cobertura_familiar_pct": 92.8,
+    "tiempo_respuesta_alertas_min": 21.6
+  },
+  {
+    "semana": "2025-08-20",
+    "completitud_registros_pct": 92.9,
+    "participacion_actividades_pct": 62.7,
+    "cobertura_familiar_pct": 93.4,
+    "tiempo_respuesta_alertas_min": 19.8
+  },
+  {
+    "semana": "2025-08-27",
+    "completitud_registros_pct": 96,
+    "participacion_actividades_pct": 58.1,
+    "cobertura_familiar_pct": 91.2,
+    "tiempo_respuesta_alertas_min": 20.5
+  },
+  {
     "semana": "2025-09-03",
     "completitud_registros_pct": 94.1,
-    "participacion_actividades_pct": 57.5,
+    "participacion_actividades_pct": 61.5,
     "cobertura_familiar_pct": 92,
-    "tiempo_respuesta_alertas_min": 21.5
+    "tiempo_respuesta_alertas_min": 21.1
   },
   {
     "semana": "2025-09-10",
-    "completitud_registros_pct": 93.4,
-    "participacion_actividades_pct": 56.1,
-    "cobertura_familiar_pct": 92.3,
-    "tiempo_respuesta_alertas_min": 21.4
+    "completitud_registros_pct": 91.2,
+    "participacion_actividades_pct": 59.6,
+    "cobertura_familiar_pct": 92,
+    "tiempo_respuesta_alertas_min": 22.3
   },
   {
     "semana": "2025-09-17",
-    "completitud_registros_pct": 92,
-    "participacion_actividades_pct": 56.8,
-    "cobertura_familiar_pct": 93.1,
-    "tiempo_respuesta_alertas_min": 22.7
+    "completitud_registros_pct": 93.9,
+    "participacion_actividades_pct": 57.3,
+    "cobertura_familiar_pct": 92.3,
+    "tiempo_respuesta_alertas_min": 23
   },
   {
     "semana": "2025-09-24",
-    "completitud_registros_pct": 91.8,
-    "participacion_actividades_pct": 58.9,
+    "completitud_registros_pct": 97.2,
+    "participacion_actividades_pct": 58.4,
     "cobertura_familiar_pct": 93.1,
-    "tiempo_respuesta_alertas_min": 20
+    "tiempo_respuesta_alertas_min": 22.9
   },
   {
     "semana": "2025-10-01",
-    "completitud_registros_pct": 93,
-    "participacion_actividades_pct": 60.6,
-    "cobertura_familiar_pct": 91.8,
-    "tiempo_respuesta_alertas_min": 23.2
-  },
-  {
-    "semana": "2025-10-08",
-    "completitud_registros_pct": 97.3,
-    "participacion_actividades_pct": 59.3,
-    "cobertura_familiar_pct": 93.9,
-    "tiempo_respuesta_alertas_min": 18.9
-  },
-  {
-    "semana": "2025-10-15",
-    "completitud_registros_pct": 94.4,
-    "participacion_actividades_pct": 63.9,
-    "cobertura_familiar_pct": 94.8,
-    "tiempo_respuesta_alertas_min": 19.7
-  },
-  {
-    "semana": "2025-10-22",
-    "completitud_registros_pct": 92.3,
-    "participacion_actividades_pct": 57.1,
-    "cobertura_familiar_pct": 93.7,
+    "completitud_registros_pct": 88.9,
+    "participacion_actividades_pct": 64.9,
+    "cobertura_familiar_pct": 93.4,
     "tiempo_respuesta_alertas_min": 19.9
   },
   {
+    "semana": "2025-10-08",
+    "completitud_registros_pct": 94.7,
+    "participacion_actividades_pct": 61.3,
+    "cobertura_familiar_pct": 93.4,
+    "tiempo_respuesta_alertas_min": 22.8
+  },
+  {
+    "semana": "2025-10-15",
+    "completitud_registros_pct": 93.3,
+    "participacion_actividades_pct": 61.4,
+    "cobertura_familiar_pct": 92,
+    "tiempo_respuesta_alertas_min": 20.7
+  },
+  {
+    "semana": "2025-10-22",
+    "completitud_registros_pct": 92.1,
+    "participacion_actividades_pct": 62.1,
+    "cobertura_familiar_pct": 94,
+    "tiempo_respuesta_alertas_min": 18.7
+  },
+  {
     "semana": "2025-10-29",
-    "completitud_registros_pct": 92.2,
-    "participacion_actividades_pct": 61.5,
-    "cobertura_familiar_pct": 93.1,
-    "tiempo_respuesta_alertas_min": 20.9
+    "completitud_registros_pct": 96.3,
+    "participacion_actividades_pct": 65.2,
+    "cobertura_familiar_pct": 94.5,
+    "tiempo_respuesta_alertas_min": 18.8
   },
   {
     "semana": "2025-11-05",
-    "completitud_registros_pct": 93.8,
-    "participacion_actividades_pct": 63.8,
-    "cobertura_familiar_pct": 93.4,
-    "tiempo_respuesta_alertas_min": 19.7
+    "completitud_registros_pct": 91.7,
+    "participacion_actividades_pct": 60.8,
+    "cobertura_familiar_pct": 94.5,
+    "tiempo_respuesta_alertas_min": 19.6
   },
   {
     "semana": "2025-11-12",
-    "completitud_registros_pct": 96.6,
-    "participacion_actividades_pct": 67,
-    "cobertura_familiar_pct": 93.4,
-    "tiempo_respuesta_alertas_min": 22.6
+    "completitud_registros_pct": 94.6,
+    "participacion_actividades_pct": 66.3,
+    "cobertura_familiar_pct": 93.1,
+    "tiempo_respuesta_alertas_min": 18.4
   },
   {
     "semana": "2025-11-19",
-    "completitud_registros_pct": 95.7,
-    "participacion_actividades_pct": 60.2,
-    "cobertura_familiar_pct": 92.6,
-    "tiempo_respuesta_alertas_min": 20.4
+    "completitud_registros_pct": 96.4,
+    "participacion_actividades_pct": 65.7,
+    "cobertura_familiar_pct": 93.7,
+    "tiempo_respuesta_alertas_min": 19.4
   },
   {
     "semana": "2025-11-26",
-    "completitud_registros_pct": 94.1,
-    "participacion_actividades_pct": 60.8,
-    "cobertura_familiar_pct": 93.1,
-    "tiempo_respuesta_alertas_min": 18.3
+    "completitud_registros_pct": 93.7,
+    "participacion_actividades_pct": 59.3,
+    "cobertura_familiar_pct": 93.4,
+    "tiempo_respuesta_alertas_min": 20.2
   },
   {
     "semana": "2025-12-03",
-    "completitud_registros_pct": 94.7,
-    "participacion_actividades_pct": 68.1,
-    "cobertura_familiar_pct": 94.2,
-    "tiempo_respuesta_alertas_min": 18.2
+    "completitud_registros_pct": 94.5,
+    "participacion_actividades_pct": 65.8,
+    "cobertura_familiar_pct": 92,
+    "tiempo_respuesta_alertas_min": 19.2
   },
   {
     "semana": "2025-12-10",
-    "completitud_registros_pct": 92.6,
-    "participacion_actividades_pct": 63.1,
-    "cobertura_familiar_pct": 93.4,
-    "tiempo_respuesta_alertas_min": 19
+    "completitud_registros_pct": 88.9,
+    "participacion_actividades_pct": 64.6,
+    "cobertura_familiar_pct": 93.7,
+    "tiempo_respuesta_alertas_min": 21.8
   },
   {
     "semana": "2025-12-17",
-    "completitud_registros_pct": 96.4,
-    "participacion_actividades_pct": 67.8,
+    "completitud_registros_pct": 92.9,
+    "participacion_actividades_pct": 67.3,
+    "cobertura_familiar_pct": 94.5,
+    "tiempo_respuesta_alertas_min": 19.9
+  },
+  {
+    "semana": "2025-12-24",
+    "completitud_registros_pct": 92.9,
+    "participacion_actividades_pct": 66.2,
+    "cobertura_familiar_pct": 93.9,
+    "tiempo_respuesta_alertas_min": 17.7
+  },
+  {
+    "semana": "2025-12-31",
+    "completitud_registros_pct": 93.6,
+    "participacion_actividades_pct": 68.6,
+    "cobertura_familiar_pct": 94.5,
+    "tiempo_respuesta_alertas_min": 19.7
+  },
+  {
+    "semana": "2026-01-07",
+    "completitud_registros_pct": 94.1,
+    "participacion_actividades_pct": 67.2,
+    "cobertura_familiar_pct": 94,
+    "tiempo_respuesta_alertas_min": 18.7
+  },
+  {
+    "semana": "2026-01-14",
+    "completitud_registros_pct": 94.4,
+    "participacion_actividades_pct": 63.4,
+    "cobertura_familiar_pct": 94.2,
+    "tiempo_respuesta_alertas_min": 19
+  },
+  {
+    "semana": "2026-01-21",
+    "completitud_registros_pct": 95.8,
+    "participacion_actividades_pct": 73.1,
+    "cobertura_familiar_pct": 94.2,
+    "tiempo_respuesta_alertas_min": 21.5
+  },
+  {
+    "semana": "2026-01-28",
+    "completitud_registros_pct": 92.4,
+    "participacion_actividades_pct": 71.4,
+    "cobertura_familiar_pct": 94.5,
+    "tiempo_respuesta_alertas_min": 17.6
+  },
+  {
+    "semana": "2026-02-04",
+    "completitud_registros_pct": 92.7,
+    "participacion_actividades_pct": 68,
+    "cobertura_familiar_pct": 94.2,
+    "tiempo_respuesta_alertas_min": 18.1
+  },
+  {
+    "semana": "2026-02-11",
+    "completitud_registros_pct": 91.4,
+    "participacion_actividades_pct": 74.5,
+    "cobertura_familiar_pct": 94.2,
+    "tiempo_respuesta_alertas_min": 21.1
+  },
+  {
+    "semana": "2026-02-18",
+    "completitud_registros_pct": 93.6,
+    "participacion_actividades_pct": 71.1,
+    "cobertura_familiar_pct": 93.4,
+    "tiempo_respuesta_alertas_min": 18.4
+  },
+  {
+    "semana": "2026-02-25",
+    "completitud_registros_pct": 96.3,
+    "participacion_actividades_pct": 66.6,
+    "cobertura_familiar_pct": 93.4,
+    "tiempo_respuesta_alertas_min": 19.1
+  },
+  {
+    "semana": "2026-03-04",
+    "completitud_registros_pct": 97,
+    "participacion_actividades_pct": 74.5,
+    "cobertura_familiar_pct": 95.9,
+    "tiempo_respuesta_alertas_min": 17
+  },
+  {
+    "semana": "2026-03-11",
+    "completitud_registros_pct": 97.3,
+    "participacion_actividades_pct": 72.1,
+    "cobertura_familiar_pct": 95.3,
+    "tiempo_respuesta_alertas_min": 16.8
+  },
+  {
+    "semana": "2026-03-18",
+    "completitud_registros_pct": 93.6,
+    "participacion_actividades_pct": 69.1,
     "cobertura_familiar_pct": 94.5,
     "tiempo_respuesta_alertas_min": 18.7
   },
   {
-    "semana": "2025-12-24",
-    "completitud_registros_pct": 95.8,
-    "participacion_actividades_pct": 65.9,
-    "cobertura_familiar_pct": 94.2,
-    "tiempo_respuesta_alertas_min": 21.9
-  },
-  {
-    "semana": "2025-12-31",
-    "completitud_registros_pct": 91.7,
-    "participacion_actividades_pct": 67.6,
-    "cobertura_familiar_pct": 95.6,
-    "tiempo_respuesta_alertas_min": 19.9
-  },
-  {
-    "semana": "2026-01-07",
-    "completitud_registros_pct": 94.4,
-    "participacion_actividades_pct": 70.7,
-    "cobertura_familiar_pct": 94.5,
-    "tiempo_respuesta_alertas_min": 18.6
-  },
-  {
-    "semana": "2026-01-14",
-    "completitud_registros_pct": 96.6,
-    "participacion_actividades_pct": 66.4,
-    "cobertura_familiar_pct": 93.7,
-    "tiempo_respuesta_alertas_min": 21.9
-  },
-  {
-    "semana": "2026-01-21",
-    "completitud_registros_pct": 96.4,
-    "participacion_actividades_pct": 66.1,
-    "cobertura_familiar_pct": 94,
-    "tiempo_respuesta_alertas_min": 20.6
-  },
-  {
-    "semana": "2026-01-28",
-    "completitud_registros_pct": 93.7,
-    "participacion_actividades_pct": 70.2,
-    "cobertura_familiar_pct": 94.8,
-    "tiempo_respuesta_alertas_min": 21.5
-  },
-  {
-    "semana": "2026-02-04",
-    "completitud_registros_pct": 96.2,
-    "participacion_actividades_pct": 66.2,
-    "cobertura_familiar_pct": 94.5,
-    "tiempo_respuesta_alertas_min": 20.6
-  },
-  {
-    "semana": "2026-02-11",
-    "completitud_registros_pct": 96.6,
-    "participacion_actividades_pct": 75,
-    "cobertura_familiar_pct": 95.4,
-    "tiempo_respuesta_alertas_min": 20.4
-  },
-  {
-    "semana": "2026-02-18",
-    "completitud_registros_pct": 96.4,
-    "participacion_actividades_pct": 67.6,
-    "cobertura_familiar_pct": 94,
-    "tiempo_respuesta_alertas_min": 20.4
-  },
-  {
-    "semana": "2026-02-25",
-    "completitud_registros_pct": 94.4,
-    "participacion_actividades_pct": 73.6,
-    "cobertura_familiar_pct": 93.7,
-    "tiempo_respuesta_alertas_min": 20.5
-  },
-  {
-    "semana": "2026-03-04",
-    "completitud_registros_pct": 97.3,
-    "participacion_actividades_pct": 71.5,
-    "cobertura_familiar_pct": 95.9,
-    "tiempo_respuesta_alertas_min": 19.1
-  },
-  {
-    "semana": "2026-03-11",
-    "completitud_registros_pct": 96.5,
-    "participacion_actividades_pct": 71.1,
-    "cobertura_familiar_pct": 93.9,
-    "tiempo_respuesta_alertas_min": 19.3
-  },
-  {
-    "semana": "2026-03-18",
-    "completitud_registros_pct": 95.7,
-    "participacion_actividades_pct": 67.4,
-    "cobertura_familiar_pct": 95.6,
-    "tiempo_respuesta_alertas_min": 16.8
-  },
-  {
     "semana": "2026-03-25",
-    "completitud_registros_pct": 95.2,
+    "completitud_registros_pct": 96.5,
     "participacion_actividades_pct": 71.4,
-    "cobertura_familiar_pct": 95.1,
-    "tiempo_respuesta_alertas_min": 19
+    "cobertura_familiar_pct": 93.7,
+    "tiempo_respuesta_alertas_min": 16.9
   },
   {
     "semana": "2026-04-01",
-    "completitud_registros_pct": 96.3,
-    "participacion_actividades_pct": 76.5,
-    "cobertura_familiar_pct": 94.5,
-    "tiempo_respuesta_alertas_min": 19.9
+    "completitud_registros_pct": 96.5,
+    "participacion_actividades_pct": 72.5,
+    "cobertura_familiar_pct": 97,
+    "tiempo_respuesta_alertas_min": 20.7
   },
   {
     "semana": "2026-04-08",
-    "completitud_registros_pct": 96.3,
-    "participacion_actividades_pct": 72,
+    "completitud_registros_pct": 96.6,
+    "participacion_actividades_pct": 71.3,
     "cobertura_familiar_pct": 94.2,
-    "tiempo_respuesta_alertas_min": 20.8
+    "tiempo_respuesta_alertas_min": 17.6
   },
   {
     "semana": "2026-04-15",
-    "completitud_registros_pct": 93.3,
-    "participacion_actividades_pct": 69.9,
-    "cobertura_familiar_pct": 94.5,
-    "tiempo_respuesta_alertas_min": 17.8
+    "completitud_registros_pct": 98.2,
+    "participacion_actividades_pct": 73.4,
+    "cobertura_familiar_pct": 96.2,
+    "tiempo_respuesta_alertas_min": 20.4
   },
   {
     "semana": "2026-04-22",
-    "completitud_registros_pct": 96.5,
-    "participacion_actividades_pct": 76.9,
-    "cobertura_familiar_pct": 96.7,
-    "tiempo_respuesta_alertas_min": 19.3
-  },
-  {
-    "semana": "2026-04-29",
-    "completitud_registros_pct": 96.6,
-    "participacion_actividades_pct": 70.8,
-    "cobertura_familiar_pct": 95.3,
-    "tiempo_respuesta_alertas_min": 16.5
-  },
-  {
-    "semana": "2026-05-06",
-    "completitud_registros_pct": 96.3,
-    "participacion_actividades_pct": 72.9,
-    "cobertura_familiar_pct": 95.6,
+    "completitud_registros_pct": 92.7,
+    "participacion_actividades_pct": 67.5,
+    "cobertura_familiar_pct": 94,
     "tiempo_respuesta_alertas_min": 19.4
   },
   {
+    "semana": "2026-04-29",
+    "completitud_registros_pct": 95.1,
+    "participacion_actividades_pct": 70.2,
+    "cobertura_familiar_pct": 95.6,
+    "tiempo_respuesta_alertas_min": 20
+  },
+  {
+    "semana": "2026-05-06",
+    "completitud_registros_pct": 95.7,
+    "participacion_actividades_pct": 68.9,
+    "cobertura_familiar_pct": 95.6,
+    "tiempo_respuesta_alertas_min": 17.4
+  },
+  {
     "semana": "2026-05-13",
-    "completitud_registros_pct": 98.2,
-    "participacion_actividades_pct": 70.5,
+    "completitud_registros_pct": 92.7,
+    "participacion_actividades_pct": 71,
     "cobertura_familiar_pct": 94.5,
-    "tiempo_respuesta_alertas_min": 20.3
+    "tiempo_respuesta_alertas_min": 19.3
   },
   {
     "semana": "2026-05-20",
-    "completitud_registros_pct": 96.2,
-    "participacion_actividades_pct": 75.1,
+    "completitud_registros_pct": 95.5,
+    "participacion_actividades_pct": 69.8,
+    "cobertura_familiar_pct": 95.9,
+    "tiempo_respuesta_alertas_min": 18
+  },
+  {
+    "semana": "2026-05-27",
+    "completitud_registros_pct": 94.7,
+    "participacion_actividades_pct": 69.8,
+    "cobertura_familiar_pct": 96.5,
+    "tiempo_respuesta_alertas_min": 15.9
+  },
+  {
+    "semana": "2026-06-03",
+    "completitud_registros_pct": 93.7,
+    "participacion_actividades_pct": 65.5,
     "cobertura_familiar_pct": 96.5,
     "tiempo_respuesta_alertas_min": 19.9
   },
   {
-    "semana": "2026-05-27",
-    "completitud_registros_pct": 96.4,
-    "participacion_actividades_pct": 73.3,
-    "cobertura_familiar_pct": 95.9,
-    "tiempo_respuesta_alertas_min": 20.4
-  },
-  {
-    "semana": "2026-06-03",
-    "completitud_registros_pct": 98.3,
-    "participacion_actividades_pct": 70.5,
-    "cobertura_familiar_pct": 95.9,
-    "tiempo_respuesta_alertas_min": 17.8
-  },
-  {
     "semana": "2026-06-10",
-    "completitud_registros_pct": 96.3,
-    "participacion_actividades_pct": 70.3,
-    "cobertura_familiar_pct": 95.9,
+    "completitud_registros_pct": 93.9,
+    "participacion_actividades_pct": 67.6,
+    "cobertura_familiar_pct": 95.3,
     "tiempo_respuesta_alertas_min": 16.8
   },
   {
     "semana": "2026-06-17",
-    "completitud_registros_pct": 97.5,
-    "participacion_actividades_pct": 69.3,
-    "cobertura_familiar_pct": 95.9,
-    "tiempo_respuesta_alertas_min": 17.7
+    "completitud_registros_pct": 92.7,
+    "participacion_actividades_pct": 69.8,
+    "cobertura_familiar_pct": 96.4,
+    "tiempo_respuesta_alertas_min": 15.8
   },
   {
     "semana": "2026-06-24",
-    "completitud_registros_pct": 95,
-    "participacion_actividades_pct": 66.4,
-    "cobertura_familiar_pct": 96.4,
-    "tiempo_respuesta_alertas_min": 16.8
+    "completitud_registros_pct": 96.5,
+    "participacion_actividades_pct": 71.4,
+    "cobertura_familiar_pct": 96.7,
+    "tiempo_respuesta_alertas_min": 16.9
   },
   {
     "semana": "2026-07-01",
-    "completitud_registros_pct": 95.3,
-    "participacion_actividades_pct": 69.4,
-    "cobertura_familiar_pct": 95.9,
-    "tiempo_respuesta_alertas_min": 18.5
-  },
-  {
-    "semana": "2026-07-08",
-    "completitud_registros_pct": 96.2,
-    "participacion_actividades_pct": 69.7,
-    "cobertura_familiar_pct": 95.6,
-    "tiempo_respuesta_alertas_min": 16.7
-  },
-  {
-    "semana": "2026-07-15",
-    "completitud_registros_pct": 97.2,
-    "participacion_actividades_pct": 68.9,
-    "cobertura_familiar_pct": 95.6,
-    "tiempo_respuesta_alertas_min": 15.6
-  },
-  {
-    "semana": "2026-07-22",
-    "completitud_registros_pct": 95.6,
-    "participacion_actividades_pct": 70.2,
-    "cobertura_familiar_pct": 96.4,
-    "tiempo_respuesta_alertas_min": 19.6
-  },
-  {
-    "semana": "2026-07-29",
-    "completitud_registros_pct": 100,
-    "participacion_actividades_pct": 66.4,
-    "cobertura_familiar_pct": 96.4,
-    "tiempo_respuesta_alertas_min": 16.6
-  },
-  {
-    "semana": "2026-08-05",
-    "completitud_registros_pct": 96.5,
-    "participacion_actividades_pct": 64.4,
-    "cobertura_familiar_pct": 97.3,
-    "tiempo_respuesta_alertas_min": 18.3
-  },
-  {
-    "semana": "2026-08-12",
-    "completitud_registros_pct": 96.6,
-    "participacion_actividades_pct": 66.1,
-    "cobertura_familiar_pct": 98.1,
+    "completitud_registros_pct": 95.4,
+    "participacion_actividades_pct": 72.4,
+    "cobertura_familiar_pct": 96.5,
     "tiempo_respuesta_alertas_min": 19.5
   },
   {
-    "semana": "2026-08-19",
-    "completitud_registros_pct": 96.6,
-    "participacion_actividades_pct": 66.7,
-    "cobertura_familiar_pct": 95.9,
-    "tiempo_respuesta_alertas_min": 17.1
-  },
-  {
-    "semana": "2026-08-26",
-    "completitud_registros_pct": 97.3,
-    "participacion_actividades_pct": 66.8,
-    "cobertura_familiar_pct": 96.5,
-    "tiempo_respuesta_alertas_min": 19.4
-  },
-  {
-    "semana": "2026-09-02",
-    "completitud_registros_pct": 95.9,
-    "participacion_actividades_pct": 62.8,
-    "cobertura_familiar_pct": 98.1,
-    "tiempo_respuesta_alertas_min": 18.3
-  },
-  {
-    "semana": "2026-09-09",
-    "completitud_registros_pct": 98.3,
-    "participacion_actividades_pct": 67.6,
-    "cobertura_familiar_pct": 98.6,
-    "tiempo_respuesta_alertas_min": 17.8
-  },
-  {
-    "semana": "2026-09-16",
-    "completitud_registros_pct": 94,
-    "participacion_actividades_pct": 66.3,
-    "cobertura_familiar_pct": 95.3,
-    "tiempo_respuesta_alertas_min": 14.6
-  },
-  {
-    "semana": "2026-09-23",
-    "completitud_registros_pct": 96.3,
-    "participacion_actividades_pct": 64.6,
-    "cobertura_familiar_pct": 97.3,
-    "tiempo_respuesta_alertas_min": 18.7
-  },
-  {
-    "semana": "2026-09-30",
-    "completitud_registros_pct": 97.1,
-    "participacion_actividades_pct": 67.1,
-    "cobertura_familiar_pct": 97.3,
-    "tiempo_respuesta_alertas_min": 18.7
-  },
-  {
-    "semana": "2026-10-07",
-    "completitud_registros_pct": 96.5,
-    "participacion_actividades_pct": 71.8,
-    "cobertura_familiar_pct": 97.8,
-    "tiempo_respuesta_alertas_min": 15.5
-  },
-  {
-    "semana": "2026-10-14",
-    "completitud_registros_pct": 96.4,
-    "participacion_actividades_pct": 68.4,
+    "semana": "2026-07-08",
+    "completitud_registros_pct": 98.2,
+    "participacion_actividades_pct": 73.7,
     "cobertura_familiar_pct": 96.2,
     "tiempo_respuesta_alertas_min": 16.7
   },
   {
-    "semana": "2026-10-21",
-    "completitud_registros_pct": 96.5,
-    "participacion_actividades_pct": 72.6,
-    "cobertura_familiar_pct": 97.8,
-    "tiempo_respuesta_alertas_min": 16.3
+    "semana": "2026-07-15",
+    "completitud_registros_pct": 95.9,
+    "participacion_actividades_pct": 64.3,
+    "cobertura_familiar_pct": 95.3,
+    "tiempo_respuesta_alertas_min": 17.6
   },
   {
-    "semana": "2026-10-28",
+    "semana": "2026-07-22",
+    "completitud_registros_pct": 97.5,
+    "participacion_actividades_pct": 65.8,
+    "cobertura_familiar_pct": 96.5,
+    "tiempo_respuesta_alertas_min": 15.4
+  },
+  {
+    "semana": "2026-07-29",
+    "completitud_registros_pct": 95.6,
+    "participacion_actividades_pct": 68.9,
+    "cobertura_familiar_pct": 96.4,
+    "tiempo_respuesta_alertas_min": 16.2
+  },
+  {
+    "semana": "2026-08-05",
+    "completitud_registros_pct": 94.4,
+    "participacion_actividades_pct": 65.9,
+    "cobertura_familiar_pct": 96.4,
+    "tiempo_respuesta_alertas_min": 18
+  },
+  {
+    "semana": "2026-08-12",
     "completitud_registros_pct": 100,
-    "participacion_actividades_pct": 71.5,
-    "cobertura_familiar_pct": 98.6,
+    "participacion_actividades_pct": 70.2,
+    "cobertura_familiar_pct": 98.1,
+    "tiempo_respuesta_alertas_min": 18.9
+  },
+  {
+    "semana": "2026-08-19",
+    "completitud_registros_pct": 98.2,
+    "participacion_actividades_pct": 71.2,
+    "cobertura_familiar_pct": 97.3,
+    "tiempo_respuesta_alertas_min": 18.1
+  },
+  {
+    "semana": "2026-08-26",
+    "completitud_registros_pct": 93.5,
+    "participacion_actividades_pct": 63.3,
+    "cobertura_familiar_pct": 97,
+    "tiempo_respuesta_alertas_min": 14.8
+  },
+  {
+    "semana": "2026-09-02",
+    "completitud_registros_pct": 98.3,
+    "participacion_actividades_pct": 63.1,
+    "cobertura_familiar_pct": 96.7,
+    "tiempo_respuesta_alertas_min": 19
+  },
+  {
+    "semana": "2026-09-09",
+    "completitud_registros_pct": 95.7,
+    "participacion_actividades_pct": 69.6,
+    "cobertura_familiar_pct": 97.3,
+    "tiempo_respuesta_alertas_min": 18.9
+  },
+  {
+    "semana": "2026-09-16",
+    "completitud_registros_pct": 94.8,
+    "participacion_actividades_pct": 66.8,
+    "cobertura_familiar_pct": 97,
+    "tiempo_respuesta_alertas_min": 14.6
+  },
+  {
+    "semana": "2026-09-23",
+    "completitud_registros_pct": 97.6,
+    "participacion_actividades_pct": 63.6,
+    "cobertura_familiar_pct": 97.3,
+    "tiempo_respuesta_alertas_min": 17.4
+  },
+  {
+    "semana": "2026-09-30",
+    "completitud_registros_pct": 97.4,
+    "participacion_actividades_pct": 63.6,
+    "cobertura_familiar_pct": 97,
+    "tiempo_respuesta_alertas_min": 17.6
+  },
+  {
+    "semana": "2026-10-07",
+    "completitud_registros_pct": 96.7,
+    "participacion_actividades_pct": 71.3,
+    "cobertura_familiar_pct": 96.4,
+    "tiempo_respuesta_alertas_min": 14.3
+  },
+  {
+    "semana": "2026-10-14",
+    "completitud_registros_pct": 97.1,
+    "participacion_actividades_pct": 69.9,
+    "cobertura_familiar_pct": 98.4,
+    "tiempo_respuesta_alertas_min": 17.2
+  },
+  {
+    "semana": "2026-10-21",
+    "completitud_registros_pct": 97.2,
+    "participacion_actividades_pct": 69.1,
+    "cobertura_familiar_pct": 98.4,
     "tiempo_respuesta_alertas_min": 18.4
   },
   {
-    "semana": "2026-11-04",
-    "completitud_registros_pct": 99.1,
-    "participacion_actividades_pct": 71.5,
+    "semana": "2026-10-28",
+    "completitud_registros_pct": 98.2,
+    "participacion_actividades_pct": 65.5,
     "cobertura_familiar_pct": 98.1,
-    "tiempo_respuesta_alertas_min": 17.3
+    "tiempo_respuesta_alertas_min": 16
+  },
+  {
+    "semana": "2026-11-04",
+    "completitud_registros_pct": 94.7,
+    "participacion_actividades_pct": 75.8,
+    "cobertura_familiar_pct": 98.4,
+    "tiempo_respuesta_alertas_min": 15.9
   },
   {
     "semana": "2026-11-11",
-    "completitud_registros_pct": 98.1,
-    "participacion_actividades_pct": 74,
-    "cobertura_familiar_pct": 97,
-    "tiempo_respuesta_alertas_min": 17.3
+    "completitud_registros_pct": 96.4,
+    "participacion_actividades_pct": 68,
+    "cobertura_familiar_pct": 98.1,
+    "tiempo_respuesta_alertas_min": 14.9
   },
   {
     "semana": "2026-11-18",
-    "completitud_registros_pct": 96.4,
-    "participacion_actividades_pct": 65.1,
-    "cobertura_familiar_pct": 98.6,
-    "tiempo_respuesta_alertas_min": 15.1
+    "completitud_registros_pct": 95.8,
+    "participacion_actividades_pct": 69.6,
+    "cobertura_familiar_pct": 98.4,
+    "tiempo_respuesta_alertas_min": 15.9
   },
   {
     "semana": "2026-11-25",
     "completitud_registros_pct": 100,
-    "participacion_actividades_pct": 74.9,
-    "cobertura_familiar_pct": 98.1,
-    "tiempo_respuesta_alertas_min": 16.8
+    "participacion_actividades_pct": 75.3,
+    "cobertura_familiar_pct": 97.6,
+    "tiempo_respuesta_alertas_min": 17.8
   },
   {
     "semana": "2026-12-02",
-    "completitud_registros_pct": 99,
-    "participacion_actividades_pct": 73,
-    "cobertura_familiar_pct": 98.4,
-    "tiempo_respuesta_alertas_min": 17.7
+    "completitud_registros_pct": 98.1,
+    "participacion_actividades_pct": 74.5,
+    "cobertura_familiar_pct": 97.8,
+    "tiempo_respuesta_alertas_min": 16.5
   },
   {
     "semana": "2026-12-09",
-    "completitud_registros_pct": 98.3,
+    "completitud_registros_pct": 99.1,
     "participacion_actividades_pct": 75.1,
-    "cobertura_familiar_pct": 98.6,
-    "tiempo_respuesta_alertas_min": 15.7
+    "cobertura_familiar_pct": 98.1,
+    "tiempo_respuesta_alertas_min": 14.6
   },
   {
     "semana": "2026-12-16",
-    "completitud_registros_pct": 94.8,
-    "participacion_actividades_pct": 73.3,
-    "cobertura_familiar_pct": 98.1,
-    "tiempo_respuesta_alertas_min": 17.7
+    "completitud_registros_pct": 99.1,
+    "participacion_actividades_pct": 69.8,
+    "cobertura_familiar_pct": 99.5,
+    "tiempo_respuesta_alertas_min": 14.3
   },
   {
     "semana": "2026-12-23",
-    "completitud_registros_pct": 97.4,
+    "completitud_registros_pct": 97.6,
     "participacion_actividades_pct": 75.9,
     "cobertura_familiar_pct": 97.8,
-    "tiempo_respuesta_alertas_min": 15.3
+    "tiempo_respuesta_alertas_min": 16.6
   },
   {
     "semana": "2026-12-30",
     "completitud_registros_pct": 100,
     "participacion_actividades_pct": 72,
-    "cobertura_familiar_pct": 96.2,
-    "tiempo_respuesta_alertas_min": 13.1
+    "cobertura_familiar_pct": 98.1,
+    "tiempo_respuesta_alertas_min": 13
   }
 ]

@@ -26,6 +26,21 @@ function pick(items) {
   return items[Math.floor(random() * items.length)];
 }
 
+function weightedPick(items) {
+  const total = items.reduce((sum, item) => sum + item.weight, 0);
+  let threshold = random() * total;
+
+  for (const item of items) {
+    threshold -= item.weight;
+
+    if (threshold <= 0) {
+      return item.value;
+    }
+  }
+
+  return items[items.length - 1].value;
+}
+
 function round(value, decimals = 1) {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
@@ -53,11 +68,16 @@ function seasonal(date) {
 }
 
 function distributionCounts(total) {
+  const a = clamp(Math.round(total * 0.12) + int(-1, 1), 4, 8);
+  const b = clamp(Math.round(total * 0.18) + int(-1, 1), a + 1, 12);
+  const c = clamp(Math.round(total * 0.27) + int(-1, 2), b + 1, 17);
+  const d = total - a - b - c;
+
   return {
-    A: Math.round(total * 0.27),
-    B: Math.round(total * 0.29),
-    C: Math.round(total * 0.24),
-    D: total - Math.round(total * 0.27) - Math.round(total * 0.29) - Math.round(total * 0.24),
+    A: a,
+    B: b,
+    C: c,
+    D: d,
   };
 }
 
@@ -81,6 +101,13 @@ const groupDescriptions = {
   D: 'Autovalidos',
 };
 const obrasSociales = ['PAMI', 'INSSSEP', 'Particular', 'OSDE', 'Swiss Medical'];
+const obraSocialWeights = [
+  { value: 'INSSSEP', weight: 68 },
+  { value: 'Particular', weight: 17 },
+  { value: 'PAMI', weight: 8 },
+  { value: 'OSDE', weight: 4 },
+  { value: 'Swiss Medical', weight: 3 },
+];
 const profesionales = ['Enf. Roberto Chavez', 'Enf. Luciana Paz', 'Enf. Marcela Prieto', 'Enf. Diego Aquino', 'Dra. Paula Moreno'];
 const estadosAnimo = ['Tranquilo', 'Colaborador', 'Somnoliento', 'Ansioso', 'Irritable'];
 const medicaciones = ['Losartan 50mg', 'Metformina 500mg', 'Atorvastatina 20mg', 'Sertralina 50mg', 'Quetiapina 25mg', 'Omeprazol 20mg'];
@@ -114,7 +141,7 @@ function buildResidents() {
         grupo: group,
         descripcion_grupo: groupDescriptions[group],
         dias_internado: daysInternado,
-        obra_social: pick(obrasSociales),
+        obra_social: weightedPick(obraSocialWeights),
         apto_salida: group === 'D' ? random() > 0.12 : group === 'C' ? random() > 0.35 : random() > 0.78,
         fecha_ingreso: isoDate(ingreso),
       });
@@ -196,7 +223,7 @@ function buildAdmissions() {
         resultado: result === 'Rechazado clinico' ? 'Rechazado clínico' : result,
         grupo_asignado: accepted ? pick(['A', 'B', 'C', 'D']) : null,
         vgi_completa: accepted ? random() < 0.96 + progress * 0.03 : false,
-        obra_social: pick(obrasSociales),
+        obra_social: weightedPick(obraSocialWeights),
       });
       id += 1;
     }

@@ -1,13 +1,74 @@
 [
   {
-    "residente_id": "R031",
+    "residente_id": "R001",
     "fecha": "2026-12-31",
-    "hora": "12:35",
-    "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
+    "hora": "19:31",
+    "turno": "Mañana",
+    "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 135,
+        "valor": 120,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Sertralina 50mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R029",
+    "fecha": "2026-12-31",
+    "hora": "23:07",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 117,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R022",
+    "fecha": "2026-12-31",
+    "hora": "12:48",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 110,
         "estado": "normal"
       },
       "temperatura": {
@@ -15,12 +76,12 @@
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 94,
+        "valor": 99,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg"
+      "Omeprazol 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -29,280 +90,9 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R024",
+    "residente_id": "R036",
     "fecha": "2026-12-31",
-    "hora": "03:22",
-    "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 129,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R037",
-    "fecha": "2026-12-31",
-    "hora": "20:19",
-    "turno": "Tarde",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 135,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R044",
-    "fecha": "2026-12-31",
-    "hora": "19:00",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 116,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R042",
-    "fecha": "2026-12-31",
-    "hora": "20:34",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 137,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R025",
-    "fecha": "2026-12-31",
-    "hora": "05:29",
-    "turno": "Noche",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 117,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Sertralina 50mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R001",
-    "fecha": "2026-12-31",
-    "hora": "20:52",
-    "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 140,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R011",
-    "fecha": "2026-12-31",
-    "hora": "10:22",
-    "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 115,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Losartan 50mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R023",
-    "fecha": "2026-12-31",
-    "hora": "13:49",
-    "turno": "Noche",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 110,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Quetiapina 25mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R014",
-    "fecha": "2026-12-31",
-    "hora": "08:07",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": true,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
-  },
-  {
-    "residente_id": "R004",
-    "fecha": "2026-12-31",
-    "hora": "02:40",
+    "hora": "01:52",
     "turno": "Mañana",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
@@ -311,38 +101,36 @@
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.5,
+        "valor": 36.1,
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 96,
+        "valor": 95,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg",
-      "Omeprazol 20mg",
-      "Metformina 500mg"
+      "Losartan 50mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
+    "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R019",
+    "residente_id": "R043",
     "fecha": "2026-12-31",
-    "hora": "12:42",
+    "hora": "02:04",
     "turno": "Tarde",
-    "profesional": "Enf. Diego Aquino",
+    "profesional": "Enf. Roberto Chavez",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 138,
+        "valor": 116,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.4,
+        "valor": 36.2,
         "estado": "normal"
       },
       "saturacion": {
@@ -351,28 +139,266 @@
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg",
-      "Metformina 500mg"
+      "Quetiapina 25mg",
+      "Atorvastatina 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Ansioso",
+    "estado_animo": "Colaborador",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R036",
+    "residente_id": "R049",
     "fecha": "2026-12-31",
-    "hora": "00:37",
+    "hora": "14:21",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 126,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.8,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R032",
+    "fecha": "2026-12-31",
+    "hora": "21:05",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 117,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R034",
+    "fecha": "2026-12-31",
+    "hora": "05:49",
+    "turno": "Mañana",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 121,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Sertralina 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R018",
+    "fecha": "2026-12-31",
+    "hora": "09:56",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 140,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R027",
+    "fecha": "2026-12-31",
+    "hora": "19:35",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 118,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R002",
+    "fecha": "2026-12-31",
+    "hora": "16:34",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 135,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R039",
+    "fecha": "2026-12-31",
+    "hora": "23:40",
+    "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 105,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R024",
+    "fecha": "2026-12-31",
+    "hora": "19:51",
     "turno": "Mañana",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 142,
+        "valor": 119,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.1,
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R052",
+    "fecha": "2026-12-31",
+    "hora": "10:04",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 109,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
         "estado": "normal"
       },
       "saturacion": {
@@ -386,22 +412,22 @@
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
+    "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R002",
+    "residente_id": "R008",
     "fecha": "2026-12-31",
-    "hora": "16:42",
-    "turno": "Mañana",
+    "hora": "12:42",
+    "turno": "Tarde",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 106,
+        "valor": 130,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.7,
+        "valor": 36.6,
         "estado": "normal"
       },
       "saturacion": {
@@ -410,8 +436,612 @@
       }
     },
     "medicacion_administrada": [
-      "Quetiapina 25mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R050",
+    "fecha": "2026-12-31",
+    "hora": "09:52",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 123,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg",
+      "Omeprazol 20mg",
       "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R038",
+    "fecha": "2026-12-30",
+    "hora": "08:31",
+    "turno": "Mañana",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 114,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R034",
+    "fecha": "2026-12-30",
+    "hora": "23:19",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 106,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R007",
+    "fecha": "2026-12-30",
+    "hora": "03:59",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 121,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R033",
+    "fecha": "2026-12-30",
+    "hora": "19:59",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 122,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.8,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Sertralina 50mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R039",
+    "fecha": "2026-12-30",
+    "hora": "02:38",
+    "turno": "Noche",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 128,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R002",
+    "fecha": "2026-12-30",
+    "hora": "01:16",
+    "turno": "Noche",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 114,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R023",
+    "fecha": "2026-12-30",
+    "hora": "10:20",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 140,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Quetiapina 25mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R043",
+    "fecha": "2026-12-30",
+    "hora": "06:42",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 134,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R017",
+    "fecha": "2026-12-30",
+    "hora": "00:08",
+    "turno": "Tarde",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 137,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R052",
+    "fecha": "2026-12-30",
+    "hora": "04:41",
+    "turno": "Noche",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 115,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.8,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Atorvastatina 20mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R016",
+    "fecha": "2026-12-30",
+    "hora": "15:25",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 141,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R001",
+    "fecha": "2026-12-30",
+    "hora": "20:10",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 113,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R018",
+    "fecha": "2026-12-30",
+    "hora": "06:47",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 139,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Sertralina 50mg",
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R004",
+    "fecha": "2026-12-30",
+    "hora": "03:02",
+    "turno": "Noche",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 118,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Atorvastatina 20mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R008",
+    "fecha": "2026-12-30",
+    "hora": "18:59",
+    "turno": "Noche",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 111,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Sertralina 50mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R015",
+    "fecha": "2026-12-30",
+    "hora": "18:15",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 125,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R009",
+    "fecha": "2026-12-30",
+    "hora": "21:08",
+    "turno": "Noche",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 131,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R034",
+    "fecha": "2026-12-29",
+    "hora": "23:01",
+    "turno": "Noche",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 138,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Quetiapina 25mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R036",
+    "fecha": "2026-12-29",
+    "hora": "07:03",
+    "turno": "Noche",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 133,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Losartan 50mg",
+      "Metformina 500mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -421,227 +1051,17 @@
   },
   {
     "residente_id": "R050",
-    "fecha": "2026-12-30",
-    "hora": "22:17",
-    "turno": "Mañana",
+    "fecha": "2026-12-29",
+    "hora": "13:25",
+    "turno": "Tarde",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 106,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R040",
-    "fecha": "2026-12-30",
-    "hora": "12:36",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 140,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Sertralina 50mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R012",
-    "fecha": "2026-12-30",
-    "hora": "05:42",
-    "turno": "Tarde",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 133,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R048",
-    "fecha": "2026-12-30",
-    "hora": "15:35",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 114,
+        "valor": 130,
         "estado": "normal"
       },
       "temperatura": {
         "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Quetiapina 25mg",
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R039",
-    "fecha": "2026-12-30",
-    "hora": "10:13",
-    "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 108,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R023",
-    "fecha": "2026-12-30",
-    "hora": "15:27",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 124,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R052",
-    "fecha": "2026-12-30",
-    "hora": "23:52",
-    "turno": "Noche",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 123,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R009",
-    "fecha": "2026-12-30",
-    "hora": "19:39",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 141,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
         "estado": "normal"
       },
       "saturacion": {
@@ -651,27 +1071,28 @@
     },
     "medicacion_administrada": [
       "Metformina 500mg",
-      "Atorvastatina 20mg"
+      "Losartan 50mg",
+      "Losartan 50mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Ansioso",
+    "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R021",
-    "fecha": "2026-12-30",
-    "hora": "00:56",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
+    "residente_id": "R016",
+    "fecha": "2026-12-29",
+    "hora": "03:54",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 108,
+        "valor": 112,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36,
+        "valor": 36.5,
         "estado": "normal"
       },
       "saturacion": {
@@ -680,111 +1101,22 @@
       }
     },
     "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R024",
-    "fecha": "2026-12-30",
-    "hora": "08:12",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 119,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R045",
-    "fecha": "2026-12-30",
-    "hora": "15:02",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 114,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
       "Sertralina 50mg",
+      "Losartan 50mg",
       "Atorvastatina 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Ansioso",
+    "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R005",
-    "fecha": "2026-12-30",
-    "hora": "17:44",
-    "turno": "Tarde",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 114,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R022",
-    "fecha": "2026-12-30",
-    "hora": "16:54",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
+    "residente_id": "R033",
+    "fecha": "2026-12-29",
+    "hora": "19:01",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
         "valor": 138,
@@ -800,84 +1132,54 @@
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg",
-      "Quetiapina 25mg"
+      "Losartan 50mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Colaborador",
+    "estado_animo": "Ansioso",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R032",
+    "residente_id": "R024",
     "fecha": "2026-12-29",
-    "hora": "19:35",
-    "turno": "Mañana",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 105,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R043",
-    "fecha": "2026-12-29",
-    "hora": "00:15",
+    "hora": "08:15",
     "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
+    "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 124,
+        "valor": 107,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36,
+        "valor": 36.3,
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 99,
+        "valor": 98,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Quetiapina 25mg"
+      "Quetiapina 25mg",
+      "Quetiapina 25mg",
+      "Metformina 500mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
+    "estado_animo": "Colaborador",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R026",
+    "residente_id": "R031",
     "fecha": "2026-12-29",
-    "hora": "10:12",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
+    "hora": "16:11",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 108,
+        "valor": 135,
         "estado": "normal"
       },
       "temperatura": {
@@ -890,66 +1192,6 @@
       }
     },
     "medicacion_administrada": [
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R016",
-    "fecha": "2026-12-29",
-    "hora": "00:20",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 134,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R047",
-    "fecha": "2026-12-29",
-    "hora": "10:20",
-    "turno": "Noche",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 137,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.1,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
       "Atorvastatina 20mg"
     ],
     "registro_completo": true,
@@ -959,76 +1201,18 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R025",
+    "residente_id": "R046",
     "fecha": "2026-12-29",
-    "hora": "08:42",
-    "turno": "Tarde",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 141,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.8,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R003",
-    "fecha": "2026-12-29",
-    "hora": "05:24",
+    "hora": "07:29",
     "turno": "Noche",
     "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 126,
+        "valor": 142,
         "estado": "normal"
       },
       "temperatura": {
         "valor": 36.1,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R051",
-    "fecha": "2026-12-29",
-    "hora": "01:09",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 124,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
         "estado": "normal"
       },
       "saturacion": {
@@ -1037,146 +1221,59 @@
       }
     },
     "medicacion_administrada": [
+      "Metformina 500mg",
+      "Losartan 50mg",
       "Atorvastatina 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
+    "estado_animo": "Irritable",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R018",
+    "residente_id": "R051",
     "fecha": "2026-12-29",
-    "hora": "15:36",
-    "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 128,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": true,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
-  },
-  {
-    "residente_id": "R038",
-    "fecha": "2026-12-29",
-    "hora": "04:24",
-    "turno": "Mañana",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 142,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Losartan 50mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R004",
-    "fecha": "2026-12-29",
-    "hora": "15:07",
+    "hora": "02:43",
     "turno": "Tarde",
-    "profesional": "Enf. Roberto Chavez",
+    "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 106,
+        "valor": 141,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.6,
+        "valor": 36.1,
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 99,
+        "valor": 97,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Omeprazol 20mg"
+      "Quetiapina 25mg",
+      "Quetiapina 25mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Ansioso",
+    "estado_animo": "Colaborador",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R036",
+    "residente_id": "R052",
     "fecha": "2026-12-29",
-    "hora": "10:07",
+    "hora": "10:26",
     "turno": "Tarde",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 129,
+        "valor": 141,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R010",
-    "fecha": "2026-12-29",
-    "hora": "08:42",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 140,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
+        "valor": 36.2,
         "estado": "normal"
       },
       "saturacion": {
@@ -1186,7 +1283,8 @@
     },
     "medicacion_administrada": [
       "Quetiapina 25mg",
-      "Omeprazol 20mg"
+      "Metformina 500mg",
+      "Metformina 500mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -1195,10 +1293,41 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R042",
+    "residente_id": "R019",
     "fecha": "2026-12-29",
-    "hora": "15:30",
+    "hora": "01:29",
     "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 142,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Atorvastatina 20mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R028",
+    "fecha": "2026-12-29",
+    "hora": "10:25",
+    "turno": "Tarde",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
@@ -1206,158 +1335,7 @@
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Atorvastatina 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R021",
-    "fecha": "2026-12-29",
-    "hora": "11:31",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 119,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.8,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R041",
-    "fecha": "2026-12-29",
-    "hora": "08:41",
-    "turno": "Mañana",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 137,
-        "estado": "normal"
-      },
-      "temperatura": {
         "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R006",
-    "fecha": "2026-12-29",
-    "hora": "11:48",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 124,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R005",
-    "fecha": "2026-12-29",
-    "hora": "06:43",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Losartan 50mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R040",
-    "fecha": "2026-12-29",
-    "hora": "12:37",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 117,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
         "estado": "normal"
       },
       "saturacion": {
@@ -1366,29 +1344,29 @@
       }
     },
     "medicacion_administrada": [
+      "Losartan 50mg",
       "Sertralina 50mg",
-      "Metformina 500mg",
-      "Metformina 500mg"
+      "Quetiapina 25mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
+    "estado_animo": "Irritable",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R042",
-    "fecha": "2026-12-28",
-    "hora": "19:14",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
+    "residente_id": "R026",
+    "fecha": "2026-12-29",
+    "hora": "05:22",
+    "turno": "Noche",
+    "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 138,
+        "valor": 108,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36,
+        "valor": 36.6,
         "estado": "normal"
       },
       "saturacion": {
@@ -1397,70 +1375,6 @@
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg",
-      "Sertralina 50mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R038",
-    "fecha": "2026-12-28",
-    "hora": "14:59",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 120,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Atorvastatina 20mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R027",
-    "fecha": "2026-12-28",
-    "hora": "06:25",
-    "turno": "Mañana",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 108,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Atorvastatina 20mg",
       "Metformina 500mg"
     ],
     "registro_completo": true,
@@ -1471,821 +1385,13 @@
   },
   {
     "residente_id": "R014",
-    "fecha": "2026-12-28",
-    "hora": "04:57",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 124,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R047",
-    "fecha": "2026-12-28",
-    "hora": "21:48",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 136,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Atorvastatina 20mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R013",
-    "fecha": "2026-12-28",
-    "hora": "16:39",
-    "turno": "Mañana",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 130,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Atorvastatina 20mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R052",
-    "fecha": "2026-12-28",
-    "hora": "22:39",
+    "fecha": "2026-12-29",
+    "hora": "07:43",
     "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 120,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R020",
-    "fecha": "2026-12-28",
-    "hora": "15:17",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 115,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R044",
-    "fecha": "2026-12-28",
-    "hora": "07:04",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 111,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R019",
-    "fecha": "2026-12-28",
-    "hora": "16:58",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 132,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Metformina 500mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R031",
-    "fecha": "2026-12-28",
-    "hora": "13:08",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 117,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R032",
-    "fecha": "2026-12-28",
-    "hora": "09:28",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 136,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R015",
-    "fecha": "2026-12-28",
-    "hora": "05:25",
-    "turno": "Tarde",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 118,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.8,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R016",
-    "fecha": "2026-12-28",
-    "hora": "05:42",
-    "turno": "Noche",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 138,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R043",
-    "fecha": "2026-12-27",
-    "hora": "11:04",
-    "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 140,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg"
-    ],
-    "registro_completo": false,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R052",
-    "fecha": "2026-12-27",
-    "hora": "13:38",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 137,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R031",
-    "fecha": "2026-12-27",
-    "hora": "15:34",
-    "turno": "Mañana",
     "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
         "valor": 106,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R047",
-    "fecha": "2026-12-27",
-    "hora": "21:42",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 110,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Metformina 500mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R002",
-    "fecha": "2026-12-27",
-    "hora": "04:19",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 137,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.8,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R024",
-    "fecha": "2026-12-27",
-    "hora": "05:17",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 109,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Omeprazol 20mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R011",
-    "fecha": "2026-12-27",
-    "hora": "06:28",
-    "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 120,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R027",
-    "fecha": "2026-12-27",
-    "hora": "16:29",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 137,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R015",
-    "fecha": "2026-12-27",
-    "hora": "09:55",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 120,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R001",
-    "fecha": "2026-12-27",
-    "hora": "12:24",
-    "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 108,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Omeprazol 20mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R037",
-    "fecha": "2026-12-27",
-    "hora": "00:39",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 130,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Atorvastatina 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R004",
-    "fecha": "2026-12-27",
-    "hora": "12:31",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R005",
-    "fecha": "2026-12-27",
-    "hora": "11:41",
-    "turno": "Mañana",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 117,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R050",
-    "fecha": "2026-12-27",
-    "hora": "02:47",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Quetiapina 25mg",
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R046",
-    "fecha": "2026-12-26",
-    "hora": "18:47",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 138,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R042",
-    "fecha": "2026-12-26",
-    "hora": "15:11",
-    "turno": "Tarde",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 109,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 94,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Metformina 500mg",
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R029",
-    "fecha": "2026-12-26",
-    "hora": "18:23",
-    "turno": "Mañana",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 112,
         "estado": "normal"
       },
       "temperatura": {
@@ -2298,9 +1404,8 @@
       }
     },
     "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Omeprazol 20mg",
-      "Losartan 50mg"
+      "Sertralina 50mg",
+      "Metformina 500mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -2309,14 +1414,75 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R004",
-    "fecha": "2026-12-26",
-    "hora": "05:09",
-    "turno": "Mañana",
+    "residente_id": "R002",
+    "fecha": "2026-12-29",
+    "hora": "04:48",
+    "turno": "Noche",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 161,
+        "estado": "elevada"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": true,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
+  },
+  {
+    "residente_id": "R007",
+    "fecha": "2026-12-29",
+    "hora": "10:23",
+    "turno": "Tarde",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 112,
+        "valor": 110,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Sertralina 50mg",
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R001",
+    "fecha": "2026-12-29",
+    "hora": "02:02",
+    "turno": "Mañana",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 111,
         "estado": "normal"
       },
       "temperatura": {
@@ -2324,30 +1490,28 @@
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 97,
+        "valor": 94,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg",
-      "Atorvastatina 20mg",
-      "Sertralina 50mg"
+      "Omeprazol 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Colaborador",
+    "estado_animo": "Somnoliento",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R005",
-    "fecha": "2026-12-26",
-    "hora": "21:10",
+    "residente_id": "R012",
+    "fecha": "2026-12-29",
+    "hora": "00:00",
     "turno": "Mañana",
     "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 121,
+        "valor": 113,
         "estado": "normal"
       },
       "temperatura": {
@@ -2360,39 +1524,8 @@
       }
     },
     "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Metformina 500mg",
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R051",
-    "fecha": "2026-12-26",
-    "hora": "21:26",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 114,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
       "Omeprazol 20mg",
-      "Atorvastatina 20mg",
+      "Sertralina 50mg",
       "Omeprazol 20mg"
     ],
     "registro_completo": true,
@@ -2403,13 +1536,13 @@
   },
   {
     "residente_id": "R049",
-    "fecha": "2026-12-26",
-    "hora": "21:10",
-    "turno": "Mañana",
+    "fecha": "2026-12-29",
+    "hora": "01:12",
+    "turno": "Noche",
     "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 128,
+        "valor": 131,
         "estado": "normal"
       },
       "temperatura": {
@@ -2423,7 +1556,6 @@
     },
     "medicacion_administrada": [
       "Sertralina 50mg",
-      "Losartan 50mg",
       "Losartan 50mg"
     ],
     "registro_completo": true,
@@ -2433,18 +1565,47 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R040",
-    "fecha": "2026-12-26",
-    "hora": "05:44",
-    "turno": "Mañana",
-    "profesional": "Enf. Luciana Paz",
+    "residente_id": "R036",
+    "fecha": "2026-12-28",
+    "hora": "02:35",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 133,
+        "valor": 130,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.5,
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R023",
+    "fecha": "2026-12-28",
+    "hora": "02:07",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 131,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
         "estado": "normal"
       },
       "saturacion": {
@@ -2453,24 +1614,25 @@
       }
     },
     "medicacion_administrada": [
-      "Metformina 500mg",
-      "Losartan 50mg"
+      "Sertralina 50mg",
+      "Losartan 50mg",
+      "Metformina 500mg"
     ],
-    "registro_completo": true,
+    "registro_completo": false,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Colaborador",
+    "estado_animo": "Somnoliento",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R007",
-    "fecha": "2026-12-26",
-    "hora": "11:52",
+    "residente_id": "R031",
+    "fecha": "2026-12-28",
+    "hora": "16:28",
     "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
+    "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 123,
+        "valor": 125,
         "estado": "normal"
       },
       "temperatura": {
@@ -2483,7 +1645,127 @@
       }
     },
     "medicacion_administrada": [
-      "Losartan 50mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R047",
+    "fecha": "2026-12-28",
+    "hora": "19:08",
+    "turno": "Mañana",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 131,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R032",
+    "fecha": "2026-12-28",
+    "hora": "16:30",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 132,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Metformina 500mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R022",
+    "fecha": "2026-12-28",
+    "hora": "13:25",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 110,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Atorvastatina 20mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R014",
+    "fecha": "2026-12-28",
+    "hora": "08:54",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 134,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
       "Metformina 500mg"
     ],
     "registro_completo": true,
@@ -2493,14 +1775,464 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R037",
-    "fecha": "2026-12-26",
-    "hora": "23:48",
+    "residente_id": "R035",
+    "fecha": "2026-12-28",
+    "hora": "14:53",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 107,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R008",
+    "fecha": "2026-12-28",
+    "hora": "01:01",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 127,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": false,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R041",
+    "fecha": "2026-12-28",
+    "hora": "18:58",
     "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 139,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg",
+      "Quetiapina 25mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R005",
+    "fecha": "2026-12-28",
+    "hora": "14:22",
+    "turno": "Mañana",
     "profesional": "Enf. Luciana Paz",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 113,
+        "valor": 116,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R030",
+    "fecha": "2026-12-28",
+    "hora": "13:08",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 124,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R045",
+    "fecha": "2026-12-28",
+    "hora": "23:34",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 123,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Atorvastatina 20mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R021",
+    "fecha": "2026-12-28",
+    "hora": "21:37",
+    "turno": "Tarde",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 138,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R043",
+    "fecha": "2026-12-28",
+    "hora": "03:24",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 111,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R004",
+    "fecha": "2026-12-28",
+    "hora": "02:32",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 109,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Omeprazol 20mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R037",
+    "fecha": "2026-12-28",
+    "hora": "06:32",
+    "turno": "Mañana",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 138,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R042",
+    "fecha": "2026-12-28",
+    "hora": "21:13",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 121,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Atorvastatina 20mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R023",
+    "fecha": "2026-12-27",
+    "hora": "01:53",
+    "turno": "Noche",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 129,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R042",
+    "fecha": "2026-12-27",
+    "hora": "00:20",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 120,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R027",
+    "fecha": "2026-12-27",
+    "hora": "21:00",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 105,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.8,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R039",
+    "fecha": "2026-12-27",
+    "hora": "11:27",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 115,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R014",
+    "fecha": "2026-12-27",
+    "hora": "15:57",
+    "turno": "Mañana",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 135,
         "estado": "normal"
       },
       "temperatura": {
@@ -2513,27 +2245,85 @@
       }
     },
     "medicacion_administrada": [
-      "Metformina 500mg"
+      "Quetiapina 25mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
+    "estado_animo": "Irritable",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R047",
-    "fecha": "2026-12-26",
-    "hora": "14:55",
+    "residente_id": "R016",
+    "fecha": "2026-12-27",
+    "hora": "07:38",
+    "turno": "Mañana",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 123,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R010",
+    "fecha": "2026-12-27",
+    "hora": "07:31",
     "turno": "Mañana",
     "profesional": "Enf. Roberto Chavez",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 142,
+        "valor": 133,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.7,
+        "valor": 38.5,
+        "estado": "critica"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": true,
+    "derivacion_eme": true,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
+  },
+  {
+    "residente_id": "R051",
+    "fecha": "2026-12-27",
+    "hora": "19:53",
+    "turno": "Mañana",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 134,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.8,
         "estado": "normal"
       },
       "saturacion": {
@@ -2544,59 +2334,58 @@
     "medicacion_administrada": [
       "Quetiapina 25mg"
     ],
-    "registro_completo": true,
+    "registro_completo": false,
     "novedad_urgente": false,
     "derivacion_eme": false,
     "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R035",
-    "fecha": "2026-12-26",
-    "hora": "15:46",
+    "residente_id": "R012",
+    "fecha": "2026-12-27",
+    "hora": "18:41",
     "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
+    "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
         "valor": 132,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R019",
-    "fecha": "2026-12-26",
-    "hora": "09:32",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 117,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
+        "valor": 36.4,
         "estado": "normal"
       },
       "saturacion": {
         "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R031",
+    "fecha": "2026-12-27",
+    "hora": "10:35",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 107,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
         "estado": "normal"
       }
     },
@@ -2611,252 +2400,9 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R014",
-    "fecha": "2026-12-25",
-    "hora": "02:14",
-    "turno": "Tarde",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 128,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 98,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Atorvastatina 20mg",
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R006",
-    "fecha": "2026-12-25",
-    "hora": "13:51",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 134,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R024",
-    "fecha": "2026-12-25",
-    "hora": "18:24",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 141,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Atorvastatina 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R047",
-    "fecha": "2026-12-25",
-    "hora": "05:44",
-    "turno": "Noche",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.5,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Sertralina 50mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R023",
-    "fecha": "2026-12-25",
-    "hora": "10:39",
-    "turno": "Noche",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.6,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Sertralina 50mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R033",
-    "fecha": "2026-12-25",
-    "hora": "14:48",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 140,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R044",
-    "fecha": "2026-12-25",
-    "hora": "02:26",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 108,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 39.4,
-        "estado": "critica"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": false,
-    "novedad_urgente": true,
-    "derivacion_eme": true,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
-  },
-  {
-    "residente_id": "R020",
-    "fecha": "2026-12-25",
-    "hora": "11:15",
-    "turno": "Mañana",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 134,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 97,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R034",
-    "fecha": "2026-12-25",
-    "hora": "19:25",
+    "residente_id": "R049",
+    "fecha": "2026-12-27",
+    "hora": "18:15",
     "turno": "Mañana",
     "profesional": "Enf. Roberto Chavez",
     "signos_vitales": {
@@ -2869,101 +2415,12 @@
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R011",
-    "fecha": "2026-12-25",
-    "hora": "06:34",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 108,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R028",
-    "fecha": "2026-12-25",
-    "hora": "13:18",
-    "turno": "Tarde",
-    "profesional": "Enf. Roberto Chavez",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 124,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36,
-        "estado": "normal"
-      },
-      "saturacion": {
         "valor": 98,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg",
-      "Metformina 500mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R013",
-    "fecha": "2026-12-25",
-    "hora": "12:35",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 128,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Sertralina 50mg"
+      "Quetiapina 25mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -2972,14 +2429,14 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R045",
-    "fecha": "2026-12-25",
-    "hora": "03:51",
+    "residente_id": "R041",
+    "fecha": "2026-12-27",
+    "hora": "02:12",
     "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
+    "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 111,
+        "valor": 138,
         "estado": "normal"
       },
       "temperatura": {
@@ -2992,8 +2449,8 @@
       }
     },
     "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Atorvastatina 20mg",
+      "Losartan 50mg",
+      "Sertralina 50mg",
       "Omeprazol 20mg"
     ],
     "registro_completo": true,
@@ -3003,14 +2460,282 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R040",
-    "fecha": "2026-12-25",
-    "hora": "12:48",
-    "turno": "Mañana",
+    "residente_id": "R013",
+    "fecha": "2026-12-27",
+    "hora": "23:25",
+    "turno": "Noche",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 135,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Omeprazol 20mg",
+      "Losartan 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R044",
+    "fecha": "2026-12-27",
+    "hora": "17:06",
+    "turno": "Noche",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 117,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.8,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Quetiapina 25mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R003",
+    "fecha": "2026-12-27",
+    "hora": "22:01",
+    "turno": "Tarde",
     "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 133,
+        "valor": 124,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R022",
+    "fecha": "2026-12-27",
+    "hora": "20:04",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 142,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R029",
+    "fecha": "2026-12-26",
+    "hora": "14:26",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 129,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R020",
+    "fecha": "2026-12-26",
+    "hora": "14:01",
+    "turno": "Noche",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 130,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R015",
+    "fecha": "2026-12-26",
+    "hora": "16:56",
+    "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 123,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Sertralina 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R012",
+    "fecha": "2026-12-26",
+    "hora": "14:37",
+    "turno": "Tarde",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 129,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R043",
+    "fecha": "2026-12-26",
+    "hora": "16:22",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 135,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.6,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R046",
+    "fecha": "2026-12-26",
+    "hora": "08:15",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 141,
         "estado": "normal"
       },
       "temperatura": {
@@ -3023,116 +2748,28 @@
       }
     },
     "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R010",
-    "fecha": "2026-12-25",
-    "hora": "02:53",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 127,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R027",
-    "fecha": "2026-12-25",
-    "hora": "09:37",
-    "turno": "Mañana",
-    "profesional": "Enf. Diego Aquino",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 139,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Irritable",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R031",
-    "fecha": "2026-12-25",
-    "hora": "10:16",
-    "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 126,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.1,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
+      "Metformina 500mg",
       "Losartan 50mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
+    "estado_animo": "Colaborador",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R046",
-    "fecha": "2026-12-25",
-    "hora": "11:46",
-    "turno": "Tarde",
-    "profesional": "Enf. Roberto Chavez",
+    "residente_id": "R024",
+    "fecha": "2026-12-26",
+    "hora": "06:23",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 126,
+        "valor": 133,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36,
+        "valor": 36.4,
         "estado": "normal"
       },
       "saturacion": {
@@ -3142,28 +2779,119 @@
     },
     "medicacion_administrada": [
       "Quetiapina 25mg",
-      "Metformina 500mg",
-      "Losartan 50mg"
+      "Atorvastatina 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Irritable",
+    "estado_animo": "Colaborador",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R018",
-    "fecha": "2026-12-24",
-    "hora": "15:51",
+    "residente_id": "R039",
+    "fecha": "2026-12-26",
+    "hora": "06:27",
     "turno": "Tarde",
-    "profesional": "Enf. Luciana Paz",
+    "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 140,
+        "valor": 108,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36,
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Losartan 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R036",
+    "fecha": "2026-12-26",
+    "hora": "05:50",
+    "turno": "Mañana",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 124,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Metformina 500mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R022",
+    "fecha": "2026-12-26",
+    "hora": "09:09",
+    "turno": "Noche",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 119,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 97,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg",
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R025",
+    "fecha": "2026-12-26",
+    "hora": "23:09",
+    "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 134,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
         "estado": "normal"
       },
       "saturacion": {
@@ -3172,28 +2900,29 @@
       }
     },
     "medicacion_administrada": [
-      "Omeprazol 20mg",
-      "Metformina 500mg"
+      "Quetiapina 25mg",
+      "Sertralina 50mg",
+      "Quetiapina 25mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
+    "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R004",
-    "fecha": "2026-12-24",
-    "hora": "04:08",
-    "turno": "Noche",
-    "profesional": "Enf. Diego Aquino",
+    "residente_id": "R042",
+    "fecha": "2026-12-26",
+    "hora": "18:02",
+    "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 116,
+        "valor": 142,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36,
+        "valor": 36.8,
         "estado": "normal"
       },
       "saturacion": {
@@ -3207,18 +2936,202 @@
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Irritable",
+    "estado_animo": "Somnoliento",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R016",
-    "fecha": "2026-12-24",
-    "hora": "20:03",
+    "residente_id": "R010",
+    "fecha": "2026-12-26",
+    "hora": "19:49",
     "turno": "Noche",
     "profesional": "Enf. Marcela Prieto",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 114,
+        "valor": 139,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Quetiapina 25mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R052",
+    "fecha": "2026-12-26",
+    "hora": "21:12",
+    "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 119,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R002",
+    "fecha": "2026-12-26",
+    "hora": "07:48",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 136,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Omeprazol 20mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R007",
+    "fecha": "2026-12-26",
+    "hora": "01:43",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 153,
+        "estado": "elevada"
+      },
+      "temperatura": {
+        "valor": 37.8,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 90,
+        "estado": "baja"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Sertralina 50mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": true,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
+  },
+  {
+    "residente_id": "R037",
+    "fecha": "2026-12-26",
+    "hora": "05:25",
+    "turno": "Tarde",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 121,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Losartan 50mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R001",
+    "fecha": "2026-12-26",
+    "hora": "03:23",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 121,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Irritable",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R021",
+    "fecha": "2026-12-25",
+    "hora": "11:48",
+    "turno": "Tarde",
+    "profesional": "Enf. Diego Aquino",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 134,
         "estado": "normal"
       },
       "temperatura": {
@@ -3226,7 +3139,69 @@
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 96,
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Atorvastatina 20mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R042",
+    "fecha": "2026-12-25",
+    "hora": "03:29",
+    "turno": "Noche",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 108,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Losartan 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R047",
+    "fecha": "2026-12-25",
+    "hora": "06:19",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 116,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
         "estado": "normal"
       }
     },
@@ -3236,22 +3211,53 @@
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
+    "estado_animo": "Colaborador",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R019",
-    "fecha": "2026-12-24",
-    "hora": "22:24",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
+    "residente_id": "R050",
+    "fecha": "2026-12-25",
+    "hora": "01:45",
+    "turno": "Mañana",
+    "profesional": "Dra. Paula Moreno",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 139,
+        "valor": 107,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.6,
+        "valor": 36.5,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Omeprazol 20mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Somnoliento",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R030",
+    "fecha": "2026-12-25",
+    "hora": "22:29",
+    "turno": "Mañana",
+    "profesional": "Enf. Roberto Chavez",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 129,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
         "estado": "normal"
       },
       "saturacion": {
@@ -3260,9 +3266,9 @@
       }
     },
     "medicacion_administrada": [
-      "Sertralina 50mg",
-      "Sertralina 50mg",
-      "Metformina 500mg"
+      "Losartan 50mg",
+      "Atorvastatina 20mg",
+      "Atorvastatina 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -3271,192 +3277,43 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R013",
-    "fecha": "2026-12-24",
-    "hora": "12:16",
+    "residente_id": "R039",
+    "fecha": "2026-12-25",
+    "hora": "03:35",
+    "turno": "Noche",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 137,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Atorvastatina 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R026",
+    "fecha": "2026-12-25",
+    "hora": "20:45",
     "turno": "Tarde",
     "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 105,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R008",
-    "fecha": "2026-12-24",
-    "hora": "21:14",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 122,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R032",
-    "fecha": "2026-12-24",
-    "hora": "04:27",
-    "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 119,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.3,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Colaborador",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R021",
-    "fecha": "2026-12-24",
-    "hora": "03:04",
-    "turno": "Tarde",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
         "valor": 131,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.7,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Quetiapina 25mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R022",
-    "fecha": "2026-12-24",
-    "hora": "03:56",
-    "turno": "Noche",
-    "profesional": "Enf. Luciana Paz",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 105,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.2,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 95,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Losartan 50mg",
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Ansioso",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R027",
-    "fecha": "2026-12-24",
-    "hora": "23:30",
-    "turno": "Mañana",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 132,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.1,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 96,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Omeprazol 20mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Somnoliento",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R015",
-    "fecha": "2026-12-24",
-    "hora": "03:33",
-    "turno": "Mañana",
-    "profesional": "Dra. Paula Moreno",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 106,
         "estado": "normal"
       },
       "temperatura": {
@@ -3469,38 +3326,7 @@
       }
     },
     "medicacion_administrada": [
-      "Sertralina 50mg"
-    ],
-    "registro_completo": true,
-    "novedad_urgente": false,
-    "derivacion_eme": false,
-    "estado_animo": "Tranquilo",
-    "observaciones": "Sin novedades relevantes."
-  },
-  {
-    "residente_id": "R038",
-    "fecha": "2026-12-24",
-    "hora": "11:29",
-    "turno": "Tarde",
-    "profesional": "Enf. Marcela Prieto",
-    "signos_vitales": {
-      "presion_sistolica": {
-        "valor": 125,
-        "estado": "normal"
-      },
-      "temperatura": {
-        "valor": 36.4,
-        "estado": "normal"
-      },
-      "saturacion": {
-        "valor": 99,
-        "estado": "normal"
-      }
-    },
-    "medicacion_administrada": [
-      "Quetiapina 25mg",
-      "Sertralina 50mg",
-      "Losartan 50mg"
+      "Atorvastatina 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -3509,14 +3335,14 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R023",
-    "fecha": "2026-12-24",
-    "hora": "06:44",
-    "turno": "Tarde",
+    "residente_id": "R048",
+    "fecha": "2026-12-25",
+    "hora": "18:35",
+    "turno": "Mañana",
     "profesional": "Enf. Luciana Paz",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 131,
+        "valor": 126,
         "estado": "normal"
       },
       "temperatura": {
@@ -3524,33 +3350,95 @@
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 97,
+        "valor": 98,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
       "Atorvastatina 20mg",
-      "Omeprazol 20mg"
+      "Losartan 50mg",
+      "Metformina 500mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Irritable",
+    "estado_animo": "Tranquilo",
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R050",
-    "fecha": "2026-12-24",
-    "hora": "19:29",
+    "residente_id": "R020",
+    "fecha": "2026-12-25",
+    "hora": "04:33",
     "turno": "Noche",
-    "profesional": "Enf. Marcela Prieto",
+    "profesional": "Enf. Diego Aquino",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 116,
+        "valor": 139,
         "estado": "normal"
       },
       "temperatura": {
-        "valor": 36.7,
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Metformina 500mg",
+      "Losartan 50mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": true,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Parametro fuera de rango. Alerta enviada al medico."
+  },
+  {
+    "residente_id": "R024",
+    "fecha": "2026-12-25",
+    "hora": "06:56",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 133,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.1,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 96,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Quetiapina 25mg",
+      "Quetiapina 25mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R008",
+    "fecha": "2026-12-25",
+    "hora": "03:53",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 134,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.3,
         "estado": "normal"
       },
       "saturacion": {
@@ -3560,8 +3448,127 @@
     },
     "medicacion_administrada": [
       "Atorvastatina 20mg",
+      "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R002",
+    "fecha": "2026-12-25",
+    "hora": "09:17",
+    "turno": "Tarde",
+    "profesional": "Dra. Paula Moreno",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 123,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.7,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 98,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Losartan 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Colaborador",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R014",
+    "fecha": "2026-12-25",
+    "hora": "16:26",
+    "turno": "Noche",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 107,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.4,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 95,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Sertralina 50mg",
+      "Omeprazol 20mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Ansioso",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R003",
+    "fecha": "2026-12-25",
+    "hora": "22:41",
+    "turno": "Mañana",
+    "profesional": "Enf. Marcela Prieto",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 128,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 99,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
       "Atorvastatina 20mg",
       "Metformina 500mg"
+    ],
+    "registro_completo": true,
+    "novedad_urgente": false,
+    "derivacion_eme": false,
+    "estado_animo": "Tranquilo",
+    "observaciones": "Sin novedades relevantes."
+  },
+  {
+    "residente_id": "R027",
+    "fecha": "2026-12-25",
+    "hora": "16:31",
+    "turno": "Mañana",
+    "profesional": "Enf. Luciana Paz",
+    "signos_vitales": {
+      "presion_sistolica": {
+        "valor": 109,
+        "estado": "normal"
+      },
+      "temperatura": {
+        "valor": 36.2,
+        "estado": "normal"
+      },
+      "saturacion": {
+        "valor": 94,
+        "estado": "normal"
+      }
+    },
+    "medicacion_administrada": [
+      "Quetiapina 25mg",
+      "Omeprazol 20mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
@@ -3570,14 +3577,14 @@
     "observaciones": "Sin novedades relevantes."
   },
   {
-    "residente_id": "R014",
+    "residente_id": "R043",
     "fecha": "2026-12-24",
-    "hora": "10:04",
-    "turno": "Mañana",
-    "profesional": "Enf. Roberto Chavez",
+    "hora": "07:05",
+    "turno": "Tarde",
+    "profesional": "Enf. Luciana Paz",
     "signos_vitales": {
       "presion_sistolica": {
-        "valor": 128,
+        "valor": 106,
         "estado": "normal"
       },
       "temperatura": {
@@ -3585,18 +3592,17 @@
         "estado": "normal"
       },
       "saturacion": {
-        "valor": 97,
+        "valor": 98,
         "estado": "normal"
       }
     },
     "medicacion_administrada": [
-      "Atorvastatina 20mg",
-      "Sertralina 50mg"
+      "Losartan 50mg"
     ],
     "registro_completo": true,
     "novedad_urgente": false,
     "derivacion_eme": false,
-    "estado_animo": "Colaborador",
+    "estado_animo": "Irritable",
     "observaciones": "Sin novedades relevantes."
   }
 ]

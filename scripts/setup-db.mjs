@@ -307,6 +307,11 @@ const indicadores = [
     'Facturas con discrepancias Nexup-Aconpy',
   ],
   [
+    'satisfaccion_familiares_pct',
+    kpis.comunicacion_familiar.satisfaccion_familiares_pct.valor,
+    'Encuestas familiares positivas sobre trazabilidad y claridad de informacion',
+  ],
+  [
     'incidentes_medicacion',
     kpis.objetivo_3_seguridad_clinica.incidentes_medicacion.valor,
     'Incidentes de medicacion registrados en el periodo',
