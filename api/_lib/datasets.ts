@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { queryRows } from './db';
-import { getRouteParam, handleError, handleOptions, sendJson } from './http';
+import { queryRows } from './db.js';
+import { getRouteParam, handleError, handleOptions, sendJson } from './http.js';
 
 type ColumnType = 'text' | 'number' | 'boolean' | 'date' | 'json';
 

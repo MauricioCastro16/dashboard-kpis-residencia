@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDashboardData } from './_lib/kpis';
-import { handleError, handleOptions, sendJson } from './_lib/http';
+import { getDashboardData } from './_lib/kpis.js';
+import { handleError, handleOptions, sendJson } from './_lib/http.js';
 
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   if (handleOptions(request, response)) {

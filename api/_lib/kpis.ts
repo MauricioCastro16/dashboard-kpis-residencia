@@ -1,4 +1,4 @@
-import { queryRows } from './db';
+import { queryRows } from './db.js';
 
 type KpiStatus = 'Óptimo' | 'Tolerable' | 'Deficiente' | 'Seguimiento';
 
