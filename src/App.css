@@ -1035,6 +1035,56 @@ th {
   color: #155a55;
 }
 
+.trend-badge {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: start;
+  gap: 2px 6px;
+  width: fit-content;
+  padding: 7px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.trend-badge strong {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.trend-badge small {
+  grid-column: 2;
+  color: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.trend-badge.improved {
+  background: rgba(46, 160, 67, 0.14);
+  color: #1f7a34;
+}
+
+.trend-badge.worse {
+  background: rgba(149, 3, 70, 0.12);
+  color: #950346;
+}
+
+.trend-badge.stable {
+  background: rgba(246, 179, 35, 0.18);
+  color: #98620b;
+}
+
+.trend-badge.neutral {
+  background: rgba(21, 90, 85, 0.08);
+  color: #607872;
+}
+
 .status-pill.optimo {
   background: rgba(46, 160, 67, 0.14);
   color: #1f7a34;
@@ -1062,6 +1112,35 @@ th {
 .powerbi-dashboard .activity-list div {
   border: 1px solid rgba(21, 90, 85, 0.1);
   background: #f8fbf3;
+}
+
+.powerbi-dashboard .kpi-grid,
+.powerbi-dashboard .chart-grid,
+.powerbi-dashboard .bottom-grid {
+  align-items: start;
+  grid-auto-rows: auto;
+}
+
+.powerbi-dashboard .kpi-card,
+.powerbi-dashboard .panel {
+  align-self: start;
+}
+
+.powerbi-dashboard .kpi-card {
+  min-height: 0;
+}
+
+.powerbi-dashboard .panel {
+  overflow: hidden;
+}
+
+.powerbi-dashboard .legend-list {
+  gap: 6px 10px;
+  margin-top: 2px;
+}
+
+.powerbi-dashboard .legend-list span {
+  font-size: 0.78rem;
 }
 
 @media (max-width: 920px) {

@@ -169,7 +169,7 @@ function editableColumns(config: DatasetConfig, body: Record<string, unknown>, i
       return false;
     }
 
-    return Object.hasOwn(body, column.key);
+    return Object.prototype.hasOwnProperty.call(body, column.key);
   });
 }
 

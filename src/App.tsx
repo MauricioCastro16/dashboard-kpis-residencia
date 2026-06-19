@@ -32,6 +32,20 @@ function statusClass(status: KpiCard['status']) {
   return status.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
+function trendIcon(card: KpiCard) {
+  if (card.changeDirection === 'up') return '↑';
+  if (card.changeDirection === 'down') return '↓';
+  if (card.changeDirection === 'flat') return '→';
+  return '·';
+}
+
+function trendClass(card: KpiCard) {
+  if (card.isImprovement === true) return 'improved';
+  if (card.isImprovement === false) return 'worse';
+  if (card.changeDirection === 'flat') return 'stable';
+  return 'neutral';
+}
+
 function valueForInput(column: DatasetColumn, value: unknown) {
   if (column.type === 'json') {
     return JSON.stringify(value ?? defaultJsonValue(column.key), null, 2);
@@ -252,7 +266,13 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
               <h2>{card.title}</h2>
               <div className="kpi-value">
                 {formatNumber(card.value, card.unit)}
-                {card.delta !== null ? <small>{card.delta >= 0 ? '+' : ''}{formatNumber(card.delta, card.unit)}</small> : null}
+              </div>
+              <div className={`trend-badge ${trendClass(card)}`}>
+                <strong>{trendIcon(card)}</strong>
+                <span>
+                  {card.delta !== null ? `${card.delta >= 0 ? '+' : ''}${formatNumber(card.delta, card.unit)}` : 'Sin histórico'}
+                </span>
+                <small>{card.comparisonLabel}</small>
               </div>
               <p>{card.targetLabel}</p>
               <div className="target-line">
@@ -264,11 +284,11 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 
         <section className="chart-grid">
           <Panel title="Evolución semanal de KPIs" subtitle="Registros, actividades y comunicación familiar">
-            <ResponsiveContainer width="100%" height={278}>
-              <LineChart data={dashboard.trend}>
+            <ResponsiveContainer width="100%" height={220}>
+              <LineChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
-                <YAxis />
+                <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
+                <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip />
                 <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
                 <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
@@ -278,8 +298,8 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           </Panel>
 
           <Panel title="Respuesta a alertas" subtitle="Menos minutos es mejor">
-            <ResponsiveContainer width="100%" height={278}>
-              <AreaChart data={dashboard.trend}>
+            <ResponsiveContainer width="100%" height={220}>
+              <AreaChart data={dashboard.trend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <defs>
                   <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
                     <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
@@ -287,8 +307,8 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
-                <YAxis />
+                <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={(value) => String(value).slice(5)} />
+                <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip />
                 <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
               </AreaChart>
@@ -296,7 +316,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           </Panel>
 
           <Panel title="Distribución de dependencia" subtitle="Grupos A-D de residentes">
-            <ResponsiveContainer width="100%" height={238}>
+            <ResponsiveContainer width="100%" height={184}>
               <PieChart>
                 <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
                   {dashboard.distribution.map((entry, index) => (
@@ -317,11 +337,11 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
           </Panel>
 
           <Panel title="Admisiones por resultado" subtitle="Funnel comercial y operativo">
-            <ResponsiveContainer width="100%" height={238}>
-              <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ left: 34 }}>
+            <ResponsiveContainer width="100%" height={196}>
+              <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ top: 4, right: 8, bottom: 4, left: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" allowDecimals={false} />
-                <YAxis type="category" dataKey="label" width={128} />
+                <XAxis hide type="number" allowDecimals={false} />
+                <YAxis axisLine={false} type="category" dataKey="label" tickLine={false} width={98} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#99C259" radius={[0, 10, 10, 0]} />
               </BarChart>
@@ -331,11 +351,11 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 
         <section className="bottom-grid">
           <Panel title="Mix de obra social" subtitle="Base de residentes actual">
-            <ResponsiveContainer width="100%" height={216}>
-              <BarChart data={dashboard.payerMix}>
+            <ResponsiveContainer width="100%" height={196}>
+              <BarChart data={dashboard.payerMix} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="label" />
-                <YAxis allowDecimals={false} />
+                <XAxis axisLine={false} dataKey="label" tickLine={false} />
+                <YAxis axisLine={false} allowDecimals={false} tickLine={false} width={30} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#155A55" radius={[10, 10, 0, 0]} />
               </BarChart>

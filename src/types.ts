@@ -10,6 +10,10 @@ export type KpiCard = {
   targetLabel: string;
   section: string;
   delta: number | null;
+  previousValue: number | null;
+  changeDirection: 'up' | 'down' | 'flat' | 'none';
+  isImprovement: boolean | null;
+  comparisonLabel: string;
   description: string;
 };
 

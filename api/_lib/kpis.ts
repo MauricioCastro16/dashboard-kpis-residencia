@@ -12,8 +12,14 @@ type KpiCard = {
   targetLabel: string;
   section: string;
   delta: number | null;
+  previousValue: number | null;
+  changeDirection: 'up' | 'down' | 'flat' | 'none';
+  isImprovement: boolean | null;
+  comparisonLabel: string;
   description: string;
 };
+
+type ChangeDirection = KpiCard['changeDirection'];
 
 type ActivityRow = {
   id: unknown;
@@ -71,10 +77,32 @@ function toDateLabel(value: unknown) {
   return Number.isNaN(parsed.getTime()) ? text.slice(0, 10) : parsed.toISOString().slice(0, 10);
 }
 
-function buildCard(card: Omit<KpiCard, 'delta'>, previousValue?: number) {
+function buildCard(
+  card: Omit<KpiCard, 'delta' | 'previousValue' | 'changeDirection' | 'isImprovement' | 'comparisonLabel'>,
+  previousValue?: number,
+  lowerIsBetter = false,
+): KpiCard {
+  const delta = previousValue === undefined ? null : round(card.value - previousValue);
+  let changeDirection: ChangeDirection = 'none';
+
+  if (delta !== null) {
+    changeDirection = Math.abs(delta) < 0.1 ? 'flat' : delta > 0 ? 'up' : 'down';
+  }
+
+  const isImprovement =
+    changeDirection === 'none' || changeDirection === 'flat'
+      ? null
+      : lowerIsBetter
+        ? (delta ?? 0) < 0
+        : (delta ?? 0) > 0;
+
   return {
     ...card,
-    delta: previousValue === undefined ? null : round(card.value - previousValue),
+    delta,
+    previousValue: previousValue ?? null,
+    changeDirection,
+    isImprovement,
+    comparisonLabel: previousValue === undefined ? 'Sin periodo previo' : 'vs periodo anterior',
   };
 }
 
@@ -91,6 +119,9 @@ export async function getDashboardData() {
     seriesRows,
     admissionFunnelRows,
     payerRows,
+    clinicalPeriodRows,
+    admissionPeriodRows,
+    reportPeriodRows,
   ] = await Promise.all([
     queryRows(`SELECT COUNT(*) AS total, AVG(edad) AS edad_promedio, AVG(dias_internado) AS dias_promedio FROM residentes`),
     queryRows(`SELECT grupo, descripcion_grupo, COUNT(*) AS cantidad FROM residentes GROUP BY grupo, descripcion_grupo ORDER BY grupo`),
@@ -130,6 +161,54 @@ export async function getDashboardData() {
     `),
     queryRows(`SELECT resultado AS label, COUNT(*) AS value FROM admisiones GROUP BY resultado ORDER BY value DESC`),
     queryRows(`SELECT obra_social AS label, COUNT(*) AS value FROM residentes GROUP BY obra_social ORDER BY value DESC`),
+    queryRows(`
+      WITH bounds AS (
+        SELECT MAX(fecha)::date AS max_fecha FROM registros_clinicos
+      )
+      SELECT
+        CASE
+          WHEN fecha >= bounds.max_fecha - INTERVAL '29 days' THEN 'actual'
+          WHEN fecha >= bounds.max_fecha - INTERVAL '59 days' THEN 'previo'
+        END AS periodo,
+        COUNT(*) AS total,
+        COUNT(*) FILTER (WHERE registro_completo) AS completos,
+        COUNT(*) FILTER (WHERE novedad_urgente) AS alertas,
+        COUNT(*) FILTER (WHERE derivacion_eme) AS derivaciones
+      FROM registros_clinicos, bounds
+      WHERE fecha >= bounds.max_fecha - INTERVAL '59 days'
+      GROUP BY periodo
+    `),
+    queryRows(`
+      WITH bounds AS (
+        SELECT MAX(fecha_consulta)::date AS max_fecha FROM admisiones
+      )
+      SELECT
+        CASE
+          WHEN fecha_consulta >= bounds.max_fecha - INTERVAL '89 days' THEN 'actual'
+          WHEN fecha_consulta >= bounds.max_fecha - INTERVAL '179 days' THEN 'previo'
+        END AS periodo,
+        COUNT(*) AS total,
+        COUNT(*) FILTER (WHERE resultado = 'Aceptado') AS aceptadas,
+        AVG(dias_hasta_ingreso) FILTER (WHERE resultado = 'Aceptado' AND dias_hasta_ingreso IS NOT NULL) AS dias_promedio,
+        COUNT(*) FILTER (WHERE resultado = 'Aceptado' AND vgi_completa) AS vgi_completas
+      FROM admisiones, bounds
+      WHERE fecha_consulta >= bounds.max_fecha - INTERVAL '179 days'
+      GROUP BY periodo
+    `),
+    queryRows(`
+      WITH bounds AS (
+        SELECT MAX(fecha)::date AS max_fecha FROM comunicacion_reportes_diarios
+      )
+      SELECT
+        CASE
+          WHEN fecha >= bounds.max_fecha - INTERVAL '29 days' THEN 'actual'
+          WHEN fecha >= bounds.max_fecha - INTERVAL '59 days' THEN 'previo'
+        END AS periodo,
+        AVG(cobertura_pct) AS cobertura_promedio
+      FROM comunicacion_reportes_diarios, bounds
+      WHERE fecha >= bounds.max_fecha - INTERVAL '59 days'
+      GROUP BY periodo
+    `),
   ]);
 
   const residentSummary = residentRows[0] ?? {};
@@ -141,6 +220,9 @@ export async function getDashboardData() {
     indicatorRows.map((row) => [String(row.clave), toNumber(row.valor)]),
   );
   const activities = activityRows as ActivityRow[];
+  const periodClinical = new Map(clinicalPeriodRows.map((row) => [String(row.periodo), row]));
+  const periodAdmissions = new Map(admissionPeriodRows.map((row) => [String(row.periodo), row]));
+  const periodReports = new Map(reportPeriodRows.map((row) => [String(row.periodo), row]));
 
   const totalRecords = toNumber(clinical.total);
   const completedRecords = toNumber(clinical.completos);
@@ -180,14 +262,65 @@ export async function getDashboardData() {
     tiempo_respuesta_alertas_min: toNumber(row.tiempo_respuesta_alertas_min),
   }));
 
+  const actualClinical = periodClinical.get('actual') ?? {};
+  const previousClinical = periodClinical.get('previo') ?? {};
+  const actualAdmissions = periodAdmissions.get('actual') ?? {};
+  const previousAdmissions = periodAdmissions.get('previo') ?? {};
+  const actualReports = periodReports.get('actual') ?? {};
+  const previousReports = periodReports.get('previo') ?? {};
+  const seriesPrevious = trend.length >= 5 ? trend[trend.length - 5] : trend.length >= 2 ? trend[trend.length - 2] : undefined;
+
+  const activityDates = activities
+    .map((activity) => new Date(toDateLabel(activity.fecha)).getTime())
+    .filter((time) => Number.isFinite(time));
+  const maxActivityTime = activityDates.length ? Math.max(...activityDates) : 0;
+  const dayMs = 24 * 60 * 60 * 1000;
+  const activityInRange = (startOffset: number, endOffset: number) =>
+    activities.filter((activity) => {
+      const time = new Date(toDateLabel(activity.fecha)).getTime();
+      return maxActivityTime && time >= maxActivityTime - startOffset * dayMs && time <= maxActivityTime - endOffset * dayMs;
+    });
+  const actualActivities = activityInRange(29, 0).filter((activity) => activity.realizada);
+  const previousActivities = activityInRange(59, 30).filter((activity) => activity.realizada);
+  const averageActivityParticipation = (items: ActivityRow[]) =>
+    items.length ? round(items.reduce((sum, activity) => sum + toNumber(activity.participacion_pct), 0) / items.length) : undefined;
+  const positiveMoodPct = (items: ActivityRow[]) => {
+    const totals = items.reduce(
+      (acc, activity) => {
+        const moods = activity.estados_animo ?? {};
+        acc.positive += toNumber(moods['Muy participativo']) + toNumber(moods.Participativo);
+        acc.total += Object.values(moods).reduce<number>((sum, value) => sum + toNumber(value), 0);
+        return acc;
+      },
+      { positive: 0, total: 0 },
+    );
+    return totals.total ? percent(totals.positive, totals.total) : undefined;
+  };
+
+  const previousValues = {
+    completitud_registros_pct: percent(toNumber(previousClinical.completos), toNumber(previousClinical.total)) || seriesPrevious?.completitud_registros_pct,
+    tiempo_respuesta_alertas_min: seriesPrevious?.tiempo_respuesta_alertas_min,
+    conversion_admisiones_pct: percent(toNumber(previousAdmissions.aceptadas), toNumber(previousAdmissions.total)),
+    tiempo_promedio_admision_dias: round(toNumber(previousAdmissions.dias_promedio)),
+    participacion_actividades_pct: averageActivityParticipation(previousActivities) ?? seriesPrevious?.participacion_actividades_pct,
+    cobertura_familiar_pct: round(toNumber(previousReports.cobertura_promedio)) || seriesPrevious?.cobertura_familiar_pct,
+    estado_animico_positivo_pct: positiveMoodPct(previousActivities),
+  };
+
+  current.completitud_registros_pct = percent(toNumber(actualClinical.completos), toNumber(actualClinical.total)) || current.completitud_registros_pct;
+  current.participacion_actividades_pct =
+    averageActivityParticipation(actualActivities) ?? current.participacion_actividades_pct;
+  current.cobertura_familiar_pct = round(toNumber(actualReports.cobertura_promedio)) || current.cobertura_familiar_pct;
+  const currentAdmissionConversion = percent(toNumber(actualAdmissions.aceptadas), toNumber(actualAdmissions.total)) || percent(acceptedAdmissions, totalAdmissions);
+  const currentAdmissionDays = round(toNumber(actualAdmissions.dias_promedio)) || round(toNumber(admissions.dias_promedio));
+  const currentPositiveMood = positiveMoodPct(actualActivities) ?? percent(moodTotals.positive, moodTotals.total);
+
   if (trend.length) {
     trend[trend.length - 1] = {
       ...trend[trend.length - 1],
       ...current,
     };
   }
-
-  const previous = trend.at(-2);
 
   const cards: KpiCard[] = [
     buildCard(
@@ -202,7 +335,7 @@ export async function getDashboardData() {
         section: 'Integración tecnológica',
         description: 'Turnos cerrados con signos vitales y novedades cargadas en Nexup.',
       },
-      previous?.completitud_registros_pct,
+      previousValues.completitud_registros_pct,
     ),
     buildCard(
       {
@@ -216,30 +349,35 @@ export async function getDashboardData() {
         section: 'Seguridad clínica',
         description: 'Tiempo promedio ante novedades urgentes.',
       },
-      previous?.tiempo_respuesta_alertas_min,
+      previousValues.tiempo_respuesta_alertas_min,
+      true,
     ),
     buildCard({
       id: 'conversion_admisiones_pct',
       title: 'Conversión de admisiones',
-      value: percent(acceptedAdmissions, totalAdmissions),
+      value: currentAdmissionConversion,
       unit: '%',
-      status: statusHigher(percent(acceptedAdmissions, totalAdmissions), 60, 45),
+      status: statusHigher(currentAdmissionConversion, 60, 45),
       target: 60,
       targetLabel: 'Meta >= 60%',
       section: 'Convenios e ingresos',
       description: 'Consultas que terminan en ingreso efectivo.',
-    }),
-    buildCard({
-      id: 'tiempo_promedio_admision_dias',
-      title: 'Tiempo de admisión',
-      value: round(toNumber(admissions.dias_promedio)),
-      unit: 'dias',
-      status: statusLower(round(toNumber(admissions.dias_promedio)), 5, 8),
-      target: 5,
-      targetLabel: 'Meta <= 5 dias',
-      section: 'Convenios e ingresos',
-      description: 'Días promedio desde consulta hasta ingreso.',
-    }),
+    }, previousValues.conversion_admisiones_pct),
+    buildCard(
+      {
+        id: 'tiempo_promedio_admision_dias',
+        title: 'Tiempo de admisión',
+        value: currentAdmissionDays,
+        unit: 'dias',
+        status: statusLower(currentAdmissionDays, 5, 8),
+        target: 5,
+        targetLabel: 'Meta <= 5 dias',
+        section: 'Convenios e ingresos',
+        description: 'Días promedio desde consulta hasta ingreso.',
+      },
+      previousValues.tiempo_promedio_admision_dias,
+      true,
+    ),
     buildCard(
       {
         id: 'participacion_actividades_pct',
@@ -252,7 +390,7 @@ export async function getDashboardData() {
         section: 'Bienestar',
         description: 'Participación promedio en actividades realizadas.',
       },
-      previous?.participacion_actividades_pct,
+      previousValues.participacion_actividades_pct,
     ),
     buildCard(
       {
@@ -268,19 +406,19 @@ export async function getDashboardData() {
         section: 'Comunicación familiar',
         description: 'Promedio de reportes diarios enviados a familias.',
       },
-      previous?.cobertura_familiar_pct,
+      previousValues.cobertura_familiar_pct,
     ),
     buildCard({
       id: 'estado_animico_positivo_pct',
       title: 'Ánimo positivo',
-      value: percent(moodTotals.positive, moodTotals.total),
+      value: currentPositiveMood,
       unit: '%',
-      status: statusHigher(percent(moodTotals.positive, moodTotals.total), 60, 45),
+      status: statusHigher(currentPositiveMood, 60, 45),
       target: 60,
       targetLabel: 'Meta >= 60%',
       section: 'Bienestar',
       description: 'Estados muy participativos o participativos en actividades.',
-    }),
+    }, previousValues.estado_animico_positivo_pct),
   ];
 
   return {
