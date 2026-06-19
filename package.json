@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "dev:vercel": "vercel dev",
-    "build": "tsc -b && vite build",
+    "build": "npm run db:setup && npm run build:app",
+    "build:app": "tsc -b && vite build",
     "db:setup": "node scripts/setup-db.mjs",
     "preview": "vite preview",
     "lint": "eslint .",

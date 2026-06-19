@@ -173,7 +173,6 @@ function App() {
           <div>
             <p className="eyebrow">La Fabiana</p>
             <h1>Dashboard ejecutivo</h1>
-            <p className="subtitle">KPIs gerenciales de admisión, atención clínica, comunicación y bienestar.</p>
           </div>
         </div>
 
@@ -218,24 +217,6 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
 
   return (
     <section className="powerbi-dashboard">
-      <aside className="powerbi-filters" aria-label="Filtros visuales">
-        <div className="filter-logo-card">
-          <img src={laFabianaLogo} alt="La Fabiana" />
-          <strong>LA FABIANA</strong>
-          <span>Control gerencial</span>
-        </div>
-
-        <FilterGroup title="Año" options={['2026', '2025']} checked="2026" />
-        <FilterGroup title="Mes" options={['ene', 'feb', 'mar', 'abr', 'may', 'jun']} checked="jun" />
-        <FilterGroup title="Grupo" options={['A', 'B', 'C', 'D']} checked="Todas" />
-
-        <div className="filter-icon-card">
-          <span>▦</span>
-          <strong>Datos vivos</strong>
-          <small>Neon + Vercel</small>
-        </div>
-      </aside>
-
       <div className="powerbi-main">
         <section className="powerbi-titlebar">
           <div>
@@ -246,6 +227,12 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
             <strong>{new Date(dashboard.generatedAt).toLocaleDateString('es-AR')}</strong>
             <small>Actualización automática</small>
           </div>
+        </section>
+
+        <section className="powerbi-filters" aria-label="Filtros visuales">
+          <FilterGroup title="Año" options={['2026', '2025']} checked="2026" />
+          <FilterGroup title="Mes" options={['ene', 'feb', 'mar', 'abr', 'may', 'jun']} checked="jun" />
+          <FilterGroup title="Grupo" options={['A', 'B', 'C', 'D']} checked="Todas" />
         </section>
 
         <section className="executive-strip">
@@ -283,9 +270,9 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
                 <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
                 <YAxis />
                 <Tooltip />
-                <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#99C259" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#42d4c8" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#ff4f9a" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </Panel>
@@ -303,7 +290,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
                 <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
                 <YAxis />
                 <Tooltip />
-                <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#ff4f9a" strokeWidth={3} fill="url(#alertGradient)" />
+                <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
               </AreaChart>
             </ResponsiveContainer>
           </Panel>
@@ -350,7 +337,7 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
                 <XAxis dataKey="label" />
                 <YAxis allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="value" fill="#42d4c8" radius={[10, 10, 0, 0]} />
+                <Bar dataKey="value" fill="#155A55" radius={[10, 10, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </Panel>
@@ -377,12 +364,13 @@ function FilterGroup({ title, options, checked }: { title: string; options: stri
   return (
     <section className="filter-group">
       <h3>{title}</h3>
-      {options.map((option) => (
-        <label key={option}>
-          <input readOnly checked={option === checked || checked === 'Todas'} type="checkbox" />
-          <span>{option}</span>
-        </label>
-      ))}
+      <div className="filter-options">
+        {options.map((option) => (
+          <button className={option === checked || checked === 'Todas' ? 'active' : ''} key={option} type="button">
+            {option}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

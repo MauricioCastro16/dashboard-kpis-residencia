@@ -56,6 +56,21 @@ function getIndicator(indicators: Map<string, number>, key: string) {
   return indicators.get(key) ?? 0;
 }
 
+function toDateLabel(value: unknown) {
+  if (value instanceof Date) {
+    return value.toISOString().slice(0, 10);
+  }
+
+  const text = String(value ?? '');
+
+  if (/^\d{4}-\d{2}-\d{2}/.test(text)) {
+    return text.slice(0, 10);
+  }
+
+  const parsed = new Date(text);
+  return Number.isNaN(parsed.getTime()) ? text.slice(0, 10) : parsed.toISOString().slice(0, 10);
+}
+
 function buildCard(card: Omit<KpiCard, 'delta'>, previousValue?: number) {
   return {
     ...card,
@@ -99,13 +114,13 @@ export async function getDashboardData() {
     queryRows(`SELECT AVG(asistencia_pct) AS asistencia_promedio FROM comunicacion_reuniones_mensuales`),
     queryRows(`SELECT clave, valor FROM indicadores_operativos`),
     queryRows(`
-      SELECT id, nombre, fecha, realizada, participantes, residentes_habilitados, participacion_pct, estados_animo
+      SELECT id, nombre, fecha::text AS fecha, realizada, participantes, residentes_habilitados, participacion_pct, estados_animo
       FROM actividades_bienestar
       ORDER BY fecha DESC
     `),
     queryRows(`
       SELECT
-        semana,
+        semana::text AS semana,
         completitud_registros_pct,
         participacion_actividades_pct,
         cobertura_familiar_pct,
@@ -158,7 +173,7 @@ export async function getDashboardData() {
   };
 
   const trend = seriesRows.map((row) => ({
-    semana: String(row.semana).slice(0, 10),
+    semana: toDateLabel(row.semana),
     completitud_registros_pct: toNumber(row.completitud_registros_pct),
     participacion_actividades_pct: toNumber(row.participacion_actividades_pct),
     cobertura_familiar_pct: toNumber(row.cobertura_familiar_pct),
@@ -301,7 +316,7 @@ export async function getDashboardData() {
     activities: activities.slice(0, 8).map((activity) => ({
       id: String(activity.id),
       nombre: String(activity.nombre),
-      fecha: String(activity.fecha).slice(0, 10),
+      fecha: toDateLabel(activity.fecha),
       realizada: activity.realizada,
       participantes: toNumber(activity.participantes),
       residentes_habilitados: toNumber(activity.residentes_habilitados),

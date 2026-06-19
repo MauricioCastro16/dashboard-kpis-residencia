@@ -887,3 +887,189 @@ th {
     justify-items: start;
   }
 }
+
+/* Light executive theme */
+.topbar {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(153, 194, 89, 0.2), transparent 32%),
+    linear-gradient(135deg, #ffffff 0%, #f8fbf3 62%, #fff7fb 100%);
+  border-color: rgba(21, 90, 85, 0.14);
+  box-shadow: 0 24px 70px rgba(21, 90, 85, 0.1);
+}
+
+.topbar h1 {
+  color: #155a55;
+}
+
+.tabs {
+  background: rgba(21, 90, 85, 0.08);
+}
+
+.tabs button {
+  color: #155a55;
+}
+
+.tabs button.active {
+  background: #155a55;
+  color: #ffffff;
+}
+
+.powerbi-dashboard {
+  display: block;
+  margin-top: 18px;
+}
+
+.powerbi-main {
+  width: 100%;
+}
+
+.powerbi-titlebar,
+.powerbi-dashboard .summary-tile,
+.powerbi-dashboard .kpi-card,
+.powerbi-dashboard .panel,
+.filter-group {
+  border: 1px solid rgba(21, 90, 85, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 46px rgba(21, 90, 85, 0.08);
+}
+
+.powerbi-titlebar {
+  background:
+    linear-gradient(90deg, rgba(21, 90, 85, 0.96), rgba(21, 90, 85, 0.86)),
+    #155a55;
+  border-radius: 24px;
+}
+
+.powerbi-titlebar span {
+  color: #cfe7a6;
+}
+
+.powerbi-titlebar h2,
+.titlebar-meta {
+  color: #ffffff;
+}
+
+.titlebar-meta small {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.powerbi-filters {
+  display: grid;
+  grid-template-columns: 0.8fr 1.6fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.filter-group {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 20px;
+}
+
+.filter-group h3 {
+  margin: 0;
+  color: #155a55;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-options button {
+  padding: 8px 12px;
+  border: 1px solid rgba(21, 90, 85, 0.14);
+  border-radius: 999px;
+  background: #f4f8ef;
+  color: #155a55;
+  font-size: 0.78rem;
+  box-shadow: none;
+}
+
+.filter-options button.active {
+  border-color: rgba(153, 194, 89, 0.55);
+  background: #99c259;
+  color: #102f2c;
+}
+
+.powerbi-dashboard .executive-strip,
+.powerbi-dashboard .kpi-grid,
+.powerbi-dashboard .chart-grid,
+.powerbi-dashboard .bottom-grid {
+  gap: 14px;
+}
+
+.powerbi-dashboard .summary-tile,
+.powerbi-dashboard .kpi-card,
+.powerbi-dashboard .panel {
+  border-radius: 20px;
+}
+
+.powerbi-dashboard .summary-tile span,
+.powerbi-dashboard .summary-tile small,
+.powerbi-dashboard .kpi-card p,
+.powerbi-dashboard .kpi-card__head span,
+.powerbi-dashboard .panel p,
+.powerbi-dashboard .activity-list span,
+.powerbi-dashboard .activity-list small {
+  color: #607872;
+}
+
+.powerbi-dashboard .summary-tile strong,
+.powerbi-dashboard .kpi-card h2,
+.powerbi-dashboard .panel h2,
+.powerbi-dashboard .activity-list strong,
+.powerbi-dashboard .legend-list span {
+  color: #173f3a;
+}
+
+.powerbi-dashboard .kpi-value {
+  color: #155a55;
+}
+
+.status-pill.optimo {
+  background: rgba(46, 160, 67, 0.14);
+  color: #1f7a34;
+}
+
+.status-pill.tolerable,
+.status-pill.seguimiento {
+  background: rgba(246, 179, 35, 0.18);
+  color: #98620b;
+}
+
+.status-pill.deficiente {
+  background: rgba(149, 3, 70, 0.12);
+  color: #950346;
+}
+
+.powerbi-dashboard .recharts-cartesian-grid line {
+  stroke: rgba(21, 90, 85, 0.12);
+}
+
+.powerbi-dashboard .recharts-text {
+  fill: #607872;
+}
+
+.powerbi-dashboard .activity-list div {
+  border: 1px solid rgba(21, 90, 85, 0.1);
+  background: #f8fbf3;
+}
+
+@media (max-width: 920px) {
+  .powerbi-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-group {
+    grid-template-columns: 1fr;
+  }
+}
