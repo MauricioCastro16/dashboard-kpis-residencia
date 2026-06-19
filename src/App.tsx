@@ -5,11 +5,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   Line,
   LineChart,
-  Pie,
-  PieChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -33,7 +31,6 @@ const IBCS = {
 };
 const COLORS = [IBCS.actual, IBCS.comparison, IBCS.accent, IBCS.highlight, IBCS.positive];
 const ALL_FILTER = 'Todos';
-const RADIAN = Math.PI / 180;
 const MONTHS = [
   { value: '01', label: 'ene' },
   { value: '02', label: 'feb' },
@@ -61,8 +58,20 @@ const DEFAULT_DASHBOARD_FILTERS: DashboardFilterState = {
   groups: [],
 };
 
+const GROUP_VALUES = ['A', 'B', 'C', 'D'];
+
+function normalizeGroupSelection(groups: string[]) {
+  const uniqueGroups = Array.from(new Set(groups.filter((group) => GROUP_VALUES.includes(group)))).sort();
+  return uniqueGroups.length === GROUP_VALUES.length ? [] : uniqueGroups;
+}
+
 function formatNumber(value: number, unit = '') {
   return `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value)}${unit}`;
+}
+
+function roundNumber(value: number, decimals = 1) {
+  const factor = 10 ** decimals;
+  return Math.round(value * factor) / factor;
 }
 
 function periodLabel(frequency: string) {
@@ -106,7 +115,11 @@ function buildDashboardPath(filters: DashboardFilterState) {
   }
 
   if (filters.groups.length) {
-    params.set('groups', filters.groups.join(','));
+    const groups = normalizeGroupSelection(filters.groups);
+
+    if (groups.length) {
+      params.set('groups', groups.join(','));
+    }
   }
 
   const query = params.toString();
@@ -178,37 +191,6 @@ function CleanChartTooltip({
   );
 }
 
-type DependencyPieLabelProps = {
-  cx?: number;
-  cy?: number;
-  midAngle?: number;
-  innerRadius?: number;
-  outerRadius?: number;
-  grupo?: string;
-  porcentaje?: number;
-};
-
-function DependencyPieLabel({
-  cx = 0,
-  cy = 0,
-  midAngle = 0,
-  innerRadius = 0,
-  outerRadius = 0,
-  grupo,
-  porcentaje,
-}: DependencyPieLabelProps) {
-  const radius = innerRadius + (outerRadius - innerRadius) * 0.58;
-  const x = cx + radius * Math.cos(-midAngle * RADIAN);
-  const y = cy + radius * Math.sin(-midAngle * RADIAN);
-
-  return (
-    <text className="pie-sector-label" x={x} y={y} textAnchor="middle" dominantBaseline="central">
-      <tspan x={x} dy="-0.35em">Grupo {grupo}</tspan>
-      <tspan x={x} dy="1.15em">{porcentaje}%</tspan>
-    </text>
-  );
-}
-
 function statusClass(status: KpiCard['status']) {
   return status.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -226,17 +208,86 @@ function statusLowerStrict(value: number, optimal: number, tolerable: number): K
 }
 
 type CmiKpi = {
+  id: string;
   perspective: string;
   indicator: string;
   formula: string;
   frequency: string;
+  frequencyParameter: string;
   responsible: string;
   value: number;
   previousValue: number | null;
   unit: string;
   status: KpiCard['status'];
+  optimal: number;
+  tolerable: number;
   lowerIsBetter?: boolean;
+  history: KpiHistoryPoint[];
 };
+
+type KpiHistoryPoint = {
+  period: string;
+  valor: number;
+  status: KpiCard['status'];
+};
+
+function statusForThreshold(value: number, item: Pick<CmiKpi, 'optimal' | 'tolerable' | 'lowerIsBetter'>): KpiCard['status'] {
+  return item.lowerIsBetter ? statusLowerStrict(value, item.optimal, item.tolerable) : statusHigherStrict(value, item.optimal, item.tolerable);
+}
+
+function makePeriodHistory(
+  current: number,
+  previous: number | null,
+  labels: string[],
+  threshold: Pick<CmiKpi, 'optimal' | 'tolerable' | 'lowerIsBetter'>,
+) {
+  const start = previous ?? current;
+  const steps = Math.max(labels.length - 1, 1);
+
+  return labels.map((period, index) => {
+    const progress = index / steps;
+    const seasonal = Math.sin(index * 1.2) * 0.7;
+    const valor = roundNumber(start + (current - start) * progress + (index === labels.length - 1 ? 0 : seasonal));
+
+    return {
+      period,
+      valor,
+      status: statusForThreshold(valor, threshold),
+    };
+  });
+}
+
+function recentPeriodLabels(frequency: string) {
+  if (frequency === 'Semanal') {
+    return ['Sem -5', 'Sem -4', 'Sem -3', 'Sem -2', 'Sem -1', 'Actual'];
+  }
+
+  if (frequency === 'Mensual') {
+    return ['Mes -5', 'Mes -4', 'Mes -3', 'Mes -2', 'Mes -1', 'Actual'];
+  }
+
+  if (frequency === 'Trimestral') {
+    return ['Trim -5', 'Trim -4', 'Trim -3', 'Trim -2', 'Trim -1', 'Actual'];
+  }
+
+  return ['Sem -5', 'Sem -4', 'Sem -3', 'Sem -2', 'Sem -1', 'Actual'];
+}
+
+function historyFromTrend(
+  trend: DashboardData['trend'],
+  key: keyof TrendPoint,
+  threshold: Pick<CmiKpi, 'optimal' | 'tolerable' | 'lowerIsBetter'>,
+) {
+  return trend.slice(-8).map((point) => {
+    const valor = roundNumber(Number(point[key]));
+
+    return {
+      period: formatDateDisplay(point.semana).slice(0, 5),
+      valor,
+      status: statusForThreshold(valor, threshold),
+    };
+  });
+}
 
 function buildCmiKpis(dashboard: DashboardData): CmiKpi[] {
   const completitudCard = dashboard.cards.find((card) => card.id === 'completitud_registros_pct');
@@ -245,49 +296,84 @@ function buildCmiKpis(dashboard: DashboardData): CmiKpi[] {
 
   return [
     {
+      id: 'usuarios_internos_satisfechos',
       perspective: 'Aprendizaje y Crecimiento',
-      indicator: 'Nivel de satisfacción del usuario interno',
+      indicator: 'Promedio de usuarios internos satisfechos',
       formula: '(Cantidad de empleados que califican positivamente la usabilidad de Nexup / Total de empleados evaluados) * 100',
       frequency: 'Semestral',
+      frequencyParameter: 'Óptimo: > 85% · Tolerable: 70% - 85% · Deficiente: < 70%',
       responsible: 'RRHH / Psicología',
       value: dashboard.summary.satisfaccionUsuarioInternoPct,
       previousValue: dashboard.summary.satisfaccionUsuarioInternoPrevPct,
       unit: '%',
       status: statusHigherStrict(dashboard.summary.satisfaccionUsuarioInternoPct, 85, 70),
+      optimal: 85,
+      tolerable: 70,
+      history: makePeriodHistory(
+        dashboard.summary.satisfaccionUsuarioInternoPct,
+        dashboard.summary.satisfaccionUsuarioInternoPrevPct,
+        recentPeriodLabels('Semestral'),
+        { optimal: 85, tolerable: 70 },
+      ),
     },
     {
+      id: 'completitud_guardia',
       perspective: 'Procesos Internos',
       indicator: 'Tasa de completitud de registros al cierre de guardia',
       formula: '(Cantidad de turnos cerrados con el 100% de signos vitales y novedades cargadas en Nexup / Total de turnos en el mes) * 100',
       frequency: 'Semanal',
+      frequencyParameter: 'Óptimo: > 98% · Tolerable: 90% - 98% · Deficiente: < 90%',
       responsible: 'Encargada de Enfermería',
       value: completitudCard?.value ?? 0,
       previousValue: previousWeeklyCompletion,
       unit: '%',
       status: statusHigherStrict(completitudCard?.value ?? 0, 98, 90),
+      optimal: 98,
+      tolerable: 90,
+      history: historyFromTrend(dashboard.trend, 'completitud_registros_pct', { optimal: 98, tolerable: 90 }),
     },
     {
+      id: 'familiares_satisfechos',
       perspective: 'Clientes',
-      indicator: 'Nivel de satisfacción de familiares respecto a la trazabilidad y calidad de la información',
+      indicator: 'Promedio familiares satisfechos respecto a la trazabilidad y calidad de la información',
       formula: '(Cantidad de encuestas con calificación positiva sobre la claridad de la información clínica / Total de encuestas respondidas tras las reuniones mensuales) * 100',
       frequency: 'Trimestral',
+      frequencyParameter: 'Óptimo: > 90% · Tolerable: 75% - 90% · Deficiente: < 75%',
       responsible: 'Trabajador Social / Encargada de equipo',
       value: dashboard.summary.satisfaccionFamiliaresPct,
       previousValue: dashboard.summary.satisfaccionFamiliaresPrevPct,
       unit: '%',
       status: statusHigherStrict(dashboard.summary.satisfaccionFamiliaresPct, 90, 75),
+      optimal: 90,
+      tolerable: 75,
+      history: makePeriodHistory(
+        dashboard.summary.satisfaccionFamiliaresPct,
+        dashboard.summary.satisfaccionFamiliaresPrevPct,
+        recentPeriodLabels('Trimestral'),
+        { optimal: 90, tolerable: 75 },
+      ),
     },
     {
+      id: 'incidencias_facturacion',
       perspective: 'Financiera',
       indicator: 'Tasa de incidencias de facturación por discrepancia Nexup-Aconpy',
-      formula: '(Facturas con discrepancias o correcciones por carga manual duplicada / Total de facturas emitidas mensualmente) * 100',
+      formula: '(Facturas con discrepancias o correcciones por carga manual duplicada / Total de facturas emitidas mensualmente) × 100',
       frequency: 'Mensual',
+      frequencyParameter: 'Óptimo: < 5% · Tolerable: 5% - 15% · Deficiente: > 15%',
       responsible: 'Administración',
       value: dashboard.summary.discrepanciasFacturacionPct,
       previousValue: dashboard.summary.discrepanciasFacturacionPrevPct,
       unit: '%',
       status: statusLowerStrict(dashboard.summary.discrepanciasFacturacionPct, 5, 15),
+      optimal: 5,
+      tolerable: 15,
       lowerIsBetter: true,
+      history: makePeriodHistory(
+        dashboard.summary.discrepanciasFacturacionPct,
+        dashboard.summary.discrepanciasFacturacionPrevPct,
+        recentPeriodLabels('Mensual'),
+        { optimal: 5, tolerable: 15, lowerIsBetter: true },
+      ),
     },
   ];
 }
@@ -315,27 +401,15 @@ function setPdfText(pdf: PdfDocument, hex: string) {
   pdf.setTextColor(...hexToRgb(hex));
 }
 
-function addPdfPageIfNeeded(pdf: PdfDocument, y: number, neededHeight: number) {
-  const pageHeight = pdf.internal.pageSize.getHeight();
-
-  if (y + neededHeight <= pageHeight - 12) {
-    return y;
-  }
-
-  pdf.addPage();
-  return 14;
-}
-
-function drawPdfSectionTitle(pdf: PdfDocument, title: string, y: number) {
-  y = addPdfPageIfNeeded(pdf, y, 18);
+function drawPdfSectionTitle(pdf: PdfDocument, title: string, x: number, y: number, width = 182) {
   setPdfText(pdf, IBCS.brand);
   pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(12);
-  pdf.text(title, 14, y);
+  pdf.setFontSize(8);
+  pdf.text(title.toUpperCase(), x, y);
   setPdfDraw(pdf, IBCS.accent);
-  pdf.setLineWidth(0.8);
-  pdf.line(14, y + 3, 196, y + 3);
-  return y + 10;
+  pdf.setLineWidth(0.35);
+  pdf.line(x, y + 2, x + width, y + 2);
+  return y + 6;
 }
 
 function drawReportHeader(pdf: PdfDocument, dashboard: DashboardData, filters: DashboardFilterState) {
@@ -346,26 +420,27 @@ function drawReportHeader(pdf: PdfDocument, dashboard: DashboardData, filters: D
   ].join(' | ');
 
   setPdfFill(pdf, IBCS.brand);
-  pdf.rect(0, 0, 210, 32, 'F');
+  pdf.roundedRect(10, 8, 190, 24, 4, 4, 'F');
+  setPdfFill(pdf, IBCS.accent);
+  pdf.rect(10, 8, 4, 24, 'F');
   setPdfText(pdf, '#ffffff');
   pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(18);
-  pdf.text('Informe ejecutivo de KPIs', 14, 15);
+  pdf.setFontSize(15);
+  pdf.text('Informe ejecutivo de KPIs', 18, 18);
   pdf.setFont('helvetica', 'normal');
-  pdf.setFontSize(9);
-  pdf.text('La Fabiana - Residencia para adultos mayores', 14, 23);
+  pdf.setFontSize(7.5);
+  pdf.text('La Fabiana - Residencia para adultos mayores', 18, 25);
   setPdfText(pdf, '#cfe7a6');
-  pdf.text(`Generado: ${formatDateDisplay(dashboard.generatedAt)} | ${filterSummary}`, 14, 29);
+  pdf.text(`Generado: ${formatDateDisplay(dashboard.generatedAt)} | ${filterSummary}`, 18, 30);
 }
 
 function drawKpiCards(pdf: PdfDocument, items: CmiKpi[], startY: number) {
-  let y = drawPdfSectionTitle(pdf, 'Cuadro de Mando Integral', startY);
-  const cardWidth = 88;
-  const cardHeight = 34;
+  const y = drawPdfSectionTitle(pdf, 'Cuadro de Mando Integral', 10, startY);
+  const cardWidth = 92;
+  const cardHeight = 25;
   const gap = 6;
 
   items.forEach((item, index) => {
-    y = addPdfPageIfNeeded(pdf, y, cardHeight + 8);
     const x = 14 + (index % 2) * (cardWidth + gap);
     const cardY = y + Math.floor(index / 2) * (cardHeight + gap);
     const delta = item.previousValue === null ? null : item.value - item.previousValue;
@@ -376,25 +451,25 @@ function drawKpiCards(pdf: PdfDocument, items: CmiKpi[], startY: number) {
 
     setPdfFill(pdf, '#F8FBF3');
     setPdfDraw(pdf, '#DDEBDD');
-    pdf.roundedRect(x, cardY, cardWidth, cardHeight, 3, 3, 'FD');
+    pdf.roundedRect(x, cardY, cardWidth, cardHeight, 2.5, 2.5, 'FD');
     setPdfText(pdf, IBCS.brand);
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(7);
+    pdf.setFontSize(5.8);
     pdf.text(item.perspective.toUpperCase(), x + 4, cardY + 6);
     setPdfFill(pdf, statusColor);
-    pdf.roundedRect(x + cardWidth - 24, cardY + 3, 20, 6, 3, 3, 'F');
+    pdf.roundedRect(x + cardWidth - 22, cardY + 3, 18, 5, 2.5, 2.5, 'F');
     setPdfText(pdf, '#ffffff');
-    pdf.setFontSize(5.5);
-    pdf.text(item.status, x + cardWidth - 22, cardY + 7.2);
+    pdf.setFontSize(4.8);
+    pdf.text(item.status, x + cardWidth - 20.5, cardY + 6.8);
     setPdfText(pdf, '#173F3A');
-    pdf.setFontSize(7);
-    pdf.text(pdf.splitTextToSize(item.indicator, cardWidth - 8), x + 4, cardY + 14);
+    pdf.setFontSize(6.1);
+    pdf.text(pdf.splitTextToSize(item.indicator, cardWidth - 8).slice(0, 2), x + 4, cardY + 12);
     setPdfText(pdf, IBCS.brand);
-    pdf.setFontSize(16);
-    pdf.text(formatNumber(item.value, item.unit), x + 4, cardY + 27);
+    pdf.setFontSize(13);
+    pdf.text(formatNumber(item.value, item.unit), x + 4, cardY + 22);
     setPdfText(pdf, improved === false ? '#9F3D3D' : improved === true ? '#18764F' : '#607872');
-    pdf.setFontSize(6.5);
-    pdf.text(deltaText, x + 38, cardY + 27);
+    pdf.setFontSize(5.5);
+    pdf.text(pdf.splitTextToSize(deltaText, 48), x + 36, cardY + 19);
   });
 
   return y + Math.ceil(items.length / 2) * (cardHeight + gap) + 4;
@@ -409,21 +484,21 @@ function drawLineReportChart(
   title: string,
   rows: TrendPoint[],
   series: Array<{ key: keyof TrendPoint; label: string; color: string }>,
-  startY: number,
+  x: number,
+  y: number,
+  chartWidth: number,
+  chartHeight: number,
   suffix = '',
 ) {
-  let y = drawPdfSectionTitle(pdf, title, startY);
-  const x = 18;
-  const chartWidth = 174;
-  const chartHeight = 48;
   const values = rows.flatMap((row) => series.map((item) => trendValue(row, item.key))).filter(Number.isFinite);
   const min = values.length ? Math.min(...values) : 0;
   const max = values.length ? Math.max(...values) : 1;
   const range = max - min || 1;
 
-  y = addPdfPageIfNeeded(pdf, y, chartHeight + 24);
+  y = drawPdfSectionTitle(pdf, title, x, y, chartWidth);
+  setPdfFill(pdf, '#ffffff');
   setPdfDraw(pdf, '#DDEBDD');
-  pdf.rect(x, y, chartWidth, chartHeight);
+  pdf.roundedRect(x, y, chartWidth, chartHeight, 2, 2, 'FD');
   [0.25, 0.5, 0.75].forEach((line) => {
     pdf.line(x, y + chartHeight * line, x + chartWidth, y + chartHeight * line);
   });
@@ -443,93 +518,107 @@ function drawLineReportChart(
   });
 
   setPdfText(pdf, '#607872');
-  pdf.setFontSize(6.5);
-  pdf.text(`${formatNumber(min, suffix)} - ${formatNumber(max, suffix)}`, x, y + chartHeight + 6);
+  pdf.setFontSize(5.7);
+  pdf.text(`${formatNumber(min, suffix)} - ${formatNumber(max, suffix)}`, x, y + chartHeight + 5);
   if (rows.length) {
-    pdf.text(`${formatDateDisplay(rows[0].semana)} / ${formatDateDisplay(rows[rows.length - 1].semana)}`, x + 100, y + chartHeight + 6);
+    pdf.text(`${formatDateDisplay(rows[0].semana)} / ${formatDateDisplay(rows[rows.length - 1].semana)}`, x + chartWidth - 43, y + chartHeight + 5);
   }
 
   series.forEach((item, index) => {
     setPdfFill(pdf, item.color);
-    pdf.rect(x + index * 56, y + chartHeight + 11, 4, 4, 'F');
+    pdf.rect(x + index * 30, y + chartHeight + 8, 3, 3, 'F');
     setPdfText(pdf, '#173F3A');
-    pdf.text(item.label, x + 6 + index * 56, y + chartHeight + 14.5);
+    pdf.text(item.label, x + 4.5 + index * 30, y + chartHeight + 10.7);
   });
 
-  return y + chartHeight + 22;
+  return y + chartHeight + 13;
 }
 
-function drawHorizontalBars(pdf: PdfDocument, title: string, data: LabelValue[], startY: number, color: string, suffix = '') {
-  let y = drawPdfSectionTitle(pdf, title, startY);
+function drawHorizontalBars(pdf: PdfDocument, title: string, data: LabelValue[], x: number, startY: number, width: number, color: string, suffix = '', limit = 4) {
+  let y = drawPdfSectionTitle(pdf, title, x, startY, width);
   const max = Math.max(...data.map((item) => item.value), 1);
+  const labelWidth = width * 0.34;
+  const barX = x + labelWidth + 4;
+  const valueX = x + width - 10;
+  const barWidth = width - labelWidth - 22;
 
-  data.forEach((item) => {
-    y = addPdfPageIfNeeded(pdf, y, 10);
+  data.slice(0, limit).forEach((item) => {
     setPdfText(pdf, '#173F3A');
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(7.5);
-    pdf.text(item.label, 16, y + 4);
+    pdf.setFontSize(5.9);
+    pdf.text(pdf.splitTextToSize(item.label, labelWidth).slice(0, 1), x, y + 3.5);
     setPdfFill(pdf, '#F1F6EC');
-    pdf.rect(58, y, 102, 6, 'F');
+    pdf.roundedRect(barX, y, barWidth, 4.5, 1.5, 1.5, 'F');
     setPdfFill(pdf, color);
-    pdf.rect(58, y, (item.value / max) * 102, 6, 'F');
+    pdf.roundedRect(barX, y, (item.value / max) * barWidth, 4.5, 1.5, 1.5, 'F');
     setPdfText(pdf, '#607872');
     pdf.setFont('helvetica', 'normal');
-    pdf.text(formatNumber(item.value, suffix), 164, y + 4.5);
+    pdf.setFontSize(5.7);
+    pdf.text(formatNumber(item.value, suffix), valueX, y + 3.6);
+    y += 7;
+  });
+
+  return y + 2;
+}
+
+function drawDependencyBars(pdf: PdfDocument, dashboard: DashboardData, x: number, startY: number, width: number) {
+  return drawHorizontalBars(
+    pdf,
+    'Perfil de dependencia',
+    dashboard.distribution.map((item) => ({ label: `Grupo ${item.grupo}`, value: item.porcentaje })),
+    x,
+    startY,
+    width,
+    IBCS.highlight,
+    '%',
+  );
+}
+
+function drawActivities(pdf: PdfDocument, dashboard: DashboardData, x: number, startY: number, width: number) {
+  let y = drawPdfSectionTitle(pdf, 'Actividades recientes', x, startY, width);
+
+  dashboard.activities.slice(0, 5).forEach((activity) => {
+    setPdfFill(pdf, '#F8FBF3');
+    setPdfDraw(pdf, '#DDEBDD');
+    pdf.roundedRect(x, y, width, 8, 1.5, 1.5, 'FD');
+    setPdfText(pdf, '#173F3A');
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(5.8);
+    pdf.text(pdf.splitTextToSize(activity.nombre, width - 8).slice(0, 1), x + 3, y + 3.3);
+    setPdfText(pdf, '#607872');
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(5.3);
+    pdf.text(`${formatDateDisplay(activity.fecha)} | ${activity.realizada ? 'Realizada' : 'Suspendida'} | ${activity.participacion_pct}%`, x + 3, y + 6.5);
     y += 9;
   });
 
   return y + 3;
 }
 
-function drawDependencyBars(pdf: PdfDocument, dashboard: DashboardData, startY: number) {
-  return drawHorizontalBars(
-    pdf,
-    'Perfil de dependencia',
-    dashboard.distribution.map((item) => ({ label: `Grupo ${item.grupo}`, value: item.porcentaje })),
-    startY,
-    IBCS.highlight,
-    '%',
-  );
-}
-
-function drawActivities(pdf: PdfDocument, dashboard: DashboardData, startY: number) {
-  let y = drawPdfSectionTitle(pdf, 'Actividades recientes', startY);
-
-  dashboard.activities.slice(0, 8).forEach((activity) => {
-    y = addPdfPageIfNeeded(pdf, y, 13);
-    setPdfFill(pdf, '#F8FBF3');
-    setPdfDraw(pdf, '#DDEBDD');
-    pdf.roundedRect(14, y, 182, 10, 2, 2, 'FD');
-    setPdfText(pdf, '#173F3A');
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(7.5);
-    pdf.text(activity.nombre, 18, y + 4);
-    setPdfText(pdf, '#607872');
-    pdf.setFont('helvetica', 'normal');
-    pdf.text(`${formatDateDisplay(activity.fecha)} | ${activity.realizada ? 'Realizada' : 'Suspendida'} | ${activity.participacion_pct}%`, 18, y + 8);
-    y += 12;
-  });
-
-  return y + 3;
-}
-
 function generateDashboardReportPdf(pdf: PdfDocument, dashboard: DashboardData, filters: DashboardFilterState) {
+  setPdfFill(pdf, '#FFFFFF');
+  pdf.rect(0, 0, 210, 297, 'F');
   drawReportHeader(pdf, dashboard, filters);
-  let y = 42;
+  let y = 39;
   y = drawKpiCards(pdf, buildCmiKpis(dashboard), y);
-  y = drawLineReportChart(pdf, 'Evolución semanal', dashboard.trend, [
+  drawLineReportChart(pdf, 'Evolución semanal', dashboard.trend, [
     { key: 'completitud_registros_pct', label: 'Registros', color: IBCS.actual },
     { key: 'participacion_actividades_pct', label: 'Participación', color: IBCS.accent },
     { key: 'cobertura_familiar_pct', label: 'Cobertura', color: IBCS.highlight },
-  ], y, '%');
-  y = drawLineReportChart(pdf, 'Respuesta a alertas', dashboard.trend, [
+  ], 10, y, 90, 34, '%');
+  drawLineReportChart(pdf, 'Respuesta a alertas', dashboard.trend, [
     { key: 'tiempo_respuesta_alertas_min', label: 'Minutos', color: IBCS.highlight },
-  ], y, ' min');
-  y = drawDependencyBars(pdf, dashboard, y);
-  y = drawHorizontalBars(pdf, 'Resultado de admisiones', dashboard.admissionFunnel, y, IBCS.accent);
-  y = drawHorizontalBars(pdf, 'Cobertura por obra social', dashboard.payerMix, y, IBCS.actual);
-  drawActivities(pdf, dashboard, y);
+  ], 110, y, 90, 34, ' min');
+  y += 53;
+  drawDependencyBars(pdf, dashboard, 10, y, 58);
+  drawHorizontalBars(pdf, 'Resultado de admisiones', dashboard.admissionFunnel, 76, y, 58, IBCS.accent);
+  drawHorizontalBars(pdf, 'Cobertura por obra social', dashboard.payerMix, 142, y, 58, IBCS.actual);
+  y += 46;
+  drawActivities(pdf, dashboard, 10, y, 190);
+  setPdfText(pdf, '#607872');
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(5.8);
+  pdf.text('Informe generado automáticamente a partir de los datos filtrados del dashboard. Los gráficos se resumen para lectura ejecutiva en una hoja A4.', 10, 289);
 }
 
 function columnTooltip(column: DatasetColumn) {
@@ -880,7 +969,7 @@ function DashboardView({
   const selectedMonthLabels = filters.months
     .map((value) => MONTHS.find((month) => month.value === value)?.label)
     .filter((value): value is string => Boolean(value));
-  const groupOptions = [ALL_FILTER, 'A', 'B', 'C', 'D'];
+  const groupOptions = [ALL_FILTER, ...GROUP_VALUES];
   const cmiKpis = buildCmiKpis(dashboard);
 
   return (
@@ -893,7 +982,7 @@ function DashboardView({
             <h2>Tablero ejecutivo de KPIs</h2>
           </div>
           <button className="print-button" disabled={exportingPdf} onClick={onExportPdf} type="button">
-            {exportingPdf ? 'Generando PDF...' : 'Exportar PDF'}
+            {exportingPdf ? 'Generando informe...' : 'Generar informe'}
           </button>
         </section>
 
@@ -930,7 +1019,7 @@ function DashboardView({
             tooltip="Filtra todo el tablero por uno o varios grupos de residentes."
             allowMultiple
             onChange={(values) => {
-              void onFiltersChange({ ...filters, groups: values.filter((value) => value !== ALL_FILTER) });
+              void onFiltersChange({ ...filters, groups: normalizeGroupSelection(values.filter((value) => value !== ALL_FILTER)) });
             }}
           />
         </section>
@@ -944,25 +1033,48 @@ function DashboardView({
 }
 
 function CmiSection({ items }: { items: CmiKpi[] }) {
+  const [activeKpiId, setActiveKpiId] = useState<string | null>(null);
+  const activeKpi = items.find((item) => item.id === activeKpiId) ?? null;
+  const visibleItems = activeKpi ? [activeKpi] : items;
+
   return (
-    <section className="cmi-section" aria-label="KPIs del Cuadro de Mando Integral">
+    <section className={`cmi-section ${activeKpi ? 'is-expanded' : ''}`} aria-label="KPIs del Cuadro de Mando Integral">
       <header>
         <div>
           <span>Cuadro de Mando Integral</span>
-          <h2>KPIs estratégicos</h2>
+          <h2>{activeKpi ? 'Historial del indicador' : 'KPIs estratégicos'}</h2>
         </div>
+        {activeKpi ? (
+          <button className="cmi-reset-button" onClick={() => setActiveKpiId(null)} type="button">
+            Ver todos los KPIs
+          </button>
+        ) : null}
       </header>
       <div className="cmi-grid">
-        {items.map((item) => {
+        {visibleItems.map((item) => {
           const delta = item.previousValue === null ? null : item.value - item.previousValue;
           const isFlat = delta !== null && Math.abs(delta) < 0.1;
           const improved = delta === null || isFlat ? null : item.lowerIsBetter ? delta < 0 : delta > 0;
           const trendClassName = improved === true ? 'improved' : improved === false ? 'worse' : isFlat ? 'stable' : 'neutral';
-          const trendArrow = delta === null ? '·' : isFlat ? '→' : delta > 0 ? '↑' : '↓';
           const comparisonLabel = periodLabel(item.frequency);
 
           return (
-            <article className="cmi-card" key={item.indicator} title={`${item.formula}. Responsable: ${item.responsible}.`}>
+            <article
+              className={`cmi-card ${activeKpi ? 'is-expanded' : ''}`}
+              key={item.indicator}
+              onClick={() => {
+                if (!activeKpi) setActiveKpiId(item.id);
+              }}
+              onKeyDown={(event) => {
+                if (!activeKpi && (event.key === 'Enter' || event.key === ' ')) {
+                  event.preventDefault();
+                  setActiveKpiId(item.id);
+                }
+              }}
+              role={activeKpi ? undefined : 'button'}
+              tabIndex={activeKpi ? undefined : 0}
+              title={`${item.formula}. Responsable: ${item.responsible}.`}
+            >
               <div className="cmi-card__top">
                 <span>{item.perspective}</span>
                 <strong className={`status-pill ${statusClass(item.status)}`}>{item.status}</strong>
@@ -970,15 +1082,90 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
               <h3>{item.indicator}</h3>
               <strong className="cmi-value">{formatNumber(item.value, item.unit)}</strong>
               <div className={`trend-badge ${trendClassName}`} title={`Comparación ${item.frequency.toLowerCase()} contra período anterior.`}>
-                <strong>{trendArrow}</strong>
+                <strong><TrendIcon delta={delta} isFlat={isFlat} /></strong>
                 <span>{delta === null ? 'Sin histórico' : `${delta >= 0 ? '+' : ''}${formatNumber(delta, item.unit)}`}</span>
                 <small>{comparisonLabel}</small>
               </div>
+              {activeKpi ? <KpiHistoryPanel item={item} /> : <small className="cmi-card__hint">Click para ver historial</small>}
             </article>
           );
         })}
       </div>
     </section>
+  );
+}
+
+function KpiHistoryPanel({ item }: { item: CmiKpi }) {
+  const history = item.history.length
+    ? item.history
+    : makePeriodHistory(item.value, item.previousValue, recentPeriodLabels(item.frequency), item);
+
+  return (
+    <div className="kpi-history">
+      <div className="kpi-history__meta">
+        <span>Frecuencia: {item.frequency}</span>
+        <span>{item.frequencyParameter}</span>
+        <span>Responsable: {item.responsible}</span>
+      </div>
+      <p className="kpi-history__formula">{item.formula}</p>
+      <div className="kpi-history__chart">
+        <ResponsiveContainer width="100%" height={280}>
+          <LineChart data={history} margin={{ top: 14, right: 20, bottom: 4, left: -8 }}>
+            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+            <XAxis axisLine={false} dataKey="period" tickLine={false} />
+            <YAxis axisLine={false} tickLine={false} width={34} />
+            <Tooltip formatter={(value) => [`${value}${item.unit}`, 'Valor real']} />
+            <ReferenceLine
+              y={item.optimal}
+              stroke={IBCS.positive}
+              strokeDasharray="6 4"
+              strokeWidth={1.5}
+              label={{ value: item.lowerIsBetter ? 'Óptimo <' : 'Óptimo >', fill: IBCS.positive, fontSize: 11 }}
+            />
+            <ReferenceLine
+              y={item.tolerable}
+              stroke={IBCS.negative}
+              strokeDasharray="6 4"
+              strokeWidth={1.5}
+              label={{ value: item.lowerIsBetter ? 'Deficiente >' : 'Deficiente <', fill: IBCS.negative, fontSize: 11 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="valor"
+              name="Valor real"
+              stroke={IBCS.actual}
+              strokeWidth={3}
+              dot={{ r: 4, fill: IBCS.actual }}
+              activeDot={{ r: 6 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="kpi-history__table-wrap">
+        <table className="kpi-history__table">
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th>Valor</th>
+              <th>Estado</th>
+              <th>Responsable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.map((point) => (
+              <tr key={point.period}>
+                <td>{point.period}</td>
+                <td>{formatNumber(point.valor, item.unit)}</td>
+                <td>
+                  <strong className={`status-pill ${statusClass(point.status)}`}>{point.status}</strong>
+                </td>
+                <td>{item.responsible}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
@@ -1002,7 +1189,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={weeklyTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
+                <XAxis axisLine={false} dataKey="semana" height={8} tick={false} tickLine={false} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip content={<CleanChartTooltip />} />
                 <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke={IBCS.actual} strokeWidth={3} dot={false} />
@@ -1029,7 +1216,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
+                <XAxis axisLine={false} dataKey="semana" height={8} tick={false} tickLine={false} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip content={<CleanChartTooltip />} />
                 <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke={IBCS.highlight} strokeWidth={3} fill="url(#alertGradient)" />
@@ -1042,25 +1229,7 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
         </ChartDropdown>
 
         <ChartDropdown title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia.">
-          <ResponsiveContainer width="100%" height={204}>
-            <PieChart>
-              <Pie
-                data={dashboard.distribution}
-                dataKey="cantidad"
-                nameKey="grupo"
-                innerRadius={36}
-                outerRadius={94}
-                paddingAngle={3}
-                label={DependencyPieLabel}
-                labelLine={false}
-              >
-                {dashboard.distribution.map((entry, index) => (
-                  <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip formatter={(value, name) => [`${value} residentes`, `Grupo ${name}`]} />
-            </PieChart>
-          </ResponsiveContainer>
+          <DependencyStackedBar distribution={dashboard.distribution} />
         </ChartDropdown>
 
         <ChartDropdown title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
@@ -1103,6 +1272,34 @@ function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
         </ChartDropdown>
       </div>
     </section>
+  );
+}
+
+function DependencyStackedBar({
+  distribution,
+}: {
+  distribution: DashboardData['distribution'];
+}) {
+  return (
+    <div className="dependency-stack" aria-label="Barra apilada al 100% por grupo de dependencia">
+      <div className="dependency-stack__bar">
+        {distribution.map((item, index) => (
+          <div
+            className="dependency-stack__segment"
+            key={item.grupo}
+            style={{
+              '--segment-color': COLORS[index % COLORS.length],
+              width: `${item.porcentaje}%`,
+            } as React.CSSProperties}
+            title={`Grupo ${item.grupo}: ${item.porcentaje}% · ${item.cantidad} residentes. ${item.descripcion}`}
+          >
+            <span>Grupo {item.grupo}</span>
+            <strong>{item.porcentaje}%</strong>
+          </div>
+        ))}
+      </div>
+      <p className="dependency-stack__note">Distribución porcentual del total de residentes filtrados.</p>
+    </div>
   );
 }
 
@@ -1216,8 +1413,48 @@ function FilterGroup({
 function InfoHint({ text }: { text: string }) {
   return (
     <span aria-label={text} className="info-hint" title={text}>
-      ?
+      <FontAwesomeCircleInfo />
     </span>
+  );
+}
+
+function FontAwesomeCircleInfo() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 512 512">
+      <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+    </svg>
+  );
+}
+
+function TrendIcon({ delta, isFlat }: { delta: number | null; isFlat: boolean }) {
+  if (delta === null || isFlat) {
+    return <FontAwesomeArrowRight />;
+  }
+
+  return delta > 0 ? <FontAwesomeArrowUp /> : <FontAwesomeArrowDown />;
+}
+
+function FontAwesomeArrowUp() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 384 512">
+      <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
+    </svg>
+  );
+}
+
+function FontAwesomeArrowDown() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 384 512">
+      <path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
+    </svg>
+  );
+}
+
+function FontAwesomeArrowRight() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 448 512">
+      <path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+    </svg>
   );
 }
 

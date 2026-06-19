@@ -130,6 +130,15 @@ function andFilter(filters: SqlFilter[]) {
   return { clause: clauses.length ? `WHERE ${clauses.join(' AND ')}` : '', params };
 }
 
+function normalizeFilters(filters: DashboardFilters): DashboardFilters {
+  const groups = Array.from(new Set((filters.groups ?? []).filter((group) => /^[A-D]$/.test(group)))).sort();
+
+  return {
+    ...filters,
+    groups: groups.length === 4 ? [] : groups,
+  };
+}
+
 function buildCard(
   card: Omit<KpiCard, 'delta' | 'previousValue' | 'changeDirection' | 'isImprovement' | 'comparisonLabel'>,
   previousValue?: number,
@@ -160,6 +169,7 @@ function buildCard(
 }
 
 export async function getDashboardData(filters: DashboardFilters = {}) {
+  filters = normalizeFilters(filters);
   const residentFilter = groupFilter('grupo', filters);
   const clinicalFilter = andFilter([
     dateFilter('rc.fecha', filters),

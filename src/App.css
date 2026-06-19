@@ -1034,6 +1034,12 @@ th {
   text-transform: none;
 }
 
+.info-hint svg {
+  width: 10px;
+  height: 10px;
+  fill: currentcolor;
+}
+
 .summary-tile span,
 .panel h2,
 .editor-form label span {
@@ -1093,10 +1099,24 @@ th {
   color: #155a55;
 }
 
+.cmi-reset-button {
+  padding: 9px 13px;
+  border: 1px solid rgba(21, 90, 85, 0.14);
+  border-radius: 999px;
+  background: #f4f8ef;
+  color: #155a55;
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
 .cmi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+.cmi-section.is-expanded .cmi-grid {
+  grid-template-columns: 1fr;
 }
 
 .cmi-card {
@@ -1108,6 +1128,24 @@ th {
   border: 1px solid rgba(21, 90, 85, 0.1);
   border-radius: 18px;
   background: #f8fbf3;
+}
+
+.cmi-card[role='button'] {
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.cmi-card[role='button']:hover,
+.cmi-card[role='button']:focus-visible {
+  border-color: rgba(153, 194, 89, 0.55);
+  box-shadow: 0 18px 40px rgba(21, 90, 85, 0.12);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.cmi-card.is-expanded {
+  min-height: 0;
+  background: #ffffff;
 }
 
 .cmi-card__top {
@@ -1135,6 +1173,82 @@ th {
   color: #155a55;
   font-size: 2.1rem;
   line-height: 1;
+}
+
+.cmi-card__hint {
+  margin-top: auto;
+  color: #607872;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.kpi-history {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.kpi-history__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kpi-history__meta span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(21, 90, 85, 0.08);
+  color: #155a55;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.kpi-history__formula {
+  margin: 0;
+  color: #607872;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.kpi-history__chart {
+  min-height: 280px;
+  padding: 12px;
+  border: 1px solid rgba(21, 90, 85, 0.1);
+  border-radius: 16px;
+  background: #fbfdf8;
+}
+
+.kpi-history__table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(21, 90, 85, 0.1);
+  border-radius: 16px;
+}
+
+.kpi-history__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  color: #173f3a;
+  font-size: 0.82rem;
+}
+
+.kpi-history__table th,
+.kpi-history__table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(21, 90, 85, 0.08);
+  text-align: left;
+}
+
+.kpi-history__table th {
+  color: #155a55;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kpi-history__table tr:last-child td {
+  border-bottom: 0;
 }
 
 .dashboard-dropdowns {
@@ -1299,6 +1413,12 @@ th {
   background: rgba(255, 255, 255, 0.68);
 }
 
+.trend-badge strong svg {
+  width: 9px;
+  height: 9px;
+  fill: currentcolor;
+}
+
 .trend-badge small {
   grid-column: 2;
   color: inherit;
@@ -1351,14 +1471,62 @@ th {
   fill: #607872;
 }
 
-.pie-sector-label {
-  fill: #ffffff;
-  stroke: rgba(16, 47, 44, 0.56);
-  stroke-width: 3px;
-  paint-order: stroke;
+.dependency-stack {
+  display: grid;
+  align-content: center;
+  min-height: 204px;
+  gap: 14px;
+}
+
+.dependency-stack__bar {
+  display: flex;
+  width: 100%;
+  min-height: 92px;
+  overflow: hidden;
+  border: 1px solid rgba(21, 90, 85, 0.12);
+  border-radius: 18px;
+  background: #f4f8ef;
+}
+
+.dependency-stack__segment {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 58px;
+  padding: 10px 6px;
+  background: var(--segment-color);
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(16, 47, 44, 0.5);
+}
+
+.dependency-stack__segment + .dependency-stack__segment {
+  border-left: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.dependency-stack__segment span,
+.dependency-stack__segment strong {
+  display: block;
+  line-height: 1.05;
+}
+
+.dependency-stack__segment span {
   font-size: 0.72rem;
   font-weight: 900;
-  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.dependency-stack__segment strong {
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+.dependency-stack__note {
+  margin: 0;
+  color: #607872;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
 }
 
 .chart-tooltip {
