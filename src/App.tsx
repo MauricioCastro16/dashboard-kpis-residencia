@@ -22,7 +22,16 @@ import type { DashboardData, DatasetColumn, DatasetConfig, DatasetResponse, Data
 import laFabianaLogo from '../la-fabiana-logo.png';
 import pinguinosLogo from '../pinguinos-del-nordeste.png';
 
-const COLORS = ['#99C259', '#155A55', '#950346', '#E1B84E', '#6BAF92'];
+const IBCS = {
+  actual: '#0C3549',
+  comparison: '#CCCCCC',
+  positive: '#44C088',
+  negative: '#ED7373',
+  brand: '#155A55',
+  accent: '#99C259',
+  highlight: '#950346',
+};
+const COLORS = [IBCS.actual, IBCS.comparison, IBCS.accent, IBCS.highlight, IBCS.positive];
 const ALL_FILTER = 'Todos';
 const MONTHS = [
   { value: '01', label: 'ene' },
@@ -53,6 +62,14 @@ const DEFAULT_DASHBOARD_FILTERS: DashboardFilterState = {
 
 function formatNumber(value: number, unit = '') {
   return `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value)}${unit}`;
+}
+
+function periodLabel(frequency: string) {
+  if (frequency === 'Semanal') return 'vs semana anterior';
+  if (frequency === 'Mensual') return 'vs mes anterior';
+  if (frequency === 'Trimestral') return 'vs trimestre anterior';
+  if (frequency === 'Semestral') return 'vs semestre anterior';
+  return 'vs período anterior';
 }
 
 function formatDateDisplay(value: unknown) {
@@ -617,6 +634,7 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
           const improved = delta === null || isFlat ? null : item.lowerIsBetter ? delta < 0 : delta > 0;
           const trendClassName = improved === true ? 'improved' : improved === false ? 'worse' : isFlat ? 'stable' : 'neutral';
           const trendArrow = delta === null ? '·' : isFlat ? '→' : delta > 0 ? '↑' : '↓';
+          const comparisonLabel = periodLabel(item.frequency);
 
           return (
             <article className="cmi-card" key={item.indicator} title={`${item.formula}. Responsable: ${item.responsible}.`}>
@@ -629,8 +647,11 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
               <div className={`trend-badge ${trendClassName}`} title={`Comparación ${item.frequency.toLowerCase()} contra período anterior.`}>
                 <strong>{trendArrow}</strong>
                 <span>{delta === null ? 'Sin histórico' : `${delta >= 0 ? '+' : ''}${formatNumber(delta, item.unit)}`}</span>
-                <small>{item.frequency}</small>
+                <small>{comparisonLabel}</small>
               </div>
+              <p className="cmi-previous">
+                Anterior: {item.previousValue === null ? 'sin dato' : formatNumber(item.previousValue, item.unit)}
+              </p>
             </article>
           );
         })}
@@ -654,10 +675,10 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
                 <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip labelFormatter={formatDateDisplay} />
-                <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
-                <Line type="linear" dataKey="tendencia_completitud_registros_pct" name="Tendencia registros %" stroke="#155A55" strokeDasharray="6 6" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke={IBCS.actual} strokeWidth={3} dot={false} />
+                <Line type="linear" dataKey="tendencia_completitud_registros_pct" name="Tendencia registros %" stroke={IBCS.comparison} strokeDasharray="6 6" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke={IBCS.accent} strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke={IBCS.highlight} strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -671,16 +692,16 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
               <AreaChart data={alertTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                 <defs>
                   <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
-                    <stop offset="95%" stopColor="#950346" stopOpacity={0.04} />
+                    <stop offset="5%" stopColor={IBCS.highlight} stopOpacity={0.62} />
+                    <stop offset="95%" stopColor={IBCS.highlight} stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis axisLine={false} dataKey="semana" height={18} interval="preserveStartEnd" tickLine={false} tickFormatter={formatDateDisplay} />
                 <YAxis axisLine={false} tickLine={false} width={30} />
                 <Tooltip labelFormatter={formatDateDisplay} />
-                <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
-                <Line type="linear" dataKey="tendencia_tiempo_respuesta_alertas_min" name="Tendencia minutos" stroke="#155A55" strokeDasharray="6 6" strokeWidth={2} dot={false} />
+                <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke={IBCS.highlight} strokeWidth={3} fill="url(#alertGradient)" />
+                <Line type="linear" dataKey="tendencia_tiempo_respuesta_alertas_min" name="Tendencia minutos" stroke={IBCS.comparison} strokeDasharray="6 6" strokeWidth={2} dot={false} />
               </AreaChart>
             </ResponsiveContainer>
           ) : (
@@ -716,7 +737,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
               <XAxis hide type="number" allowDecimals={false} />
               <YAxis axisLine={false} type="category" dataKey="label" tickLine={false} width={98} />
               <Tooltip />
-              <Bar dataKey="value" fill="#99C259" radius={[0, 10, 10, 0]} />
+              <Bar dataKey="value" fill={IBCS.accent} radius={[0, 10, 10, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartDropdown>
@@ -730,7 +751,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
               <XAxis axisLine={false} dataKey="label" tickLine={false} />
               <YAxis axisLine={false} allowDecimals={false} tickLine={false} width={30} />
               <Tooltip />
-              <Bar dataKey="value" fill="#155A55" radius={[10, 10, 0, 0]} />
+              <Bar dataKey="value" fill={IBCS.actual} radius={[10, 10, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartDropdown>
@@ -764,7 +785,7 @@ function ChartDropdown({
   children: React.ReactNode;
 }) {
   return (
-    <details className="chart-dropdown" open={forceOpen || undefined}>
+    <details className="chart-dropdown" {...(forceOpen ? { open: true } : { defaultOpen: true })}>
       <summary title={tooltip}>
         <span>{title}</span>
         <InfoHint text={tooltip} />
