@@ -41,6 +41,7 @@ export type DashboardData = {
     completitudVgiPct: number;
     asistenciaReunionesPct: number;
     discrepanciasFacturacionPct: number;
+    satisfaccionFamiliaresPct: number;
     satisfaccionUsuarioInternoPct: number;
     incidentesMedicacion: number;
   };

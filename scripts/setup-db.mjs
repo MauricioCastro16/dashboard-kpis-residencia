@@ -71,6 +71,36 @@ function splitSqlStatements(schema) {
     .filter(Boolean);
 }
 
+async function insertRows(table, columns, rows, mapper, chunkSize = 400) {
+  if (!rows.length) {
+    return;
+  }
+
+  const columnNames = columns.map((column) => column.name).join(', ');
+
+  for (let start = 0; start < rows.length; start += chunkSize) {
+    const chunk = rows.slice(start, start + chunkSize);
+    const values = [];
+    const placeholders = chunk.map((row, rowIndex) => {
+      const mapped = mapper(row);
+      values.push(...mapped);
+
+      return `(${columns
+        .map((column, columnIndex) => {
+          const paramIndex = rowIndex * columns.length + columnIndex + 1;
+          return `$${paramIndex}${column.cast ?? ''}`;
+        })
+        .join(', ')})`;
+    });
+
+    await sql.query(
+      `INSERT INTO ${table} (${columnNames})
+       VALUES ${placeholders.join(', ')}`,
+      values,
+    );
+  }
+}
+
 loadEnvFile();
 
 const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
@@ -108,116 +138,157 @@ const actividades = readJson('actividades_bienestar.json');
 const kpis = readJson('kpis.json');
 const serieTemporal = readJson('serie_temporal_kpis.json');
 
-for (const residente of residentes) {
-  await sql.query(
-    `INSERT INTO residentes
-      (id, nombre, edad, grupo, descripcion_grupo, dias_internado, obra_social, apto_salida, fecha_ingreso)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-    [
-      residente.id,
-      residente.nombre,
-      residente.edad,
-      residente.grupo,
-      residente.descripcion_grupo,
-      residente.dias_internado,
-      residente.obra_social,
-      residente.apto_salida,
-      residente.fecha_ingreso,
-    ],
-  );
-}
+await insertRows(
+  'residentes',
+  [
+    { name: 'id' },
+    { name: 'nombre' },
+    { name: 'edad' },
+    { name: 'grupo' },
+    { name: 'descripcion_grupo' },
+    { name: 'dias_internado' },
+    { name: 'obra_social' },
+    { name: 'apto_salida' },
+    { name: 'fecha_ingreso' },
+  ],
+  residentes,
+  (residente) => [
+    residente.id,
+    residente.nombre,
+    residente.edad,
+    residente.grupo,
+    residente.descripcion_grupo,
+    residente.dias_internado,
+    residente.obra_social,
+    residente.apto_salida,
+    residente.fecha_ingreso,
+  ],
+);
 
-for (const registro of registrosClinicos) {
-  await sql.query(
-    `INSERT INTO registros_clinicos
-      (residente_id, fecha, hora, turno, profesional, signos_vitales, medicacion_administrada,
-       registro_completo, novedad_urgente, derivacion_eme, estado_animo, observaciones)
-     VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7::jsonb, $8, $9, $10, $11, $12)`,
-    [
-      registro.residente_id,
-      registro.fecha,
-      registro.hora,
-      registro.turno,
-      registro.profesional,
-      JSON.stringify(registro.signos_vitales),
-      JSON.stringify(registro.medicacion_administrada),
-      registro.registro_completo,
-      registro.novedad_urgente,
-      registro.derivacion_eme,
-      registro.estado_animo,
-      registro.observaciones,
-    ],
-  );
-}
+await insertRows(
+  'registros_clinicos',
+  [
+    { name: 'residente_id' },
+    { name: 'fecha' },
+    { name: 'hora' },
+    { name: 'turno' },
+    { name: 'profesional' },
+    { name: 'signos_vitales', cast: '::jsonb' },
+    { name: 'medicacion_administrada', cast: '::jsonb' },
+    { name: 'registro_completo' },
+    { name: 'novedad_urgente' },
+    { name: 'derivacion_eme' },
+    { name: 'estado_animo' },
+    { name: 'observaciones' },
+  ],
+  registrosClinicos,
+  (registro) => [
+    registro.residente_id,
+    registro.fecha,
+    registro.hora,
+    registro.turno,
+    registro.profesional,
+    JSON.stringify(registro.signos_vitales),
+    JSON.stringify(registro.medicacion_administrada),
+    registro.registro_completo,
+    registro.novedad_urgente,
+    registro.derivacion_eme,
+    registro.estado_animo,
+    registro.observaciones,
+  ],
+);
 
-for (const admision of admisiones) {
-  await sql.query(
-    `INSERT INTO admisiones
-      (id, fecha_consulta, fecha_ingreso, dias_hasta_ingreso, resultado, grupo_asignado, vgi_completa, obra_social)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-    [
-      admision.id,
-      admision.fecha_consulta,
-      admision.fecha_ingreso,
-      admision.dias_hasta_ingreso,
-      admision.resultado,
-      admision.grupo_asignado,
-      admision.vgi_completa,
-      admision.obra_social,
-    ],
-  );
-}
+await insertRows(
+  'admisiones',
+  [
+    { name: 'id' },
+    { name: 'fecha_consulta' },
+    { name: 'fecha_ingreso' },
+    { name: 'dias_hasta_ingreso' },
+    { name: 'resultado' },
+    { name: 'grupo_asignado' },
+    { name: 'vgi_completa' },
+    { name: 'obra_social' },
+  ],
+  admisiones,
+  (admision) => [
+    admision.id,
+    admision.fecha_consulta,
+    admision.fecha_ingreso,
+    admision.dias_hasta_ingreso,
+    admision.resultado,
+    admision.grupo_asignado,
+    admision.vgi_completa,
+    admision.obra_social,
+  ],
+);
 
-for (const actividad of actividades) {
-  await sql.query(
-    `INSERT INTO actividades_bienestar
-      (id, nombre, fecha, realizada, motivo_suspension, residentes_habilitados, participantes,
-       participacion_pct, estados_animo, registrado_en_nexup)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10)`,
-    [
-      actividad.id,
-      actividad.nombre,
-      actividad.fecha,
-      actividad.realizada,
-      actividad.motivo_suspension,
-      actividad.residentes_habilitados,
-      actividad.participantes,
-      actividad.participacion_pct,
-      JSON.stringify(actividad.estados_animo),
-      actividad.registrado_en_nexup,
-    ],
-  );
-}
+await insertRows(
+  'actividades_bienestar',
+  [
+    { name: 'id' },
+    { name: 'nombre' },
+    { name: 'fecha' },
+    { name: 'realizada' },
+    { name: 'motivo_suspension' },
+    { name: 'residentes_habilitados' },
+    { name: 'participantes' },
+    { name: 'participacion_pct' },
+    { name: 'estados_animo', cast: '::jsonb' },
+    { name: 'registrado_en_nexup' },
+  ],
+  actividades,
+  (actividad) => [
+    actividad.id,
+    actividad.nombre,
+    actividad.fecha,
+    actividad.realizada,
+    actividad.motivo_suspension,
+    actividad.residentes_habilitados,
+    actividad.participantes,
+    actividad.participacion_pct,
+    JSON.stringify(actividad.estados_animo),
+    actividad.registrado_en_nexup,
+  ],
+);
 
-for (const reporte of comunicacion.reportes_diarios) {
-  await sql.query(
-    `INSERT INTO comunicacion_reportes_diarios
-      (fecha, reportes_enviados, total_residentes, cobertura_pct, visitas_recibidas, visitas_con_firma)
-     VALUES ($1, $2, $3, $4, $5, $6)`,
-    [
-      reporte.fecha,
-      reporte.reportes_enviados,
-      reporte.total_residentes,
-      reporte.cobertura_pct,
-      reporte.visitas_recibidas,
-      reporte.visitas_con_firma,
-    ],
-  );
-}
+await insertRows(
+  'comunicacion_reportes_diarios',
+  [
+    { name: 'fecha' },
+    { name: 'reportes_enviados' },
+    { name: 'total_residentes' },
+    { name: 'cobertura_pct' },
+    { name: 'visitas_recibidas' },
+    { name: 'visitas_con_firma' },
+  ],
+  comunicacion.reportes_diarios,
+  (reporte) => [
+    reporte.fecha,
+    reporte.reportes_enviados,
+    reporte.total_residentes,
+    reporte.cobertura_pct,
+    reporte.visitas_recibidas,
+    reporte.visitas_con_firma,
+  ],
+);
 
-for (const reunion of comunicacion.reuniones_mensuales) {
-  await sql.query(
-    `INSERT INTO comunicacion_reuniones_mensuales
-      (fecha, familias_convocadas, familias_presentes, asistencia_pct)
-     VALUES ($1, $2, $3, $4)`,
-    [
-      reunion.fecha,
-      reunion.familias_convocadas,
-      reunion.familias_presentes,
-      reunion.asistencia_pct,
-    ],
-  );
-}
+await insertRows(
+  'comunicacion_reuniones_mensuales',
+  [
+    { name: 'fecha' },
+    { name: 'familias_convocadas' },
+    { name: 'familias_presentes' },
+    { name: 'asistencia_pct' },
+  ],
+  comunicacion.reuniones_mensuales,
+  (reunion) => [
+    reunion.fecha,
+    reunion.familias_convocadas,
+    reunion.familias_presentes,
+    reunion.asistencia_pct,
+  ],
+);
 
 const indicadores = [
   [
@@ -242,27 +313,30 @@ const indicadores = [
   ],
 ];
 
-for (const indicador of indicadores) {
-  await sql.query(
-    `INSERT INTO indicadores_operativos (clave, valor, descripcion)
-     VALUES ($1, $2, $3)`,
-    indicador,
-  );
-}
+await insertRows(
+  'indicadores_operativos',
+  [{ name: 'clave' }, { name: 'valor' }, { name: 'descripcion' }],
+  indicadores,
+  (indicador) => indicador,
+);
 
-for (const punto of serieTemporal) {
-  await sql.query(
-    `INSERT INTO serie_temporal_kpis
-      (semana, completitud_registros_pct, participacion_actividades_pct, cobertura_familiar_pct, tiempo_respuesta_alertas_min)
-     VALUES ($1, $2, $3, $4, $5)`,
-    [
-      punto.semana,
-      punto.completitud_registros_pct,
-      punto.participacion_actividades_pct,
-      punto.cobertura_familiar_pct,
-      punto.tiempo_respuesta_alertas_min,
-    ],
-  );
-}
+await insertRows(
+  'serie_temporal_kpis',
+  [
+    { name: 'semana' },
+    { name: 'completitud_registros_pct' },
+    { name: 'participacion_actividades_pct' },
+    { name: 'cobertura_familiar_pct' },
+    { name: 'tiempo_respuesta_alertas_min' },
+  ],
+  serieTemporal,
+  (punto) => [
+    punto.semana,
+    punto.completitud_registros_pct,
+    punto.participacion_actividades_pct,
+    punto.cobertura_familiar_pct,
+    punto.tiempo_respuesta_alertas_min,
+  ],
+);
 
 console.log(`Base inicializada: ${residentes.length} residentes, ${registrosClinicos.length} registros clinicos.`);

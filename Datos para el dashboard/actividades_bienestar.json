@@ -1,200 +1,4149 @@
 [
   {
-    "id": "ACT001",
-    "nombre": "Taller de coro",
-    "fecha": "2026-06-03",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 33,
-    "participantes": 29,
-    "participacion_pct": 87.9,
-    "estados_animo": {
-      "Muy participativo": 15,
-      "Participativo": 5,
-      "Apático": 6,
-      "No participó": 4
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT002",
-    "nombre": "Sesión de pintura",
-    "fecha": "2026-05-21",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 32,
-    "participantes": 20,
-    "participacion_pct": 62.5,
-    "estados_animo": {
-      "Muy participativo": 15,
-      "Participativo": 11,
-      "Apático": 3,
-      "No participó": 3
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT003",
-    "nombre": "Radio en vivo",
-    "fecha": "2026-05-30",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 34,
-    "participantes": 23,
-    "participacion_pct": 67.6,
-    "estados_animo": {
-      "Muy participativo": 10,
-      "Participativo": 11,
-      "Apático": 3,
-      "No participó": 3
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT004",
-    "nombre": "Salida al parque",
-    "fecha": "2026-06-16",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 29,
-    "participantes": 21,
-    "participacion_pct": 72.4,
-    "estados_animo": {
-      "Muy participativo": 19,
-      "Participativo": 12,
-      "Apático": 4,
-      "No participó": 1
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT005",
-    "nombre": "Misa",
-    "fecha": "2026-06-11",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 36,
-    "participantes": 24,
-    "participacion_pct": 66.7,
-    "estados_animo": {
-      "Muy participativo": 11,
-      "Participativo": 7,
-      "Apático": 5,
-      "No participó": 2
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT006",
-    "nombre": "Taller de memoria",
-    "fecha": "2026-05-22",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 33,
-    "participantes": 25,
-    "participacion_pct": 75.8,
-    "estados_animo": {
-      "Muy participativo": 11,
-      "Participativo": 12,
-      "Apático": 5,
-      "No participó": 2
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT007",
+    "id": "ACT0001",
     "nombre": "Gimnasia suave",
-    "fecha": "2026-05-19",
+    "fecha": "2025-01-01",
     "realizada": true,
     "motivo_suspension": null,
-    "residentes_habilitados": 34,
+    "residentes_habilitados": 48,
     "participantes": 28,
-    "participacion_pct": 82.4,
-    "estados_animo": {
-      "Muy participativo": 20,
-      "Participativo": 11,
-      "Apático": 2,
-      "No participó": 3
-    },
-    "registrado_en_nexup": true
-  },
-  {
-    "id": "ACT008",
-    "nombre": "Bingo recreativo",
-    "fecha": "2026-05-27",
-    "realizada": true,
-    "motivo_suspension": null,
-    "residentes_habilitados": 33,
-    "participantes": 22,
-    "participacion_pct": 66.7,
+    "participacion_pct": 58,
     "estados_animo": {
       "Muy participativo": 12,
-      "Participativo": 9,
-      "Apático": 5,
-      "No participó": 1
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 20
     },
     "registrado_en_nexup": true
   },
   {
-    "id": "ACT009",
-    "nombre": "Tarde de películas",
-    "fecha": "2026-06-02",
+    "id": "ACT0002",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-01-04",
     "realizada": true,
     "motivo_suspension": null,
-    "residentes_habilitados": 28,
-    "participantes": 17,
-    "participacion_pct": 60.7,
+    "residentes_habilitados": 39,
+    "participantes": 21,
+    "participacion_pct": 55.1,
     "estados_animo": {
-      "Muy participativo": 11,
+      "Muy participativo": 7,
       "Participativo": 7,
       "Apático": 6,
-      "No participó": 4
+      "No participó": 18
     },
     "registrado_en_nexup": true
   },
   {
-    "id": "ACT010",
-    "nombre": "Cumpleaños del mes",
-    "fecha": "2026-05-31",
+    "id": "ACT0003",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-01-07",
     "realizada": true,
     "motivo_suspension": null,
-    "residentes_habilitados": 32,
-    "participantes": 19,
-    "participacion_pct": 59.4,
+    "residentes_habilitados": 38,
+    "participantes": 25,
+    "participacion_pct": 65.1,
     "estados_animo": {
-      "Muy participativo": 19,
-      "Participativo": 9,
-      "Apático": 3,
-      "No participó": 4
+      "Muy participativo": 12,
+      "Participativo": 5,
+      "Apático": 5,
+      "No participó": 13
     },
     "registrado_en_nexup": true
   },
   {
-    "id": "ACT011",
-    "nombre": "Taller de manualidades",
-    "fecha": "2026-05-19",
+    "id": "ACT0004",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-01-10",
     "realizada": false,
-    "motivo_suspension": "Clima adverso",
-    "residentes_habilitados": 36,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 41,
     "participantes": 0,
     "participacion_pct": 0,
-    "estados_animo": {},
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 41
+    },
     "registrado_en_nexup": false
   },
   {
-    "id": "ACT012",
-    "nombre": "Visita musical",
-    "fecha": "2026-06-02",
+    "id": "ACT0005",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-01-13",
     "realizada": true,
     "motivo_suspension": null,
-    "residentes_habilitados": 31,
-    "participantes": 18,
-    "participacion_pct": 58.1,
+    "residentes_habilitados": 38,
+    "participantes": 21,
+    "participacion_pct": 56.3,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 5,
+      "Apático": 4,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0006",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-01-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 29,
+    "participacion_pct": 65.3,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 8,
+      "Apático": 9,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0007",
+    "nombre": "Salida al parque",
+    "fecha": "2025-01-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 28,
+    "participacion_pct": 58.4,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0008",
+    "nombre": "Misa",
+    "fecha": "2025-01-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 26,
+    "participacion_pct": 66.5,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0009",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-01-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 26,
+    "participacion_pct": 67.5,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 5,
+      "Apático": 5,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0010",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-01-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 25,
+    "participacion_pct": 63.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0011",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-01-31",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 26,
+    "participacion_pct": 54.7,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 21
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0012",
+    "nombre": "Taller de coro",
+    "fecha": "2025-02-03",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 25,
+    "participacion_pct": 61.2,
+    "estados_animo": {
+      "Muy participativo": 8,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0013",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-02-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 24,
+    "participacion_pct": 62.3,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0014",
+    "nombre": "Salida al parque",
+    "fecha": "2025-02-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 34,
+    "participacion_pct": 67.3,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 13,
+      "Apático": 9,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0015",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-02-12",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 32,
+    "participacion_pct": 67.4,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 10,
+      "Apático": 8,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0016",
+    "nombre": "Cine debate",
+    "fecha": "2025-02-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 25,
+    "participacion_pct": 57.5,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0017",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-02-18",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 31,
+    "participacion_pct": 69.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 10,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0018",
+    "nombre": "Cine debate",
+    "fecha": "2025-02-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 29,
+    "participacion_pct": 65.6,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0019",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-02-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 24,
+    "participacion_pct": 63.6,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 7,
+      "Apático": 5,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0020",
+    "nombre": "Misa",
+    "fecha": "2025-02-27",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 27,
+    "participacion_pct": 65.7,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 8,
+      "Apático": 8,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0021",
+    "nombre": "Sesion de pintura",
+    "fecha": "2025-03-02",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 35,
+    "participacion_pct": 70.3,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 9,
+      "Apático": 9,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0022",
+    "nombre": "Misa",
+    "fecha": "2025-03-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 23,
+    "participacion_pct": 61.4,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 6,
+      "Apático": 3,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0023",
+    "nombre": "Cine debate",
+    "fecha": "2025-03-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 28,
+    "participacion_pct": 68.4,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 6,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0024",
+    "nombre": "Cine debate",
+    "fecha": "2025-03-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 24,
+    "participacion_pct": 61.5,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0025",
+    "nombre": "Salida al parque",
+    "fecha": "2025-03-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 26,
+    "participacion_pct": 60.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0026",
+    "nombre": "Misa",
+    "fecha": "2025-03-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 31,
+    "participacion_pct": 68.6,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 9,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0027",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-03-20",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 23,
+    "participacion_pct": 61.7,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 7,
+      "Apático": 3,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0028",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-03-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 24,
+    "participacion_pct": 60.8,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 5,
+      "Apático": 7,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0029",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-03-26",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 28,
+    "participacion_pct": 57.8,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 11,
+      "Apático": 8,
+      "No participó": 21
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0030",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-03-29",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 27,
+    "participacion_pct": 56.9,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 21
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0031",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-04-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 26,
+    "participacion_pct": 59.4,
+    "estados_animo": {
+      "Muy participativo": 8,
+      "Participativo": 9,
+      "Apático": 8,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0032",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-04-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 24,
+    "participacion_pct": 62.5,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 5,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0033",
+    "nombre": "Salida al parque",
+    "fecha": "2025-04-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 33,
+    "participacion_pct": 70.6,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 13,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0034",
+    "nombre": "Taller de coro",
+    "fecha": "2025-04-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 25,
+    "participacion_pct": 63.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 9,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0035",
+    "nombre": "Misa",
+    "fecha": "2025-04-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 30,
+    "participacion_pct": 68.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0036",
+    "nombre": "Misa",
+    "fecha": "2025-04-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 29,
+    "participacion_pct": 66.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 11,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0037",
+    "nombre": "Salida al parque",
+    "fecha": "2025-04-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 28,
+    "participacion_pct": 65.8,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 9,
+      "Apático": 8,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0038",
+    "nombre": "Taller de coro",
+    "fecha": "2025-04-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 31,
+    "participacion_pct": 66.9,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 10,
+      "Apático": 9,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0039",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-04-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 31,
+    "participacion_pct": 71,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 6,
+      "Apático": 10,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0040",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-04-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 29,
+    "participacion_pct": 66,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0041",
+    "nombre": "Taller de coro",
+    "fecha": "2025-05-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 26,
+    "participacion_pct": 60.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0042",
+    "nombre": "Misa",
+    "fecha": "2025-05-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 23,
+    "participacion_pct": 55.7,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 19
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0043",
+    "nombre": "Taller de coro",
+    "fecha": "2025-05-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 33,
+    "participacion_pct": 65.8,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0044",
+    "nombre": "Salida al parque",
+    "fecha": "2025-05-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 25,
+    "participacion_pct": 65.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0045",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-05-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 32,
+    "participacion_pct": 63.9,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0046",
+    "nombre": "Misa",
+    "fecha": "2025-05-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 28,
+    "participacion_pct": 65,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 6,
+      "Apático": 9,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0047",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-05-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 30,
+    "participacion_pct": 62,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 7,
+      "Apático": 5,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0048",
+    "nombre": "Salida al parque",
+    "fecha": "2025-05-22",
+    "realizada": false,
+    "motivo_suspension": "Mantenimiento del salon",
+    "residentes_habilitados": 48,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 48
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0049",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-05-25",
+    "realizada": false,
+    "motivo_suspension": "Mantenimiento del salon",
+    "residentes_habilitados": 43,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 43
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0050",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-05-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 28,
+    "participacion_pct": 59.2,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 9,
+      "Apático": 9,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0051",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-05-31",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 34,
+    "participacion_pct": 70.3,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0052",
+    "nombre": "Taller de coro",
+    "fecha": "2025-06-03",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 46,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 46
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0053",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-06-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 28,
+    "participacion_pct": 56.4,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 7,
+      "No participó": 21
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0054",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-06-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 31,
+    "participacion_pct": 66.5,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 7,
+      "Apático": 9,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0055",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-06-12",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 27,
+    "participacion_pct": 56.6,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 6,
+      "Apático": 8,
+      "No participó": 21
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0056",
+    "nombre": "Salida al parque",
+    "fecha": "2025-06-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 24,
+    "participacion_pct": 58.6,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 6,
+      "Apático": 7,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0057",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-06-18",
+    "realizada": false,
+    "motivo_suspension": "Reorganizacion de agenda",
+    "residentes_habilitados": 47,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 47
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0058",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-06-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 27,
+    "participacion_pct": 59.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 9,
+      "Apático": 5,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0059",
+    "nombre": "Misa",
+    "fecha": "2025-06-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 26,
+    "participacion_pct": 63.8,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 7,
+      "Apático": 8,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0060",
+    "nombre": "Cine debate",
+    "fecha": "2025-06-27",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 40,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 40
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0061",
+    "nombre": "Misa",
+    "fecha": "2025-06-30",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 31,
+    "participacion_pct": 68,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 9,
+      "Apático": 9,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0062",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-07-03",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 28,
+    "participacion_pct": 56,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 22
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0063",
+    "nombre": "Salida al parque",
+    "fecha": "2025-07-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 24,
+    "participacion_pct": 61.1,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0064",
+    "nombre": "Misa",
+    "fecha": "2025-07-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 27,
+    "participacion_pct": 65.1,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 6,
+      "Apático": 7,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0065",
+    "nombre": "Sesion de pintura",
+    "fecha": "2025-07-12",
+    "realizada": false,
+    "motivo_suspension": "Reorganizacion de agenda",
+    "residentes_habilitados": 46,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 46
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0066",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-07-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 21,
+    "participacion_pct": 53.3,
+    "estados_animo": {
+      "Muy participativo": 7,
+      "Participativo": 9,
+      "Apático": 5,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0067",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-07-18",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 25,
+    "participacion_pct": 62.3,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0068",
+    "nombre": "Salida al parque",
+    "fecha": "2025-07-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 27,
+    "participacion_pct": 55.4,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 22
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0069",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-07-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 25,
+    "participacion_pct": 56.5,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0070",
+    "nombre": "Cine debate",
+    "fecha": "2025-07-27",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 27,
+    "participacion_pct": 55.5,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 10,
+      "Apático": 7,
+      "No participó": 22
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0071",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-07-30",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 22,
+    "participacion_pct": 54.6,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 6,
+      "Apático": 6,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0072",
+    "nombre": "Misa",
+    "fecha": "2025-08-02",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 43,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 43
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0073",
+    "nombre": "Sesion de pintura",
+    "fecha": "2025-08-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 27,
+    "participacion_pct": 58.3,
     "estados_animo": {
       "Muy participativo": 10,
       "Participativo": 10,
       "Apático": 6,
-      "No participó": 1
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0074",
+    "nombre": "Taller de coro",
+    "fecha": "2025-08-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 24,
+    "participacion_pct": 54.3,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 5,
+      "Apático": 3,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0075",
+    "nombre": "Sesion de pintura",
+    "fecha": "2025-08-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 28,
+    "participacion_pct": 60.4,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 11,
+      "Apático": 5,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0076",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-08-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 29,
+    "participacion_pct": 60.5,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 11,
+      "Apático": 7,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0077",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-08-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 30,
+    "participacion_pct": 63.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 11,
+      "Apático": 4,
+      "No participó": 17
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0078",
+    "nombre": "Sesion de pintura",
+    "fecha": "2025-08-20",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 23,
+    "participacion_pct": 52.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0079",
+    "nombre": "Salida al parque",
+    "fecha": "2025-08-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 27,
+    "participacion_pct": 64.7,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0080",
+    "nombre": "Misa",
+    "fecha": "2025-08-26",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 25,
+    "participacion_pct": 59.7,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0081",
+    "nombre": "Salida al parque",
+    "fecha": "2025-08-29",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 25,
+    "participacion_pct": 53.8,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 22
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0082",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-09-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 30,
+    "participacion_pct": 62.3,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 11,
+      "Apático": 5,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0083",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-09-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 28,
+    "participacion_pct": 56.4,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 22
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0084",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-09-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 29,
+    "participacion_pct": 58.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 8,
+      "Apático": 8,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0085",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-09-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 21,
+    "participacion_pct": 52.5,
+    "estados_animo": {
+      "Muy participativo": 8,
+      "Participativo": 8,
+      "Apático": 3,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0086",
+    "nombre": "Misa",
+    "fecha": "2025-09-13",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 38,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 38
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0087",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-09-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 30,
+    "participacion_pct": 59.7,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 9,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0088",
+    "nombre": "Misa",
+    "fecha": "2025-09-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 22,
+    "participacion_pct": 55.7,
+    "estados_animo": {
+      "Muy participativo": 8,
+      "Participativo": 8,
+      "Apático": 3,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0089",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-09-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 25,
+    "participacion_pct": 57.8,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0090",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-09-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 27,
+    "participacion_pct": 64.9,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 6,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0091",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-09-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 22,
+    "participacion_pct": 52.9,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 2,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0092",
+    "nombre": "Misa",
+    "fecha": "2025-10-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 26,
+    "participacion_pct": 57.5,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 9,
+      "Apático": 3,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0093",
+    "nombre": "Taller de coro",
+    "fecha": "2025-10-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 26,
+    "participacion_pct": 62.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 10,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0094",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-10-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 26,
+    "participacion_pct": 61.7,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 7,
+      "Apático": 5,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0095",
+    "nombre": "Misa",
+    "fecha": "2025-10-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 20,
+    "participacion_pct": 53.7,
+    "estados_animo": {
+      "Muy participativo": 7,
+      "Participativo": 7,
+      "Apático": 4,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0096",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-10-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 26,
+    "participacion_pct": 64.8,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 6,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0097",
+    "nombre": "Salida al parque",
+    "fecha": "2025-10-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 25,
+    "participacion_pct": 59.9,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0098",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-10-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 33,
+    "participacion_pct": 67.9,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0099",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-10-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 29,
+    "participacion_pct": 59,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0100",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-10-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 24,
+    "participacion_pct": 58.1,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 6,
+      "Apático": 4,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0101",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-10-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 23,
+    "participacion_pct": 54.1,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0102",
+    "nombre": "Taller de coro",
+    "fecha": "2025-10-31",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 26,
+    "participacion_pct": 57.2,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 20
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0103",
+    "nombre": "Taller de coro",
+    "fecha": "2025-11-03",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 27,
+    "participacion_pct": 65.7,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 5,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0104",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-11-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 29,
+    "participacion_pct": 69.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 12,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0105",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-11-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 23,
+    "participacion_pct": 57.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 6,
+      "Apático": 7,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0106",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2025-11-12",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 30,
+    "participacion_pct": 65.9,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 10,
+      "Apático": 8,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0107",
+    "nombre": "Taller de coro",
+    "fecha": "2025-11-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 25,
+    "participacion_pct": 65,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 6,
+      "Apático": 7,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0108",
+    "nombre": "Radio en vivo",
+    "fecha": "2025-11-18",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 29,
+    "participacion_pct": 70,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0109",
+    "nombre": "Taller de coro",
+    "fecha": "2025-11-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 28,
+    "participacion_pct": 64.1,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 9,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0110",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2025-11-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 28,
+    "participacion_pct": 56.2,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 21
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0111",
+    "nombre": "Misa",
+    "fecha": "2025-11-27",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 25,
+    "participacion_pct": 64.2,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0112",
+    "nombre": "Juegos de memoria",
+    "fecha": "2025-11-30",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 22,
+    "participacion_pct": 57.3,
+    "estados_animo": {
+      "Muy participativo": 8,
+      "Participativo": 8,
+      "Apático": 5,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0113",
+    "nombre": "Salida al parque",
+    "fecha": "2025-12-03",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 29,
+    "participacion_pct": 71.4,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 8,
+      "Apático": 5,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0114",
+    "nombre": "Misa",
+    "fecha": "2025-12-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 31,
+    "participacion_pct": 64.4,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0115",
+    "nombre": "Taller de coro",
+    "fecha": "2025-12-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 34,
+    "participacion_pct": 68.5,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0116",
+    "nombre": "Misa",
+    "fecha": "2025-12-12",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 31,
+    "participacion_pct": 61.6,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0117",
+    "nombre": "Salida al parque",
+    "fecha": "2025-12-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 25,
+    "participacion_pct": 64.6,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 10,
+      "Apático": 3,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0118",
+    "nombre": "Misa",
+    "fecha": "2025-12-18",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 38,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 38
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0119",
+    "nombre": "Gimnasia suave",
+    "fecha": "2025-12-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 28,
+    "participacion_pct": 67.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 10,
+      "Apático": 6,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0120",
+    "nombre": "Taller de coro",
+    "fecha": "2025-12-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 28,
+    "participacion_pct": 71.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 11,
+      "Apático": 4,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0121",
+    "nombre": "Misa",
+    "fecha": "2025-12-27",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 27,
+    "participacion_pct": 61.9,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 7,
+      "Apático": 5,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0122",
+    "nombre": "Taller de coro",
+    "fecha": "2025-12-30",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 32,
+    "participacion_pct": 64,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0123",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-01-02",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 27,
+    "participacion_pct": 66,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 6,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0124",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-01-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 32,
+    "participacion_pct": 69.1,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0125",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-01-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 29,
+    "participacion_pct": 73.2,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0126",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-01-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 31,
+    "participacion_pct": 68.2,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 13,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0127",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-01-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 35,
+    "participacion_pct": 70.3,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 11,
+      "Apático": 7,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0128",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-01-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 33,
+    "participacion_pct": 66.4,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 13,
+      "Apático": 5,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0129",
+    "nombre": "Salida al parque",
+    "fecha": "2026-01-20",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 24,
+    "participacion_pct": 62.4,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 7,
+      "Apático": 3,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0130",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-01-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 26,
+    "participacion_pct": 61.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 6,
+      "Apático": 5,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0131",
+    "nombre": "Taller de coro",
+    "fecha": "2026-01-26",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 34,
+    "participacion_pct": 70.6,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0132",
+    "nombre": "Misa",
+    "fecha": "2026-01-29",
+    "realizada": false,
+    "motivo_suspension": "Mantenimiento del salon",
+    "residentes_habilitados": 39,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 39
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0133",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-02-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 29,
+    "participacion_pct": 70.2,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 7,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0134",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-02-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 27,
+    "participacion_pct": 66.2,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 6,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0135",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-02-07",
+    "realizada": false,
+    "motivo_suspension": "Mantenimiento del salon",
+    "residentes_habilitados": 45,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 45
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0136",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-02-10",
+    "realizada": false,
+    "motivo_suspension": "Reorganizacion de agenda",
+    "residentes_habilitados": 42,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 42
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0137",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-02-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 30,
+    "participacion_pct": 73.4,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 7,
+      "Apático": 4,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0138",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-02-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 36,
+    "participacion_pct": 76.5,
+    "estados_animo": {
+      "Muy participativo": 19,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0139",
+    "nombre": "Misa",
+    "fecha": "2026-02-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 34,
+    "participacion_pct": 69.6,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 12,
+      "Apático": 10,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0140",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-02-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 31,
+    "participacion_pct": 65.6,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 7,
+      "Apático": 5,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0141",
+    "nombre": "Cine debate",
+    "fecha": "2026-02-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 30,
+    "participacion_pct": 75.7,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 10,
+      "Apático": 6,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0142",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-02-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 33,
+    "participacion_pct": 66.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 11,
+      "Apático": 7,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0143",
+    "nombre": "Misa",
+    "fecha": "2026-03-03",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 38,
+    "participacion_pct": 78.3,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 15,
+      "Apático": 11,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0144",
+    "nombre": "Cine debate",
+    "fecha": "2026-03-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 27,
+    "participacion_pct": 64.4,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0145",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-03-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 35,
+    "participacion_pct": 78.5,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 9,
+      "Apático": 8,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0146",
+    "nombre": "Misa",
+    "fecha": "2026-03-12",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 34,
+    "participacion_pct": 68.5,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 10,
+      "Apático": 6,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0147",
+    "nombre": "Taller de coro",
+    "fecha": "2026-03-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 34,
+    "participacion_pct": 73.6,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 11,
+      "Apático": 7,
+      "No participó": 12
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0148",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-03-18",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 27,
+    "participacion_pct": 64.7,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0149",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-03-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 26,
+    "participacion_pct": 66.7,
+    "estados_animo": {
+      "Muy participativo": 9,
+      "Participativo": 10,
+      "Apático": 7,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0150",
+    "nombre": "Taller de coro",
+    "fecha": "2026-03-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 30,
+    "participacion_pct": 70.8,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 7,
+      "Apático": 4,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0151",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-03-27",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 28,
+    "participacion_pct": 69.9,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0152",
+    "nombre": "Cine debate",
+    "fecha": "2026-03-30",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 31,
+    "participacion_pct": 72.9,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 10,
+      "Apático": 6,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0153",
+    "nombre": "Salida al parque",
+    "fecha": "2026-04-02",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 32,
+    "participacion_pct": 77.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 12,
+      "Apático": 7,
+      "No participó": 9
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0154",
+    "nombre": "Misa",
+    "fecha": "2026-04-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 36,
+    "participacion_pct": 75.5,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 12,
+      "Apático": 8,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0155",
+    "nombre": "Cine debate",
+    "fecha": "2026-04-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 35,
+    "participacion_pct": 75.6,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 10,
+      "Apático": 8,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0156",
+    "nombre": "Misa",
+    "fecha": "2026-04-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 29,
+    "participacion_pct": 69.7,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 10,
+      "Apático": 4,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0157",
+    "nombre": "Taller de coro",
+    "fecha": "2026-04-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 32,
+    "participacion_pct": 70.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 11,
+      "Apático": 5,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0158",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-04-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 30,
+    "participacion_pct": 73.8,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0159",
+    "nombre": "Cine debate",
+    "fecha": "2026-04-20",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 31,
+    "participacion_pct": 65.9,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 8,
+      "Apático": 8,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0160",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-04-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 35,
+    "participacion_pct": 76.9,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 14,
+      "Apático": 7,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0161",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-04-26",
+    "realizada": false,
+    "motivo_suspension": "Mantenimiento del salon",
+    "residentes_habilitados": 41,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 41
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0162",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-04-29",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 33,
+    "participacion_pct": 74.1,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 10,
+      "Apático": 8,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0163",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-05-02",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 35,
+    "participacion_pct": 72.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 12,
+      "Apático": 9,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0164",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-05-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 30,
+    "participacion_pct": 65.7,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0165",
+    "nombre": "Taller de coro",
+    "fecha": "2026-05-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 32,
+    "participacion_pct": 68.8,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 8,
+      "Apático": 8,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0166",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-05-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 32,
+    "participacion_pct": 76.9,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 10,
+      "Apático": 3,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0167",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-05-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 30,
+    "participacion_pct": 75.9,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0168",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-05-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 25,
+    "participacion_pct": 65,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0169",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-05-20",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 36,
+    "participacion_pct": 72.1,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 9,
+      "Apático": 8,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0170",
+    "nombre": "Cine debate",
+    "fecha": "2026-05-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 31,
+    "participacion_pct": 76.1,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 5,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0171",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-05-26",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 34,
+    "participacion_pct": 77.2,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 12,
+      "Apático": 7,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0172",
+    "nombre": "Misa",
+    "fecha": "2026-05-29",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 34,
+    "participacion_pct": 71.3,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 11,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0173",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-06-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 38,
+    "participacion_pct": 75.3,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 11,
+      "Apático": 8,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0174",
+    "nombre": "Salida al parque",
+    "fecha": "2026-06-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 32,
+    "participacion_pct": 67.4,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 9,
+      "Apático": 5,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0175",
+    "nombre": "Misa",
+    "fecha": "2026-06-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 44,
+    "participantes": 32,
+    "participacion_pct": 73.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 14,
+      "Apático": 6,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0176",
+    "nombre": "Cine debate",
+    "fecha": "2026-06-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 33,
+    "participacion_pct": 65.5,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0177",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-06-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 29,
+    "participacion_pct": 69.6,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0178",
+    "nombre": "Misa",
+    "fecha": "2026-06-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 32,
+    "participacion_pct": 75.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 10,
+      "Apático": 7,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0179",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-06-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 27,
+    "participacion_pct": 64.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 7,
+      "Apático": 3,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0180",
+    "nombre": "Cine debate",
+    "fecha": "2026-06-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 33,
+    "participacion_pct": 73.8,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 13,
+      "Apático": 5,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0181",
+    "nombre": "Taller de coro",
+    "fecha": "2026-06-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 32,
+    "participacion_pct": 65.9,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 10,
+      "Apático": 4,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0182",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-06-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 33,
+    "participacion_pct": 66.9,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0183",
+    "nombre": "Taller de coro",
+    "fecha": "2026-07-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 30,
+    "participacion_pct": 75,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0184",
+    "nombre": "Misa",
+    "fecha": "2026-07-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 28,
+    "participacion_pct": 71,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 8,
+      "Apático": 5,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0185",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-07-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 31,
+    "participacion_pct": 62.1,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 8,
+      "Apático": 5,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0186",
+    "nombre": "Taller de coro",
+    "fecha": "2026-07-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 28,
+    "participacion_pct": 70.2,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 11,
+      "Apático": 4,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0187",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-07-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 33,
+    "participacion_pct": 69.2,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 10,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0188",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-07-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 28,
+    "participacion_pct": 64.3,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0189",
+    "nombre": "Salida al parque",
+    "fecha": "2026-07-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 28,
+    "participacion_pct": 73.4,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 8,
+      "Apático": 3,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0190",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-07-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 26,
+    "participacion_pct": 67.4,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0191",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-07-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 34,
+    "participacion_pct": 68.5,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0192",
+    "nombre": "Misa",
+    "fecha": "2026-07-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 32,
+    "participacion_pct": 74.6,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 12,
+      "Apático": 5,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0193",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-07-31",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 30,
+    "participacion_pct": 61.6,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0194",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-08-03",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 33,
+    "participacion_pct": 71.2,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 8,
+      "Apático": 7,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0195",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-08-06",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 30,
+    "participacion_pct": 62.3,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 12,
+      "Apático": 4,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0196",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-08-09",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 27,
+    "participacion_pct": 66.4,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 12,
+      "Apático": 4,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0197",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-08-12",
+    "realizada": false,
+    "motivo_suspension": "Reorganizacion de agenda",
+    "residentes_habilitados": 41,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 41
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0198",
+    "nombre": "Misa",
+    "fecha": "2026-08-15",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 30,
+    "participacion_pct": 64.5,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 9,
+      "Apático": 3,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0199",
+    "nombre": "Taller de coro",
+    "fecha": "2026-08-18",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 33,
+    "participacion_pct": 67.6,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 11,
+      "Apático": 3,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0200",
+    "nombre": "Taller de coro",
+    "fecha": "2026-08-21",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 36,
+    "participacion_pct": 72.6,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 11,
+      "Apático": 5,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0201",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-08-24",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 25,
+    "participacion_pct": 60.7,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 7,
+      "Apático": 6,
+      "No participó": 17
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0202",
+    "nombre": "Salida al parque",
+    "fecha": "2026-08-27",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 31,
+    "participacion_pct": 72.8,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0203",
+    "nombre": "Salida al parque",
+    "fecha": "2026-08-30",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 27,
+    "participacion_pct": 60.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 11,
+      "Apático": 4,
+      "No participó": 18
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0204",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-09-02",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 29,
+    "participacion_pct": 60.4,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 9,
+      "Apático": 5,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0205",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-09-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 28,
+    "participacion_pct": 60.4,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 9,
+      "Apático": 2,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0206",
+    "nombre": "Taller de coro",
+    "fecha": "2026-09-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 27,
+    "participacion_pct": 67.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 10,
+      "Apático": 5,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0207",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-09-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 31,
+    "participacion_pct": 71.6,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0208",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-09-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 27,
+    "participacion_pct": 63.6,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 8,
+      "Apático": 5,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0209",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-09-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 30,
+    "participacion_pct": 70.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 10,
+      "Apático": 3,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0210",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-09-20",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 26,
+    "participacion_pct": 61.8,
+    "estados_animo": {
+      "Muy participativo": 10,
+      "Participativo": 10,
+      "Apático": 3,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0211",
+    "nombre": "Salida al parque",
+    "fecha": "2026-09-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 42,
+    "participantes": 27,
+    "participacion_pct": 63.8,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 6,
+      "Apático": 4,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0212",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-09-26",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 31,
+    "participacion_pct": 67.9,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 7,
+      "Apático": 7,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0213",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-09-29",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 31,
+    "participacion_pct": 62,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 10,
+      "Apático": 6,
+      "No participó": 19
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0214",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-10-02",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 26,
+    "participacion_pct": 65.6,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0215",
+    "nombre": "Misa",
+    "fecha": "2026-10-05",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 31,
+    "participacion_pct": 68.6,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 12,
+      "Apático": 5,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0216",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-10-08",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 31,
+    "participacion_pct": 71.7,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 14,
+      "Apático": 3,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0217",
+    "nombre": "Misa",
+    "fecha": "2026-10-11",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 34,
+    "participacion_pct": 71.8,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 9,
+      "Apático": 6,
+      "No participó": 14
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0218",
+    "nombre": "Misa",
+    "fecha": "2026-10-14",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 36,
+    "participacion_pct": 74.8,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 9,
+      "Apático": 7,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0219",
+    "nombre": "Taller de coro",
+    "fecha": "2026-10-17",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 29,
+    "participacion_pct": 61.9,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 11,
+      "Apático": 3,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0220",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-10-20",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 45,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 45
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0221",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-10-23",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 28,
+    "participacion_pct": 71,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 10,
+      "Apático": 5,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0222",
+    "nombre": "Misa",
+    "fecha": "2026-10-26",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 36,
+    "participacion_pct": 74.1,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 15,
+      "Apático": 4,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0223",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-10-29",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 38,
+    "participantes": 26,
+    "participacion_pct": 69.2,
+    "estados_animo": {
+      "Muy participativo": 11,
+      "Participativo": 10,
+      "Apático": 3,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0224",
+    "nombre": "Salida al parque",
+    "fecha": "2026-11-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 45,
+    "participantes": 33,
+    "participacion_pct": 73.7,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0225",
+    "nombre": "Cine debate",
+    "fecha": "2026-11-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 28,
+    "participacion_pct": 70.7,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 9,
+      "Apático": 3,
+      "No participó": 12
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0226",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-11-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 46,
+    "participantes": 30,
+    "participacion_pct": 65.8,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 12,
+      "Apático": 3,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0227",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-11-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 50,
+    "participantes": 39,
+    "participacion_pct": 77.9,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 13,
+      "Apático": 9,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0228",
+    "nombre": "Sesion de pintura",
+    "fecha": "2026-11-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 32,
+    "participacion_pct": 73.9,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 11,
+      "Apático": 7,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0229",
+    "nombre": "Misa",
+    "fecha": "2026-11-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 30,
+    "participacion_pct": 74,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 10,
+      "Apático": 4,
+      "No participó": 10
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0230",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-11-19",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 49,
+    "participantes": 31,
+    "participacion_pct": 64.1,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 13,
+      "Apático": 6,
+      "No participó": 18
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0231",
+    "nombre": "Cumpleaños del mes",
+    "fecha": "2026-11-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 28,
+    "participacion_pct": 66.1,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 10,
+      "Apático": 3,
+      "No participó": 15
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0232",
+    "nombre": "Misa",
+    "fecha": "2026-11-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 31,
+    "participacion_pct": 78.2,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 11,
+      "Apático": 4,
+      "No participó": 9
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0233",
+    "nombre": "Salida al parque",
+    "fecha": "2026-11-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 34,
+    "participacion_pct": 72.3,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 11,
+      "Apático": 5,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0234",
+    "nombre": "Taller de coro",
+    "fecha": "2026-12-01",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 32,
+    "participacion_pct": 74.3,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 12,
+      "Apático": 5,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0235",
+    "nombre": "Taller de coro",
+    "fecha": "2026-12-04",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 34,
+    "participacion_pct": 78.4,
+    "estados_animo": {
+      "Muy participativo": 18,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 9
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0236",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-12-07",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 47,
+    "participantes": 32,
+    "participacion_pct": 67.5,
+    "estados_animo": {
+      "Muy participativo": 17,
+      "Participativo": 8,
+      "Apático": 6,
+      "No participó": 15
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0237",
+    "nombre": "Misa",
+    "fecha": "2026-12-10",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 30,
+    "participacion_pct": 77.5,
+    "estados_animo": {
+      "Muy participativo": 12,
+      "Participativo": 12,
+      "Apático": 5,
+      "No participó": 9
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0238",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-12-13",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 41,
+    "participantes": 30,
+    "participacion_pct": 72.6,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 11,
+      "Apático": 6,
+      "No participó": 11
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0239",
+    "nombre": "Taller de coro",
+    "fecha": "2026-12-16",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 48,
+    "participantes": 32,
+    "participacion_pct": 66.7,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 10,
+      "Apático": 4,
+      "No participó": 16
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0240",
+    "nombre": "Gimnasia suave",
+    "fecha": "2026-12-19",
+    "realizada": false,
+    "motivo_suspension": "Lluvia intensa",
+    "residentes_habilitados": 46,
+    "participantes": 0,
+    "participacion_pct": 0,
+    "estados_animo": {
+      "Muy participativo": 0,
+      "Participativo": 0,
+      "Apático": 0,
+      "No participó": 46
+    },
+    "registrado_en_nexup": false
+  },
+  {
+    "id": "ACT0241",
+    "nombre": "Radio en vivo",
+    "fecha": "2026-12-22",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 34,
+    "participacion_pct": 79.8,
+    "estados_animo": {
+      "Muy participativo": 13,
+      "Participativo": 14,
+      "Apático": 4,
+      "No participó": 9
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0242",
+    "nombre": "Cine debate",
+    "fecha": "2026-12-25",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 43,
+    "participantes": 30,
+    "participacion_pct": 70.9,
+    "estados_animo": {
+      "Muy participativo": 14,
+      "Participativo": 10,
+      "Apático": 4,
+      "No participó": 13
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0243",
+    "nombre": "Huerta terapeutica",
+    "fecha": "2026-12-28",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 40,
+    "participantes": 32,
+    "participacion_pct": 80.9,
+    "estados_animo": {
+      "Muy participativo": 16,
+      "Participativo": 9,
+      "Apático": 4,
+      "No participó": 8
+    },
+    "registrado_en_nexup": true
+  },
+  {
+    "id": "ACT0244",
+    "nombre": "Juegos de memoria",
+    "fecha": "2026-12-31",
+    "realizada": true,
+    "motivo_suspension": null,
+    "residentes_habilitados": 39,
+    "participantes": 28,
+    "participacion_pct": 72,
+    "estados_animo": {
+      "Muy participativo": 15,
+      "Participativo": 8,
+      "Apático": 4,
+      "No participó": 11
     },
     "registrado_en_nexup": true
   }

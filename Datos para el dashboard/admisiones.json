@@ -1,9 +1,9 @@
 [
   {
     "id": "ADM0001",
-    "fecha_consulta": "2026-04-25",
-    "fecha_ingreso": "2026-05-02",
-    "dias_hasta_ingreso": 7,
+    "fecha_consulta": "2025-01-15",
+    "fecha_ingreso": "2025-01-25",
+    "dias_hasta_ingreso": 10,
     "resultado": "Aceptado",
     "grupo_asignado": "B",
     "vgi_completa": true,
@@ -11,97 +11,97 @@
   },
   {
     "id": "ADM0002",
-    "fecha_consulta": "2026-02-12",
-    "fecha_ingreso": null,
-    "dias_hasta_ingreso": null,
-    "resultado": "No aceptó presupuesto",
-    "grupo_asignado": null,
-    "vgi_completa": false,
-    "obra_social": "PAMI"
-  },
-  {
-    "id": "ADM0003",
-    "fecha_consulta": "2026-04-14",
-    "fecha_ingreso": null,
-    "dias_hasta_ingreso": null,
-    "resultado": "Sin vacante",
-    "grupo_asignado": null,
-    "vgi_completa": false,
-    "obra_social": "INSSSEP"
-  },
-  {
-    "id": "ADM0004",
-    "fecha_consulta": "2026-04-01",
-    "fecha_ingreso": "2026-04-02",
-    "dias_hasta_ingreso": 1,
-    "resultado": "Aceptado",
-    "grupo_asignado": "C",
-    "vgi_completa": true,
-    "obra_social": "INSSSEP"
-  },
-  {
-    "id": "ADM0005",
-    "fecha_consulta": "2026-03-05",
-    "fecha_ingreso": "2026-03-08",
-    "dias_hasta_ingreso": 3,
+    "fecha_consulta": "2025-01-16",
+    "fecha_ingreso": "2025-01-21",
+    "dias_hasta_ingreso": 5,
     "resultado": "Aceptado",
     "grupo_asignado": "D",
     "vgi_completa": true,
     "obra_social": "PAMI"
   },
   {
-    "id": "ADM0006",
-    "fecha_consulta": "2026-03-31",
+    "id": "ADM0003",
+    "fecha_consulta": "2025-01-17",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
-    "resultado": "No aceptó presupuesto",
+    "resultado": "Rechazado clínico",
     "grupo_asignado": null,
     "vgi_completa": false,
-    "obra_social": "INSSSEP"
+    "obra_social": "Swiss Medical"
   },
   {
-    "id": "ADM0007",
-    "fecha_consulta": "2026-03-04",
-    "fecha_ingreso": "2026-03-07",
-    "dias_hasta_ingreso": 3,
+    "id": "ADM0004",
+    "fecha_consulta": "2025-01-22",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0005",
+    "fecha_consulta": "2025-01-24",
+    "fecha_ingreso": "2025-01-28",
+    "dias_hasta_ingreso": 4,
     "resultado": "Aceptado",
     "grupo_asignado": "B",
-    "vgi_completa": true,
-    "obra_social": "INSSSEP"
-  },
-  {
-    "id": "ADM0008",
-    "fecha_consulta": "2026-04-01",
-    "fecha_ingreso": null,
-    "dias_hasta_ingreso": null,
-    "resultado": "No aceptó presupuesto",
-    "grupo_asignado": null,
-    "vgi_completa": false,
-    "obra_social": "INSSSEP"
-  },
-  {
-    "id": "ADM0009",
-    "fecha_consulta": "2026-01-18",
-    "fecha_ingreso": "2026-01-26",
-    "dias_hasta_ingreso": 8,
-    "resultado": "Aceptado",
-    "grupo_asignado": "C",
     "vgi_completa": true,
     "obra_social": "Particular"
   },
   {
-    "id": "ADM0010",
-    "fecha_consulta": "2026-05-19",
-    "fecha_ingreso": "2026-05-29",
-    "dias_hasta_ingreso": 10,
+    "id": "ADM0006",
+    "fecha_consulta": "2025-01-15",
+    "fecha_ingreso": "2025-01-17",
+    "dias_hasta_ingreso": 2,
     "resultado": "Aceptado",
     "grupo_asignado": "A",
     "vgi_completa": true,
-    "obra_social": "PAMI"
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0007",
+    "fecha_consulta": "2025-01-17",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0008",
+    "fecha_consulta": "2025-01-24",
+    "fecha_ingreso": "2025-02-03",
+    "dias_hasta_ingreso": 10,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0009",
+    "fecha_consulta": "2025-01-20",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0010",
+    "fecha_consulta": "2025-02-09",
+    "fecha_ingreso": "2025-02-15",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
   },
   {
     "id": "ADM0011",
-    "fecha_consulta": "2026-03-28",
+    "fecha_consulta": "2025-02-18",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
     "resultado": "No aceptó presupuesto",
@@ -111,87 +111,87 @@
   },
   {
     "id": "ADM0012",
-    "fecha_consulta": "2026-02-19",
+    "fecha_consulta": "2025-02-15",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
-    "resultado": "No aceptó presupuesto",
+    "resultado": "Sin vacante",
     "grupo_asignado": null,
     "vgi_completa": false,
-    "obra_social": "INSSSEP"
+    "obra_social": "Particular"
   },
   {
     "id": "ADM0013",
-    "fecha_consulta": "2026-06-02",
-    "fecha_ingreso": "2026-06-08",
+    "fecha_consulta": "2025-02-16",
+    "fecha_ingreso": "2025-02-22",
     "dias_hasta_ingreso": 6,
     "resultado": "Aceptado",
     "grupo_asignado": "B",
     "vgi_completa": true,
-    "obra_social": "INSSSEP"
+    "obra_social": "Particular"
   },
   {
     "id": "ADM0014",
-    "fecha_consulta": "2026-01-18",
+    "fecha_consulta": "2025-02-10",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
     "resultado": "No aceptó presupuesto",
     "grupo_asignado": null,
     "vgi_completa": false,
-    "obra_social": "INSSSEP"
+    "obra_social": "Particular"
   },
   {
     "id": "ADM0015",
-    "fecha_consulta": "2026-03-28",
-    "fecha_ingreso": "2026-04-04",
-    "dias_hasta_ingreso": 7,
+    "fecha_consulta": "2025-03-03",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0016",
+    "fecha_consulta": "2025-03-09",
+    "fecha_ingreso": "2025-03-17",
+    "dias_hasta_ingreso": 8,
     "resultado": "Aceptado",
     "grupo_asignado": "C",
     "vgi_completa": true,
     "obra_social": "Particular"
   },
   {
-    "id": "ADM0016",
-    "fecha_consulta": "2025-12-21",
-    "fecha_ingreso": "2025-12-26",
-    "dias_hasta_ingreso": 5,
-    "resultado": "Aceptado",
-    "grupo_asignado": "D",
-    "vgi_completa": true,
-    "obra_social": "OSECAC"
-  },
-  {
     "id": "ADM0017",
-    "fecha_consulta": "2026-06-03",
-    "fecha_ingreso": "2026-06-08",
-    "dias_hasta_ingreso": 5,
-    "resultado": "Aceptado",
-    "grupo_asignado": "D",
-    "vgi_completa": true,
-    "obra_social": "INSSSEP"
+    "fecha_consulta": "2025-03-11",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
   },
   {
     "id": "ADM0018",
-    "fecha_consulta": "2026-02-12",
-    "fecha_ingreso": "2026-02-18",
-    "dias_hasta_ingreso": 6,
+    "fecha_consulta": "2025-03-27",
+    "fecha_ingreso": "2025-03-29",
+    "dias_hasta_ingreso": 2,
     "resultado": "Aceptado",
-    "grupo_asignado": "C",
+    "grupo_asignado": "A",
     "vgi_completa": true,
     "obra_social": "INSSSEP"
   },
   {
     "id": "ADM0019",
-    "fecha_consulta": "2026-05-10",
+    "fecha_consulta": "2025-03-08",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
     "resultado": "No aceptó presupuesto",
     "grupo_asignado": null,
     "vgi_completa": false,
-    "obra_social": "INSSSEP"
+    "obra_social": "OSDE"
   },
   {
     "id": "ADM0020",
-    "fecha_consulta": "2026-02-26",
+    "fecha_consulta": "2025-03-11",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
     "resultado": "No aceptó presupuesto",
@@ -201,27 +201,47 @@
   },
   {
     "id": "ADM0021",
-    "fecha_consulta": "2026-04-04",
-    "fecha_ingreso": "2026-04-12",
-    "dias_hasta_ingreso": 8,
-    "resultado": "Aceptado",
-    "grupo_asignado": "C",
-    "vgi_completa": true,
-    "obra_social": "PAMI"
+    "fecha_consulta": "2025-03-19",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
   },
   {
     "id": "ADM0022",
-    "fecha_consulta": "2026-04-25",
+    "fecha_consulta": "2025-03-16",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
-    "resultado": "No aceptó presupuesto",
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0023",
+    "fecha_consulta": "2025-04-24",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0024",
+    "fecha_consulta": "2025-04-02",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
     "grupo_asignado": null,
     "vgi_completa": false,
     "obra_social": "PAMI"
   },
   {
-    "id": "ADM0023",
-    "fecha_consulta": "2026-02-20",
+    "id": "ADM0025",
+    "fecha_consulta": "2025-04-23",
     "fecha_ingreso": null,
     "dias_hasta_ingreso": null,
     "resultado": "Rechazado clínico",
@@ -230,13 +250,1483 @@
     "obra_social": "Particular"
   },
   {
-    "id": "ADM0024",
-    "fecha_consulta": "2026-06-10",
-    "fecha_ingreso": "2026-06-16",
+    "id": "ADM0026",
+    "fecha_consulta": "2025-04-16",
+    "fecha_ingreso": "2025-04-21",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0027",
+    "fecha_consulta": "2025-04-17",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0028",
+    "fecha_consulta": "2025-05-05",
+    "fecha_ingreso": "2025-05-09",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0029",
+    "fecha_consulta": "2025-05-03",
+    "fecha_ingreso": "2025-05-05",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0030",
+    "fecha_consulta": "2025-05-16",
+    "fecha_ingreso": "2025-05-19",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0031",
+    "fecha_consulta": "2025-05-17",
+    "fecha_ingreso": "2025-05-23",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0032",
+    "fecha_consulta": "2025-05-09",
+    "fecha_ingreso": "2025-05-12",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0033",
+    "fecha_consulta": "2025-05-20",
+    "fecha_ingreso": "2025-05-24",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0034",
+    "fecha_consulta": "2025-05-19",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0035",
+    "fecha_consulta": "2025-05-09",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0036",
+    "fecha_consulta": "2025-06-18",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0037",
+    "fecha_consulta": "2025-06-06",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0038",
+    "fecha_consulta": "2025-06-02",
+    "fecha_ingreso": "2025-06-10",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0039",
+    "fecha_consulta": "2025-06-01",
+    "fecha_ingreso": "2025-06-08",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0040",
+    "fecha_consulta": "2025-06-01",
+    "fecha_ingreso": "2025-06-06",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0041",
+    "fecha_consulta": "2025-06-02",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0042",
+    "fecha_consulta": "2025-07-22",
+    "fecha_ingreso": "2025-07-28",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0043",
+    "fecha_consulta": "2025-07-06",
+    "fecha_ingreso": "2025-07-14",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0044",
+    "fecha_consulta": "2025-07-11",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0045",
+    "fecha_consulta": "2025-07-23",
+    "fecha_ingreso": "2025-08-02",
+    "dias_hasta_ingreso": 10,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0046",
+    "fecha_consulta": "2025-07-27",
+    "fecha_ingreso": "2025-08-02",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0047",
+    "fecha_consulta": "2025-07-11",
+    "fecha_ingreso": "2025-07-18",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0048",
+    "fecha_consulta": "2025-07-27",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0049",
+    "fecha_consulta": "2025-07-10",
+    "fecha_ingreso": "2025-07-14",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0050",
+    "fecha_consulta": "2025-07-08",
+    "fecha_ingreso": "2025-07-12",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0051",
+    "fecha_consulta": "2025-08-10",
+    "fecha_ingreso": "2025-08-18",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0052",
+    "fecha_consulta": "2025-08-10",
+    "fecha_ingreso": "2025-08-14",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0053",
+    "fecha_consulta": "2025-08-02",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0054",
+    "fecha_consulta": "2025-08-01",
+    "fecha_ingreso": "2025-08-09",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0055",
+    "fecha_consulta": "2025-08-04",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0056",
+    "fecha_consulta": "2025-08-24",
+    "fecha_ingreso": "2025-08-29",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0057",
+    "fecha_consulta": "2025-08-12",
+    "fecha_ingreso": "2025-08-21",
+    "dias_hasta_ingreso": 9,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0058",
+    "fecha_consulta": "2025-08-08",
+    "fecha_ingreso": "2025-08-11",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0059",
+    "fecha_consulta": "2025-09-19",
+    "fecha_ingreso": "2025-09-21",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0060",
+    "fecha_consulta": "2025-09-03",
+    "fecha_ingreso": "2025-09-08",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0061",
+    "fecha_consulta": "2025-09-21",
+    "fecha_ingreso": "2025-09-24",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0062",
+    "fecha_consulta": "2025-09-11",
+    "fecha_ingreso": "2025-09-15",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0063",
+    "fecha_consulta": "2025-09-09",
+    "fecha_ingreso": "2025-09-17",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0064",
+    "fecha_consulta": "2025-09-18",
+    "fecha_ingreso": "2025-09-28",
+    "dias_hasta_ingreso": 10,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0065",
+    "fecha_consulta": "2025-10-06",
+    "fecha_ingreso": "2025-10-12",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0066",
+    "fecha_consulta": "2025-10-27",
+    "fecha_ingreso": "2025-11-03",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0067",
+    "fecha_consulta": "2025-10-17",
+    "fecha_ingreso": "2025-10-25",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0068",
+    "fecha_consulta": "2025-10-26",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0069",
+    "fecha_consulta": "2025-10-18",
+    "fecha_ingreso": "2025-10-21",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0070",
+    "fecha_consulta": "2025-10-13",
+    "fecha_ingreso": "2025-10-18",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0071",
+    "fecha_consulta": "2025-10-15",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0072",
+    "fecha_consulta": "2025-10-20",
+    "fecha_ingreso": "2025-10-25",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0073",
+    "fecha_consulta": "2025-11-01",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0074",
+    "fecha_consulta": "2025-11-07",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0075",
+    "fecha_consulta": "2025-11-20",
+    "fecha_ingreso": "2025-11-25",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0076",
+    "fecha_consulta": "2025-11-20",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0077",
+    "fecha_consulta": "2025-11-21",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0078",
+    "fecha_consulta": "2025-11-20",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0079",
+    "fecha_consulta": "2025-11-05",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0080",
+    "fecha_consulta": "2025-11-01",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0081",
+    "fecha_consulta": "2025-11-09",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0082",
+    "fecha_consulta": "2025-12-16",
+    "fecha_ingreso": "2025-12-24",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0083",
+    "fecha_consulta": "2025-12-24",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0084",
+    "fecha_consulta": "2025-12-05",
+    "fecha_ingreso": "2025-12-07",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0085",
+    "fecha_consulta": "2025-12-27",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0086",
+    "fecha_consulta": "2025-12-13",
+    "fecha_ingreso": "2025-12-20",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0087",
+    "fecha_consulta": "2025-12-13",
+    "fecha_ingreso": "2025-12-22",
+    "dias_hasta_ingreso": 9,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0088",
+    "fecha_consulta": "2026-01-24",
+    "fecha_ingreso": "2026-02-01",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0089",
+    "fecha_consulta": "2026-01-20",
+    "fecha_ingreso": "2026-01-23",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0090",
+    "fecha_consulta": "2026-01-11",
+    "fecha_ingreso": "2026-01-21",
+    "dias_hasta_ingreso": 10,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0091",
+    "fecha_consulta": "2026-01-04",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0092",
+    "fecha_consulta": "2026-01-25",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0093",
+    "fecha_consulta": "2026-01-03",
+    "fecha_ingreso": "2026-01-06",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0094",
+    "fecha_consulta": "2026-01-04",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0095",
+    "fecha_consulta": "2026-02-01",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0096",
+    "fecha_consulta": "2026-02-16",
+    "fecha_ingreso": "2026-02-23",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0097",
+    "fecha_consulta": "2026-02-01",
+    "fecha_ingreso": "2026-02-05",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0098",
+    "fecha_consulta": "2026-02-02",
+    "fecha_ingreso": "2026-02-12",
+    "dias_hasta_ingreso": 10,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0099",
+    "fecha_consulta": "2026-02-24",
+    "fecha_ingreso": "2026-02-27",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0100",
+    "fecha_consulta": "2026-02-20",
+    "fecha_ingreso": "2026-02-28",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0101",
+    "fecha_consulta": "2026-03-13",
+    "fecha_ingreso": "2026-03-17",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0102",
+    "fecha_consulta": "2026-03-21",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0103",
+    "fecha_consulta": "2026-03-22",
+    "fecha_ingreso": "2026-03-28",
     "dias_hasta_ingreso": 6,
     "resultado": "Aceptado",
     "grupo_asignado": "D",
     "vgi_completa": true,
-    "obra_social": "OSECAC"
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0104",
+    "fecha_consulta": "2026-03-02",
+    "fecha_ingreso": "2026-03-07",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0105",
+    "fecha_consulta": "2026-03-22",
+    "fecha_ingreso": "2026-03-25",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0106",
+    "fecha_consulta": "2026-03-09",
+    "fecha_ingreso": "2026-03-14",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0107",
+    "fecha_consulta": "2026-03-07",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0108",
+    "fecha_consulta": "2026-04-05",
+    "fecha_ingreso": "2026-04-09",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0109",
+    "fecha_consulta": "2026-04-10",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0110",
+    "fecha_consulta": "2026-04-24",
+    "fecha_ingreso": "2026-04-28",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0111",
+    "fecha_consulta": "2026-04-10",
+    "fecha_ingreso": "2026-04-17",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0112",
+    "fecha_consulta": "2026-04-05",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0113",
+    "fecha_consulta": "2026-05-27",
+    "fecha_ingreso": "2026-05-29",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0114",
+    "fecha_consulta": "2026-05-11",
+    "fecha_ingreso": "2026-05-18",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0115",
+    "fecha_consulta": "2026-05-24",
+    "fecha_ingreso": "2026-05-27",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0116",
+    "fecha_consulta": "2026-05-26",
+    "fecha_ingreso": "2026-05-30",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0117",
+    "fecha_consulta": "2026-05-20",
+    "fecha_ingreso": "2026-05-27",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0118",
+    "fecha_consulta": "2026-05-06",
+    "fecha_ingreso": "2026-05-08",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0119",
+    "fecha_consulta": "2026-05-13",
+    "fecha_ingreso": "2026-05-18",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0120",
+    "fecha_consulta": "2026-05-22",
+    "fecha_ingreso": "2026-05-27",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0121",
+    "fecha_consulta": "2026-05-14",
+    "fecha_ingreso": "2026-05-18",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0122",
+    "fecha_consulta": "2026-06-10",
+    "fecha_ingreso": "2026-06-15",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0123",
+    "fecha_consulta": "2026-06-10",
+    "fecha_ingreso": "2026-06-17",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0124",
+    "fecha_consulta": "2026-06-17",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0125",
+    "fecha_consulta": "2026-06-24",
+    "fecha_ingreso": "2026-06-28",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0126",
+    "fecha_consulta": "2026-06-12",
+    "fecha_ingreso": "2026-06-16",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0127",
+    "fecha_consulta": "2026-06-20",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0128",
+    "fecha_consulta": "2026-06-02",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0129",
+    "fecha_consulta": "2026-06-06",
+    "fecha_ingreso": "2026-06-12",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0130",
+    "fecha_consulta": "2026-07-07",
+    "fecha_ingreso": "2026-07-11",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0131",
+    "fecha_consulta": "2026-07-09",
+    "fecha_ingreso": "2026-07-11",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0132",
+    "fecha_consulta": "2026-07-15",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0133",
+    "fecha_consulta": "2026-07-02",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0134",
+    "fecha_consulta": "2026-07-04",
+    "fecha_ingreso": "2026-07-07",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0135",
+    "fecha_consulta": "2026-07-23",
+    "fecha_ingreso": "2026-07-30",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0136",
+    "fecha_consulta": "2026-08-17",
+    "fecha_ingreso": "2026-08-22",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0137",
+    "fecha_consulta": "2026-08-15",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0138",
+    "fecha_consulta": "2026-08-16",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0139",
+    "fecha_consulta": "2026-08-08",
+    "fecha_ingreso": "2026-08-15",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0140",
+    "fecha_consulta": "2026-08-04",
+    "fecha_ingreso": "2026-08-11",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0141",
+    "fecha_consulta": "2026-08-17",
+    "fecha_ingreso": "2026-08-23",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0142",
+    "fecha_consulta": "2026-08-19",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0143",
+    "fecha_consulta": "2026-08-27",
+    "fecha_ingreso": "2026-08-30",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0144",
+    "fecha_consulta": "2026-08-09",
+    "fecha_ingreso": "2026-08-13",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0145",
+    "fecha_consulta": "2026-09-19",
+    "fecha_ingreso": "2026-09-23",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0146",
+    "fecha_consulta": "2026-09-05",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0147",
+    "fecha_consulta": "2026-09-24",
+    "fecha_ingreso": "2026-09-27",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0148",
+    "fecha_consulta": "2026-09-06",
+    "fecha_ingreso": "2026-09-11",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0149",
+    "fecha_consulta": "2026-09-27",
+    "fecha_ingreso": "2026-09-30",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0150",
+    "fecha_consulta": "2026-09-07",
+    "fecha_ingreso": "2026-09-10",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0151",
+    "fecha_consulta": "2026-09-03",
+    "fecha_ingreso": "2026-09-10",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0152",
+    "fecha_consulta": "2026-09-05",
+    "fecha_ingreso": "2026-09-07",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0153",
+    "fecha_consulta": "2026-10-23",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0154",
+    "fecha_consulta": "2026-10-02",
+    "fecha_ingreso": "2026-10-09",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0155",
+    "fecha_consulta": "2026-10-13",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0156",
+    "fecha_consulta": "2026-10-15",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0157",
+    "fecha_consulta": "2026-10-25",
+    "fecha_ingreso": "2026-10-29",
+    "dias_hasta_ingreso": 4,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0158",
+    "fecha_consulta": "2026-11-15",
+    "fecha_ingreso": "2026-11-21",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0159",
+    "fecha_consulta": "2026-11-19",
+    "fecha_ingreso": "2026-11-25",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0160",
+    "fecha_consulta": "2026-11-20",
+    "fecha_ingreso": "2026-11-22",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0161",
+    "fecha_consulta": "2026-11-21",
+    "fecha_ingreso": "2026-11-26",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0162",
+    "fecha_consulta": "2026-11-12",
+    "fecha_ingreso": "2026-11-14",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0163",
+    "fecha_consulta": "2026-11-23",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0164",
+    "fecha_consulta": "2026-11-22",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0165",
+    "fecha_consulta": "2026-11-15",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0166",
+    "fecha_consulta": "2026-11-02",
+    "fecha_ingreso": "2026-11-07",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0167",
+    "fecha_consulta": "2026-12-22",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0168",
+    "fecha_consulta": "2026-12-12",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0169",
+    "fecha_consulta": "2026-12-22",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0170",
+    "fecha_consulta": "2026-12-15",
+    "fecha_ingreso": "2026-12-18",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0171",
+    "fecha_consulta": "2026-12-26",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No acepto presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "OSDE"
+  },
+  {
+    "id": "ADM0172",
+    "fecha_consulta": "2026-12-26",
+    "fecha_ingreso": "2026-12-31",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "Swiss Medical"
+  },
+  {
+    "id": "ADM0173",
+    "fecha_consulta": "2026-12-24",
+    "fecha_ingreso": "2026-12-26",
+    "dias_hasta_ingreso": 2,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "OSDE"
   }
 ]

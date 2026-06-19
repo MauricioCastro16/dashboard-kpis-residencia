@@ -518,6 +518,7 @@ export async function getDashboardData(filters: DashboardFilters = {}) {
       completitudVgiPct: percent(completedVgi, acceptedAdmissions),
       asistenciaReunionesPct: round(toNumber(meetings.asistencia_promedio)),
       discrepanciasFacturacionPct: getIndicator(indicators, 'discrepancias_facturacion_pct'),
+      satisfaccionFamiliaresPct: getIndicator(indicators, 'satisfaccion_familiares_pct'),
       satisfaccionUsuarioInternoPct: getIndicator(indicators, 'satisfaccion_usuario_interno_pct'),
       incidentesMedicacion: getIndicator(indicators, 'incidentes_medicacion'),
     },

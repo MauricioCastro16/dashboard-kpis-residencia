@@ -242,8 +242,8 @@ async function getSeedRows(datasetName: string): Promise<DatasetRow[]> {
   }
 
   if (datasetName === 'registros_clinicos') {
-    const registrosClinicosSeed = (await import('../Datos para el dashboard/registros_clinicos.json')).default;
-    return (registrosClinicosSeed as DatasetRow[]).slice(0, 120).map((row, index) => ({
+    const registrosClinicosSeed = (await import('../Datos para el dashboard/registros_clinicos_preview.json')).default;
+    return (registrosClinicosSeed as DatasetRow[]).map((row, index) => ({
       id: String(index + 1),
       ...row,
     }));
