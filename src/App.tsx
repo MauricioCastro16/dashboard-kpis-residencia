@@ -1115,8 +1115,10 @@ function ChartDropdown({
   tooltip: string;
   children: React.ReactNode;
 }) {
+  const [isOpen, setIsOpen] = useState(true);
+
   return (
-    <details className="chart-dropdown" open>
+    <details className="chart-dropdown" open={isOpen} onToggle={(event) => setIsOpen(event.currentTarget.open)}>
       <summary title={tooltip}>
         <span>{title}</span>
         <InfoHint text={tooltip} />
