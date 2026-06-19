@@ -1,66 +1,609 @@
-import { useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import './App.css';
+import { apiRequest } from './api';
+import { datasetConfigs } from './datasetConfigs';
+import type { DashboardData, DatasetColumn, DatasetConfig, DatasetResponse, DatasetRow, KpiCard } from './types';
+import laFabianaLogo from '../la-fabiana-logo.png';
+import pinguinosLogo from '../pinguinos-del-nordeste.png';
 
-type HealthResponse = {
-  ok: boolean;
-  service: string;
-  environment: string;
-  timestamp: string;
-};
+const COLORS = ['#99C259', '#155A55', '#950346', '#E1B84E', '#6BAF92'];
 
-function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+function formatNumber(value: number, unit = '') {
+  return `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value)}${unit}`;
+}
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`API respondió con HTTP ${response.status}`);
+function statusClass(status: KpiCard['status']) {
+  return status.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function valueForInput(column: DatasetColumn, value: unknown) {
+  if (column.type === 'json') {
+    return JSON.stringify(value ?? defaultJsonValue(column.key), null, 2);
+  }
+
+  if (column.type === 'date') {
+    return String(value ?? '').slice(0, 10);
+  }
+
+  return value ?? '';
+}
+
+function defaultJsonValue(key: string) {
+  if (key === 'medicacion_administrada') {
+    return [];
+  }
+
+  if (key === 'signos_vitales') {
+    return {
+      presion_sistolica: { valor: 120, estado: 'normal' },
+      temperatura: { valor: 36.6, estado: 'normal' },
+      saturacion: { valor: 96, estado: 'normal' },
+    };
+  }
+
+  if (key === 'estados_animo') {
+    return {
+      'Muy participativo': 0,
+      Participativo: 0,
+      Apático: 0,
+      'No participó': 0,
+    };
+  }
+
+  return {};
+}
+
+function defaultForm(config: DatasetConfig) {
+  return Object.fromEntries(
+    config.columns
+      .filter((column) => !column.generated)
+      .map((column) => {
+        if (column.key === config.idKey && column.type === 'text') {
+          return [column.key, `${config.name.slice(0, 3).toUpperCase()}${Date.now().toString().slice(-6)}`];
         }
 
-        return response.json() as Promise<HealthResponse>;
+        if (column.type === 'boolean') return [column.key, false];
+        if (column.type === 'number') return [column.key, 0];
+        if (column.type === 'json') return [column.key, JSON.stringify(defaultJsonValue(column.key), null, 2)];
+        if (column.type === 'date') return [column.key, new Date().toISOString().slice(0, 10)];
+        return [column.key, ''];
+      }),
+  );
+}
+
+function normalizePayload(config: DatasetConfig, form: Record<string, unknown>, editingId: string | null) {
+  const payload: DatasetRow = {};
+
+  for (const column of config.columns) {
+    if (column.generated || (editingId && column.key === config.idKey)) {
+      continue;
+    }
+
+    const value = form[column.key];
+
+    if (column.type === 'number') {
+      payload[column.key] = value === '' || value === null ? null : Number(value);
+    } else if (column.type === 'boolean') {
+      payload[column.key] = Boolean(value);
+    } else if (column.type === 'json') {
+      payload[column.key] = typeof value === 'string' ? JSON.parse(value) : value;
+    } else {
+      payload[column.key] = value === '' ? null : value;
+    }
+  }
+
+  return payload;
+}
+
+function App() {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'datos'>('dashboard');
+  const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const loadDashboard = async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      setDashboard(await apiRequest<DashboardData>('/api/dashboard'));
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dashboard.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+
+    apiRequest<DashboardData>('/api/dashboard')
+      .then((data) => {
+        if (!cancelled) {
+          setDashboard(data);
+        }
       })
-      .then(setHealth)
       .catch((requestError: unknown) => {
-        setError(requestError instanceof Error ? requestError.message : 'No se pudo consultar la API.');
+        if (!cancelled) {
+          setError(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dashboard.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
     <main className="app-shell">
-      <section className="hero">
-        <p className="eyebrow">React + Node.ts en Vercel</p>
-        <h1>Dashboard listo para serverless deploy</h1>
-        <p>
-          El frontend corre con Vite y el backend vive en <code>/api</code> como funciones
-          serverless de Vercel.
-        </p>
-      </section>
+      <header className="topbar">
+        <div className="brand-lockup">
+          <img className="brand-logo" src={laFabianaLogo} alt="Logo de La Fabiana" />
+          <div>
+            <p className="eyebrow">La Fabiana</p>
+            <h1>Dashboard ejecutivo</h1>
+            <p className="subtitle">KPIs gerenciales de admisión, atención clínica, comunicación y bienestar.</p>
+          </div>
+        </div>
 
-      <section className="status-card" aria-live="polite">
-        <h2>Estado de la API</h2>
-        {health ? (
-          <dl>
-            <div>
-              <dt>Servicio</dt>
-              <dd>{health.service}</dd>
-            </div>
-            <div>
-              <dt>Entorno</dt>
-              <dd>{health.environment}</dd>
-            </div>
-            <div>
-              <dt>Timestamp</dt>
-              <dd>{health.timestamp}</dd>
-            </div>
-          </dl>
-        ) : (
-          <p>{error ?? 'Consultando /api/health...'}</p>
-        )}
-      </section>
+        <nav className="tabs" aria-label="Secciones">
+          <button className={activeTab === 'dashboard' ? 'active' : ''} onClick={() => setActiveTab('dashboard')}>
+            Dashboard
+          </button>
+          <button className={activeTab === 'datos' ? 'active' : ''} onClick={() => setActiveTab('datos')}>
+            Datos
+          </button>
+        </nav>
+      </header>
+
+      {error ? (
+        <section className="empty-state">
+          <h2>No se pudo conectar con Neon</h2>
+          <p>{error}</p>
+          <p>Configurá `DATABASE_URL` o `POSTGRES_URL` en `.env` y ejecutá `npm run db:setup`.</p>
+          <button onClick={loadDashboard}>Reintentar</button>
+        </section>
+      ) : activeTab === 'dashboard' ? (
+        <DashboardView dashboard={dashboard} loading={loading} />
+      ) : (
+        <DataManager onChanged={loadDashboard} />
+      )}
+
+      <footer className="team-footer">
+        <img src={pinguinosLogo} alt="Logo de Los Pingüinos del Nordeste" />
+        <div>
+          <span>Trabajo Final Integrador</span>
+          <strong>Los Pingüinos del Nordeste</strong>
+        </div>
+      </footer>
     </main>
   );
+}
+
+function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null; loading: boolean }) {
+  if (loading || !dashboard) {
+    return <section className="empty-state">Cargando indicadores...</section>;
+  }
+
+  return (
+    <>
+      <section className="executive-strip">
+        <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años promedio`} />
+        <SummaryTile label="Alertas urgentes" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones EME`} />
+        <SummaryTile label="VGI completa" value={`${dashboard.summary.completitudVgiPct}%`} detail="Sobre admisiones aceptadas" />
+        <SummaryTile label="Satisfacción interna" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Uso de Nexup" />
+      </section>
+
+      <section className="kpi-grid">
+        {dashboard.cards.map((card) => (
+          <article className="kpi-card" key={card.id}>
+            <div className="kpi-card__head">
+              <span>{card.section}</span>
+              <strong className={`status-pill ${statusClass(card.status)}`}>{card.status}</strong>
+            </div>
+            <h2>{card.title}</h2>
+            <div className="kpi-value">
+              {formatNumber(card.value, card.unit)}
+              {card.delta !== null ? <small>{card.delta >= 0 ? '+' : ''}{formatNumber(card.delta, card.unit)}</small> : null}
+            </div>
+            <p>{card.description}</p>
+            <div className="target-line">
+              <span>{card.targetLabel}</span>
+              {card.target ? <progress max={Math.max(card.target, card.value)} value={Math.min(card.value, card.target)} /> : null}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="chart-grid">
+        <Panel title="Evolución de KPIs críticos" subtitle="Último punto recalculado desde la base editable">
+          <ResponsiveContainer width="100%" height={310}>
+            <LineChart data={dashboard.trend}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
+              <YAxis />
+              <Tooltip />
+              <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
+              <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
+              <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        </Panel>
+
+        <Panel title="Respuesta a alertas" subtitle="Menos minutos es mejor">
+          <ResponsiveContainer width="100%" height={310}>
+            <AreaChart data={dashboard.trend}>
+              <defs>
+                <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="5%" stopColor="#950346" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#950346" stopOpacity={0.02} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
+              <YAxis />
+              <Tooltip />
+              <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
+            </AreaChart>
+          </ResponsiveContainer>
+        </Panel>
+
+        <Panel title="Distribución de dependencia" subtitle="Grupos A-D de residentes">
+          <ResponsiveContainer width="100%" height={285}>
+            <PieChart>
+              <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={70} outerRadius={100} paddingAngle={3}>
+                {dashboard.distribution.map((entry, index) => (
+                  <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip formatter={(value, name) => [`${value} residentes`, `Grupo ${name}`]} />
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="legend-list">
+            {dashboard.distribution.map((item, index) => (
+              <span key={item.grupo}>
+                <i style={{ background: COLORS[index % COLORS.length] }} />
+                Grupo {item.grupo}: {item.porcentaje}%
+              </span>
+            ))}
+          </div>
+        </Panel>
+
+        <Panel title="Admisiones por resultado" subtitle="Funnel comercial y operativo">
+          <ResponsiveContainer width="100%" height={285}>
+            <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ left: 34 }}>
+              <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+              <XAxis type="number" allowDecimals={false} />
+              <YAxis type="category" dataKey="label" width={128} />
+              <Tooltip />
+              <Bar dataKey="value" fill="#155A55" radius={[0, 10, 10, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </Panel>
+      </section>
+
+      <section className="bottom-grid">
+        <Panel title="Mix de obra social" subtitle="Base de residentes actual">
+          <ResponsiveContainer width="100%" height={230}>
+            <BarChart data={dashboard.payerMix}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="label" />
+              <YAxis allowDecimals={false} />
+              <Tooltip />
+              <Bar dataKey="value" fill="#99C259" radius={[10, 10, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </Panel>
+
+        <Panel title="Actividades recientes" subtitle="Participación y ejecución">
+          <div className="activity-list">
+            {dashboard.activities.map((activity) => (
+              <div key={activity.id}>
+                <strong>{activity.nombre}</strong>
+                <span>{activity.fecha} · {activity.realizada ? 'Realizada' : 'Suspendida'}</span>
+                <progress max={100} value={activity.participacion_pct} />
+                <small>{activity.participantes}/{activity.residentes_habilitados} participantes · {activity.participacion_pct}%</small>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      </section>
+    </>
+  );
+}
+
+function SummaryTile({ label, value, detail }: { label: string; value: number | string; detail: string }) {
+  return (
+    <article className="summary-tile">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      <small>{detail}</small>
+    </article>
+  );
+}
+
+function Panel({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+  return (
+    <section className="panel">
+      <header>
+        <div>
+          <h2>{title}</h2>
+          <p>{subtitle}</p>
+        </div>
+      </header>
+      {children}
+    </section>
+  );
+}
+
+function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
+  const [selectedName, setSelectedName] = useState(datasetConfigs[0].name);
+  const config = useMemo(
+    () => datasetConfigs.find((dataset) => dataset.name === selectedName) ?? datasetConfigs[0],
+    [selectedName],
+  );
+  const [rows, setRows] = useState<DatasetRow[]>([]);
+  const [form, setForm] = useState<Record<string, unknown>>(() => defaultForm(config));
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const loadRows = async () => {
+    setLoading(true);
+    setMessage(null);
+
+    try {
+      const data = await apiRequest<DatasetResponse>(`/api/datasets/${config.name}`);
+      setRows(data.rows);
+    } catch (requestError) {
+      setMessage(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dataset.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+
+    apiRequest<DatasetResponse>(`/api/datasets/${config.name}`)
+      .then((data) => {
+        if (!cancelled) {
+          setRows(data.rows);
+        }
+      })
+      .catch((requestError: unknown) => {
+        if (!cancelled) {
+          setMessage(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dataset.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [config.name]);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setMessage(null);
+
+    try {
+      const payload = normalizePayload(config, form, editingId);
+      const path = editingId ? `/api/datasets/${config.name}/${encodeURIComponent(editingId)}` : `/api/datasets/${config.name}`;
+      await apiRequest(path, {
+        method: editingId ? 'PUT' : 'POST',
+        body: JSON.stringify(payload),
+      });
+      setMessage(editingId ? 'Registro actualizado.' : 'Registro creado.');
+      setEditingId(null);
+      setForm(defaultForm(config));
+      await loadRows();
+      await onChanged();
+    } catch (requestError) {
+      setMessage(requestError instanceof Error ? requestError.message : 'No se pudo guardar.');
+    }
+  };
+
+  const editRow = (row: DatasetRow) => {
+    setEditingId(String(row[config.idKey]));
+    setForm(
+      Object.fromEntries(
+        config.columns
+          .filter((column) => !column.generated)
+          .map((column) => [column.key, valueForInput(column, row[column.key])]),
+      ),
+    );
+  };
+
+  const deleteRow = async (row: DatasetRow) => {
+    const id = String(row[config.idKey]);
+
+    if (!window.confirm(`Eliminar ${config.label} ${id}?`)) {
+      return;
+    }
+
+    try {
+      await apiRequest(`/api/datasets/${config.name}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      setMessage('Registro eliminado.');
+      await loadRows();
+      await onChanged();
+    } catch (requestError) {
+      setMessage(requestError instanceof Error ? requestError.message : 'No se pudo eliminar.');
+    }
+  };
+
+  return (
+    <section className="data-layout">
+      <aside className="dataset-menu">
+        <p className="eyebrow">Datos editables</p>
+        {datasetConfigs.map((dataset) => (
+          <button
+            className={dataset.name === config.name ? 'active' : ''}
+            key={dataset.name}
+            onClick={() => {
+              setLoading(true);
+              setMessage(null);
+              setEditingId(null);
+              setForm(defaultForm(dataset));
+              setSelectedName(dataset.name);
+            }}
+          >
+            <strong>{dataset.label}</strong>
+            <span>{dataset.description}</span>
+          </button>
+        ))}
+      </aside>
+
+      <section className="data-panel">
+        <header className="data-header">
+          <div>
+            <h2>{config.label}</h2>
+            <p>{config.description}</p>
+          </div>
+          <button
+            className="ghost-button"
+            onClick={() => {
+              setEditingId(null);
+              setForm(defaultForm(config));
+            }}
+          >
+            Nuevo registro
+          </button>
+        </header>
+
+        {message ? <p className="form-message">{message}</p> : null}
+
+        <form className="editor-form" onSubmit={submit}>
+          {config.columns.filter((column) => !column.generated).map((column) => (
+            <label className={column.type === 'json' || column.key === 'observaciones' ? 'wide' : ''} key={column.key}>
+              <span>{column.label}</span>
+              <Field
+                column={column}
+                value={form[column.key]}
+                onChange={(value) => setForm((current) => ({ ...current, [column.key]: value }))}
+                disabled={Boolean(editingId && column.key === config.idKey)}
+              />
+            </label>
+          ))}
+          <div className="form-actions">
+            <button type="submit">{editingId ? 'Guardar cambios' : 'Crear registro'}</button>
+            {editingId ? <button type="button" className="ghost-button" onClick={() => { setEditingId(null); setForm(defaultForm(config)); }}>Cancelar</button> : null}
+          </div>
+        </form>
+
+        <div className="table-wrap">
+          {loading ? (
+            <p>Cargando datos...</p>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  {config.columns.slice(0, 7).map((column) => <th key={column.key}>{column.label}</th>)}
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.slice(0, 120).map((row) => (
+                  <tr key={String(row[config.idKey])}>
+                    {config.columns.slice(0, 7).map((column) => (
+                      <td key={column.key}>{formatCell(row[column.key])}</td>
+                    ))}
+                    <td className="row-actions">
+                      <button onClick={() => editRow(row)}>Editar</button>
+                      <button onClick={() => deleteRow(row)}>Eliminar</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </section>
+    </section>
+  );
+}
+
+function Field({
+  column,
+  value,
+  onChange,
+  disabled,
+}: {
+  column: DatasetColumn;
+  value: unknown;
+  onChange: (value: unknown) => void;
+  disabled?: boolean;
+}) {
+  if (column.options) {
+    return (
+      <select value={String(value ?? '')} onChange={(event) => onChange(event.target.value)} disabled={disabled}>
+        <option value="">Sin valor</option>
+        {column.options.map((option) => <option key={option} value={option}>{option}</option>)}
+      </select>
+    );
+  }
+
+  if (column.type === 'boolean') {
+    return (
+      <input
+        checked={Boolean(value)}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.checked)}
+        type="checkbox"
+      />
+    );
+  }
+
+  if (column.type === 'json') {
+    return <textarea value={String(value ?? '')} onChange={(event) => onChange(event.target.value)} rows={6} disabled={disabled} />;
+  }
+
+  return (
+    <input
+      disabled={disabled}
+      type={column.type === 'number' ? 'number' : column.type}
+      value={String(value ?? '')}
+      onChange={(event) => onChange(event.target.value)}
+      step={column.type === 'number' ? '0.1' : undefined}
+    />
+  );
+}
+
+function formatCell(value: unknown) {
+  if (typeof value === 'boolean') {
+    return value ? 'Sí' : 'No';
+  }
+
+  if (value && typeof value === 'object') {
+    return JSON.stringify(value);
+  }
+
+  return String(value ?? '').slice(0, 80);
 }
 
 export default App;

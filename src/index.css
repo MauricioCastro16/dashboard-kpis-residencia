@@ -1,6 +1,9 @@
 :root {
-  color: #f8fafc;
-  background: #020617;
+  color: #183d39;
+  background:
+    radial-gradient(circle at top left, rgba(153, 194, 89, 0.2), transparent 28%),
+    radial-gradient(circle at top right, rgba(149, 3, 70, 0.12), transparent 30%),
+    #f4f7ef;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -17,6 +20,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 button,

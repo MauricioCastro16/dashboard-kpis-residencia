@@ -1,0 +1,86 @@
+[
+  {
+    "semana": "2026-03-26",
+    "completitud_registros_pct": 90.7,
+    "participacion_actividades_pct": 67.0,
+    "cobertura_familiar_pct": 93.3,
+    "tiempo_respuesta_alertas_min": 23.4
+  },
+  {
+    "semana": "2026-04-02",
+    "completitud_registros_pct": 90.8,
+    "participacion_actividades_pct": 63.5,
+    "cobertura_familiar_pct": 92.4,
+    "tiempo_respuesta_alertas_min": 21.0
+  },
+  {
+    "semana": "2026-04-09",
+    "completitud_registros_pct": 92.0,
+    "participacion_actividades_pct": 65.1,
+    "cobertura_familiar_pct": 92.5,
+    "tiempo_respuesta_alertas_min": 19.7
+  },
+  {
+    "semana": "2026-04-16",
+    "completitud_registros_pct": 93.1,
+    "participacion_actividades_pct": 63.2,
+    "cobertura_familiar_pct": 95.9,
+    "tiempo_respuesta_alertas_min": 22.1
+  },
+  {
+    "semana": "2026-04-23",
+    "completitud_registros_pct": 93.3,
+    "participacion_actividades_pct": 63.1,
+    "cobertura_familiar_pct": 95.5,
+    "tiempo_respuesta_alertas_min": 19.7
+  },
+  {
+    "semana": "2026-04-30",
+    "completitud_registros_pct": 93.0,
+    "participacion_actividades_pct": 66.7,
+    "cobertura_familiar_pct": 92.6,
+    "tiempo_respuesta_alertas_min": 22.6
+  },
+  {
+    "semana": "2026-05-07",
+    "completitud_registros_pct": 94.3,
+    "participacion_actividades_pct": 65.8,
+    "cobertura_familiar_pct": 95.4,
+    "tiempo_respuesta_alertas_min": 20.7
+  },
+  {
+    "semana": "2026-05-14",
+    "completitud_registros_pct": 93.9,
+    "participacion_actividades_pct": 68.7,
+    "cobertura_familiar_pct": 93.7,
+    "tiempo_respuesta_alertas_min": 19.6
+  },
+  {
+    "semana": "2026-05-21",
+    "completitud_registros_pct": 94.4,
+    "participacion_actividades_pct": 69.4,
+    "cobertura_familiar_pct": 93.1,
+    "tiempo_respuesta_alertas_min": 19.3
+  },
+  {
+    "semana": "2026-05-28",
+    "completitud_registros_pct": 95.0,
+    "participacion_actividades_pct": 65.9,
+    "cobertura_familiar_pct": 93.7,
+    "tiempo_respuesta_alertas_min": 20.2
+  },
+  {
+    "semana": "2026-06-04",
+    "completitud_registros_pct": 94.0,
+    "participacion_actividades_pct": 69.3,
+    "cobertura_familiar_pct": 96.0,
+    "tiempo_respuesta_alertas_min": 21.4
+  },
+  {
+    "semana": "2026-06-11",
+    "completitud_registros_pct": 93.5,
+    "participacion_actividades_pct": 66.7,
+    "cobertura_familiar_pct": 93.8,
+    "tiempo_respuesta_alertas_min": 22.1
+  }
+]

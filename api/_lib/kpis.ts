@@ -1,0 +1,311 @@
+import { queryRows } from './db';
+
+type KpiStatus = 'Óptimo' | 'Tolerable' | 'Deficiente' | 'Seguimiento';
+
+type KpiCard = {
+  id: string;
+  title: string;
+  value: number;
+  unit: string;
+  status: KpiStatus;
+  target: number | null;
+  targetLabel: string;
+  section: string;
+  delta: number | null;
+  description: string;
+};
+
+type ActivityRow = {
+  id: unknown;
+  nombre: unknown;
+  fecha: unknown;
+  realizada: boolean;
+  participantes: unknown;
+  residentes_habilitados: unknown;
+  participacion_pct: unknown;
+  estados_animo: Record<string, unknown>;
+};
+
+function toNumber(value: unknown, fallback = 0) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function round(value: number, decimals = 1) {
+  const factor = 10 ** decimals;
+  return Math.round(value * factor) / factor;
+}
+
+function percent(part: number, total: number) {
+  return total ? round((part / total) * 100) : 0;
+}
+
+function statusHigher(value: number, optimal: number, tolerable: number): KpiStatus {
+  if (value >= optimal) return 'Óptimo';
+  if (value >= tolerable) return 'Tolerable';
+  return 'Deficiente';
+}
+
+function statusLower(value: number, optimal: number, tolerable: number): KpiStatus {
+  if (value <= optimal) return 'Óptimo';
+  if (value <= tolerable) return 'Tolerable';
+  return 'Deficiente';
+}
+
+function getIndicator(indicators: Map<string, number>, key: string) {
+  return indicators.get(key) ?? 0;
+}
+
+function buildCard(card: Omit<KpiCard, 'delta'>, previousValue?: number) {
+  return {
+    ...card,
+    delta: previousValue === undefined ? null : round(card.value - previousValue),
+  };
+}
+
+export async function getDashboardData() {
+  const [
+    residentRows,
+    groupRows,
+    clinicalRows,
+    admissionRows,
+    reportRows,
+    meetingRows,
+    indicatorRows,
+    activityRows,
+    seriesRows,
+    admissionFunnelRows,
+    payerRows,
+  ] = await Promise.all([
+    queryRows(`SELECT COUNT(*) AS total, AVG(edad) AS edad_promedio, AVG(dias_internado) AS dias_promedio FROM residentes`),
+    queryRows(`SELECT grupo, descripcion_grupo, COUNT(*) AS cantidad FROM residentes GROUP BY grupo, descripcion_grupo ORDER BY grupo`),
+    queryRows(`
+      SELECT
+        COUNT(*) AS total,
+        COUNT(*) FILTER (WHERE registro_completo) AS completos,
+        COUNT(*) FILTER (WHERE novedad_urgente) AS alertas,
+        COUNT(*) FILTER (WHERE derivacion_eme) AS derivaciones
+      FROM registros_clinicos
+    `),
+    queryRows(`
+      SELECT
+        COUNT(*) AS total,
+        COUNT(*) FILTER (WHERE resultado = 'Aceptado') AS aceptadas,
+        AVG(dias_hasta_ingreso) FILTER (WHERE resultado = 'Aceptado' AND dias_hasta_ingreso IS NOT NULL) AS dias_promedio,
+        COUNT(*) FILTER (WHERE resultado = 'Aceptado' AND vgi_completa) AS vgi_completas
+      FROM admisiones
+    `),
+    queryRows(`SELECT AVG(cobertura_pct) AS cobertura_promedio FROM comunicacion_reportes_diarios`),
+    queryRows(`SELECT AVG(asistencia_pct) AS asistencia_promedio FROM comunicacion_reuniones_mensuales`),
+    queryRows(`SELECT clave, valor FROM indicadores_operativos`),
+    queryRows(`
+      SELECT id, nombre, fecha, realizada, participantes, residentes_habilitados, participacion_pct, estados_animo
+      FROM actividades_bienestar
+      ORDER BY fecha DESC
+    `),
+    queryRows(`
+      SELECT
+        semana,
+        completitud_registros_pct,
+        participacion_actividades_pct,
+        cobertura_familiar_pct,
+        tiempo_respuesta_alertas_min
+      FROM serie_temporal_kpis
+      ORDER BY semana ASC
+    `),
+    queryRows(`SELECT resultado AS label, COUNT(*) AS value FROM admisiones GROUP BY resultado ORDER BY value DESC`),
+    queryRows(`SELECT obra_social AS label, COUNT(*) AS value FROM residentes GROUP BY obra_social ORDER BY value DESC`),
+  ]);
+
+  const residentSummary = residentRows[0] ?? {};
+  const clinical = clinicalRows[0] ?? {};
+  const admissions = admissionRows[0] ?? {};
+  const reports = reportRows[0] ?? {};
+  const meetings = meetingRows[0] ?? {};
+  const indicators = new Map(
+    indicatorRows.map((row) => [String(row.clave), toNumber(row.valor)]),
+  );
+  const activities = activityRows as ActivityRow[];
+
+  const totalRecords = toNumber(clinical.total);
+  const completedRecords = toNumber(clinical.completos);
+  const totalAdmissions = toNumber(admissions.total);
+  const acceptedAdmissions = toNumber(admissions.aceptadas);
+  const completedVgi = toNumber(admissions.vgi_completas);
+  const completedActivities = activities.filter((activity) => activity.realizada);
+  const averageParticipation = completedActivities.length
+    ? round(
+        completedActivities.reduce((sum, activity) => sum + toNumber(activity.participacion_pct), 0) /
+          completedActivities.length,
+      )
+    : 0;
+
+  const moodTotals = completedActivities.reduce<{ positive: number; total: number }>(
+    (totals, activity) => {
+      const moods = (activity.estados_animo ?? {}) as Record<string, unknown>;
+      totals.positive += toNumber(moods['Muy participativo']) + toNumber(moods.Participativo);
+      totals.total += Object.values(moods).reduce<number>((sum, value) => sum + toNumber(value), 0);
+      return totals;
+    },
+    { positive: 0, total: 0 },
+  );
+
+  const current = {
+    completitud_registros_pct: percent(completedRecords, totalRecords),
+    participacion_actividades_pct: averageParticipation,
+    cobertura_familiar_pct: round(toNumber(reports.cobertura_promedio)),
+    tiempo_respuesta_alertas_min: getIndicator(indicators, 'tiempo_respuesta_alertas_min'),
+  };
+
+  const trend = seriesRows.map((row) => ({
+    semana: String(row.semana).slice(0, 10),
+    completitud_registros_pct: toNumber(row.completitud_registros_pct),
+    participacion_actividades_pct: toNumber(row.participacion_actividades_pct),
+    cobertura_familiar_pct: toNumber(row.cobertura_familiar_pct),
+    tiempo_respuesta_alertas_min: toNumber(row.tiempo_respuesta_alertas_min),
+  }));
+
+  if (trend.length) {
+    trend[trend.length - 1] = {
+      ...trend[trend.length - 1],
+      ...current,
+    };
+  }
+
+  const previous = trend.at(-2);
+
+  const cards: KpiCard[] = [
+    buildCard(
+      {
+        id: 'completitud_registros_pct',
+        title: 'Completitud de registros',
+        value: current.completitud_registros_pct,
+        unit: '%',
+        status: statusHigher(current.completitud_registros_pct, 98, 90),
+        target: 98,
+        targetLabel: 'Meta > 98%',
+        section: 'Integración tecnológica',
+        description: 'Turnos cerrados con signos vitales y novedades cargadas en Nexup.',
+      },
+      previous?.completitud_registros_pct,
+    ),
+    buildCard(
+      {
+        id: 'tiempo_respuesta_alertas_min',
+        title: 'Respuesta a alertas',
+        value: current.tiempo_respuesta_alertas_min,
+        unit: 'min',
+        status: statusLower(current.tiempo_respuesta_alertas_min, 15, 25),
+        target: 15,
+        targetLabel: 'Meta <= 15 min',
+        section: 'Seguridad clínica',
+        description: 'Tiempo promedio ante novedades urgentes.',
+      },
+      previous?.tiempo_respuesta_alertas_min,
+    ),
+    buildCard({
+      id: 'conversion_admisiones_pct',
+      title: 'Conversión de admisiones',
+      value: percent(acceptedAdmissions, totalAdmissions),
+      unit: '%',
+      status: statusHigher(percent(acceptedAdmissions, totalAdmissions), 60, 45),
+      target: 60,
+      targetLabel: 'Meta >= 60%',
+      section: 'Convenios e ingresos',
+      description: 'Consultas que terminan en ingreso efectivo.',
+    }),
+    buildCard({
+      id: 'tiempo_promedio_admision_dias',
+      title: 'Tiempo de admisión',
+      value: round(toNumber(admissions.dias_promedio)),
+      unit: 'dias',
+      status: statusLower(round(toNumber(admissions.dias_promedio)), 5, 8),
+      target: 5,
+      targetLabel: 'Meta <= 5 dias',
+      section: 'Convenios e ingresos',
+      description: 'Días promedio desde consulta hasta ingreso.',
+    }),
+    buildCard(
+      {
+        id: 'participacion_actividades_pct',
+        title: 'Participación en actividades',
+        value: current.participacion_actividades_pct,
+        unit: '%',
+        status: statusHigher(current.participacion_actividades_pct, 70, 55),
+        target: 70,
+        targetLabel: 'Meta >= 70%',
+        section: 'Bienestar',
+        description: 'Participación promedio en actividades realizadas.',
+      },
+      previous?.participacion_actividades_pct,
+    ),
+    buildCard(
+      {
+        id: 'cobertura_familiar_pct',
+        title: 'Cobertura familiar diaria',
+        value: current.cobertura_familiar_pct,
+        unit: '%',
+        status: current.cobertura_familiar_pct === 100
+          ? 'Óptimo'
+          : statusHigher(current.cobertura_familiar_pct, 95, 90),
+        target: 100,
+        targetLabel: 'Meta 100%',
+        section: 'Comunicación familiar',
+        description: 'Promedio de reportes diarios enviados a familias.',
+      },
+      previous?.cobertura_familiar_pct,
+    ),
+    buildCard({
+      id: 'estado_animico_positivo_pct',
+      title: 'Ánimo positivo',
+      value: percent(moodTotals.positive, moodTotals.total),
+      unit: '%',
+      status: statusHigher(percent(moodTotals.positive, moodTotals.total), 60, 45),
+      target: 60,
+      targetLabel: 'Meta >= 60%',
+      section: 'Bienestar',
+      description: 'Estados muy participativos o participativos en actividades.',
+    }),
+  ];
+
+  return {
+    generatedAt: new Date().toISOString(),
+    summary: {
+      totalResidentes: toNumber(residentSummary.total),
+      edadPromedio: round(toNumber(residentSummary.edad_promedio)),
+      diasPromedioInternacion: round(toNumber(residentSummary.dias_promedio), 0),
+      alertasUrgentes: toNumber(clinical.alertas),
+      derivacionesEme: toNumber(clinical.derivaciones),
+      completitudVgiPct: percent(completedVgi, acceptedAdmissions),
+      asistenciaReunionesPct: round(toNumber(meetings.asistencia_promedio)),
+      discrepanciasFacturacionPct: getIndicator(indicators, 'discrepancias_facturacion_pct'),
+      satisfaccionUsuarioInternoPct: getIndicator(indicators, 'satisfaccion_usuario_interno_pct'),
+      incidentesMedicacion: getIndicator(indicators, 'incidentes_medicacion'),
+    },
+    cards,
+    trend,
+    distribution: groupRows.map((row) => ({
+      grupo: String(row.grupo),
+      descripcion: String(row.descripcion_grupo),
+      cantidad: toNumber(row.cantidad),
+      porcentaje: percent(toNumber(row.cantidad), toNumber(residentSummary.total)),
+    })),
+    admissionFunnel: admissionFunnelRows.map((row) => ({
+      label: String(row.label),
+      value: toNumber(row.value),
+    })),
+    payerMix: payerRows.map((row) => ({
+      label: String(row.label),
+      value: toNumber(row.value),
+    })),
+    activities: activities.slice(0, 8).map((activity) => ({
+      id: String(activity.id),
+      nombre: String(activity.nombre),
+      fecha: String(activity.fecha).slice(0, 10),
+      realizada: activity.realizada,
+      participantes: toNumber(activity.participantes),
+      residentes_habilitados: toNumber(activity.residentes_habilitados),
+      participacion_pct: toNumber(activity.participacion_pct),
+    })),
+  };
+}

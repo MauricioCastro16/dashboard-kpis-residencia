@@ -7,14 +7,17 @@
     "dev": "vite",
     "dev:vercel": "vercel dev",
     "build": "tsc -b && vite build",
+    "db:setup": "node scripts/setup-db.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "deploy": "vercel",
     "deploy:prod": "vercel --prod"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "recharts": "^3.8.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

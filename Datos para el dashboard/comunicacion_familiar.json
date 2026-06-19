@@ -1,0 +1,264 @@
+{
+  "reportes_diarios": [
+    {
+      "fecha": "2026-06-18",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 9,
+      "visitas_con_firma": 17
+    },
+    {
+      "fecha": "2026-06-17",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 14,
+      "visitas_con_firma": 15
+    },
+    {
+      "fecha": "2026-06-16",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 10,
+      "visitas_con_firma": 17
+    },
+    {
+      "fecha": "2026-06-15",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 21,
+      "visitas_con_firma": 16
+    },
+    {
+      "fecha": "2026-06-14",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 15,
+      "visitas_con_firma": 12
+    },
+    {
+      "fecha": "2026-06-13",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 8,
+      "visitas_con_firma": 13
+    },
+    {
+      "fecha": "2026-06-12",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 8,
+      "visitas_con_firma": 19
+    },
+    {
+      "fecha": "2026-06-11",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 9,
+      "visitas_con_firma": 17
+    },
+    {
+      "fecha": "2026-06-10",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 19,
+      "visitas_con_firma": 18
+    },
+    {
+      "fecha": "2026-06-09",
+      "reportes_enviados": 42,
+      "total_residentes": 45,
+      "cobertura_pct": 93.3,
+      "visitas_recibidas": 21,
+      "visitas_con_firma": 12
+    },
+    {
+      "fecha": "2026-06-08",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 9,
+      "visitas_con_firma": 14
+    },
+    {
+      "fecha": "2026-06-07",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 19,
+      "visitas_con_firma": 22
+    },
+    {
+      "fecha": "2026-06-06",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 21,
+      "visitas_con_firma": 11
+    },
+    {
+      "fecha": "2026-06-05",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 20,
+      "visitas_con_firma": 8
+    },
+    {
+      "fecha": "2026-06-04",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 19,
+      "visitas_con_firma": 20
+    },
+    {
+      "fecha": "2026-06-03",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 14,
+      "visitas_con_firma": 19
+    },
+    {
+      "fecha": "2026-06-02",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 12,
+      "visitas_con_firma": 7
+    },
+    {
+      "fecha": "2026-06-01",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 19,
+      "visitas_con_firma": 12
+    },
+    {
+      "fecha": "2026-05-31",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 18,
+      "visitas_con_firma": 10
+    },
+    {
+      "fecha": "2026-05-30",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 14,
+      "visitas_con_firma": 15
+    },
+    {
+      "fecha": "2026-05-29",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 11,
+      "visitas_con_firma": 12
+    },
+    {
+      "fecha": "2026-05-28",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 16,
+      "visitas_con_firma": 20
+    },
+    {
+      "fecha": "2026-05-27",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 15,
+      "visitas_con_firma": 7
+    },
+    {
+      "fecha": "2026-05-26",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 22,
+      "visitas_con_firma": 9
+    },
+    {
+      "fecha": "2026-05-25",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 16,
+      "visitas_con_firma": 8
+    },
+    {
+      "fecha": "2026-05-24",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 15,
+      "visitas_con_firma": 14
+    },
+    {
+      "fecha": "2026-05-23",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 11,
+      "visitas_con_firma": 19
+    },
+    {
+      "fecha": "2026-05-22",
+      "reportes_enviados": 44,
+      "total_residentes": 45,
+      "cobertura_pct": 97.8,
+      "visitas_recibidas": 15,
+      "visitas_con_firma": 19
+    },
+    {
+      "fecha": "2026-05-21",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 13,
+      "visitas_con_firma": 18
+    },
+    {
+      "fecha": "2026-05-20",
+      "reportes_enviados": 43,
+      "total_residentes": 45,
+      "cobertura_pct": 95.6,
+      "visitas_recibidas": 9,
+      "visitas_con_firma": 17
+    }
+  ],
+  "reuniones_mensuales": [
+    {
+      "fecha": "2026-05-19",
+      "familias_convocadas": 36,
+      "familias_presentes": 28,
+      "asistencia_pct": 77.8
+    },
+    {
+      "fecha": "2026-04-19",
+      "familias_convocadas": 35,
+      "familias_presentes": 33,
+      "asistencia_pct": 94.3
+    },
+    {
+      "fecha": "2026-03-20",
+      "familias_convocadas": 40,
+      "familias_presentes": 35,
+      "asistencia_pct": 87.5
+    }
+  ]
+}

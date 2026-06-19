@@ -1,0 +1,22 @@
+{
+  "A": {
+    "cantidad": 12,
+    "porcentaje": 26.7,
+    "descripcion": "Alta dependencia"
+  },
+  "B": {
+    "cantidad": 14,
+    "porcentaje": 31.1,
+    "descripcion": "Dependencia moderada"
+  },
+  "C": {
+    "cantidad": 11,
+    "porcentaje": 24.4,
+    "descripcion": "Baja dependencia"
+  },
+  "D": {
+    "cantidad": 8,
+    "porcentaje": 17.8,
+    "descripcion": "Autonomía"
+  }
+}

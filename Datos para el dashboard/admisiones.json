@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ADM0001",
+    "fecha_consulta": "2026-04-25",
+    "fecha_ingreso": "2026-05-02",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0002",
+    "fecha_consulta": "2026-02-12",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0003",
+    "fecha_consulta": "2026-04-14",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Sin vacante",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0004",
+    "fecha_consulta": "2026-04-01",
+    "fecha_ingreso": "2026-04-02",
+    "dias_hasta_ingreso": 1,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0005",
+    "fecha_consulta": "2026-03-05",
+    "fecha_ingreso": "2026-03-08",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0006",
+    "fecha_consulta": "2026-03-31",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0007",
+    "fecha_consulta": "2026-03-04",
+    "fecha_ingreso": "2026-03-07",
+    "dias_hasta_ingreso": 3,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0008",
+    "fecha_consulta": "2026-04-01",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0009",
+    "fecha_consulta": "2026-01-18",
+    "fecha_ingreso": "2026-01-26",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0010",
+    "fecha_consulta": "2026-05-19",
+    "fecha_ingreso": "2026-05-29",
+    "dias_hasta_ingreso": 10,
+    "resultado": "Aceptado",
+    "grupo_asignado": "A",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0011",
+    "fecha_consulta": "2026-03-28",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0012",
+    "fecha_consulta": "2026-02-19",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0013",
+    "fecha_consulta": "2026-06-02",
+    "fecha_ingreso": "2026-06-08",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "B",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0014",
+    "fecha_consulta": "2026-01-18",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0015",
+    "fecha_consulta": "2026-03-28",
+    "fecha_ingreso": "2026-04-04",
+    "dias_hasta_ingreso": 7,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0016",
+    "fecha_consulta": "2025-12-21",
+    "fecha_ingreso": "2025-12-26",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "OSECAC"
+  },
+  {
+    "id": "ADM0017",
+    "fecha_consulta": "2026-06-03",
+    "fecha_ingreso": "2026-06-08",
+    "dias_hasta_ingreso": 5,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0018",
+    "fecha_consulta": "2026-02-12",
+    "fecha_ingreso": "2026-02-18",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0019",
+    "fecha_consulta": "2026-05-10",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0020",
+    "fecha_consulta": "2026-02-26",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "INSSSEP"
+  },
+  {
+    "id": "ADM0021",
+    "fecha_consulta": "2026-04-04",
+    "fecha_ingreso": "2026-04-12",
+    "dias_hasta_ingreso": 8,
+    "resultado": "Aceptado",
+    "grupo_asignado": "C",
+    "vgi_completa": true,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0022",
+    "fecha_consulta": "2026-04-25",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "No aceptó presupuesto",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "PAMI"
+  },
+  {
+    "id": "ADM0023",
+    "fecha_consulta": "2026-02-20",
+    "fecha_ingreso": null,
+    "dias_hasta_ingreso": null,
+    "resultado": "Rechazado clínico",
+    "grupo_asignado": null,
+    "vgi_completa": false,
+    "obra_social": "Particular"
+  },
+  {
+    "id": "ADM0024",
+    "fecha_consulta": "2026-06-10",
+    "fecha_ingreso": "2026-06-16",
+    "dias_hasta_ingreso": 6,
+    "resultado": "Aceptado",
+    "grupo_asignado": "D",
+    "vgi_completa": true,
+    "obra_social": "OSECAC"
+  }
+]

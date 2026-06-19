@@ -1,0 +1,19 @@
+{
+  "institucion": "La Fabiana",
+  "generado_en": "2026-06-18T14:33:47",
+  "total_residentes": 45,
+  "periodo_registros_dias": 30,
+  "nota": "Datos simulados para demostración del dashboard del TFI - Sistemas de Gestión 2026",
+  "archivos": [
+    "meta.json",
+    "residentes.json",
+    "registros_clinicos.json",
+    "admisiones.json",
+    "comunicacion_familiar.json",
+    "actividades_bienestar.json",
+    "kpis.json",
+    "distribucion_grupos.json",
+    "serie_temporal_kpis.json"
+  ],
+  "total_registros_clinicos": 2714
+}
