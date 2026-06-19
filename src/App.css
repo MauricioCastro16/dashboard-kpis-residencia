@@ -1337,6 +1337,38 @@ th {
 
 .chart-dropdown__content {
   padding: 0 16px 16px;
+  transform-origin: top;
+  animation: dropdown-content-open 0.22s ease both;
+}
+
+.chart-dropdown.is-closing .chart-dropdown__content {
+  animation: dropdown-content-close 0.2s ease both;
+}
+
+@keyframes dropdown-content-open {
+  from {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    max-height: 720px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdown-content-close {
+  from {
+    max-height: 720px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .powerbi-dashboard .executive-strip,
@@ -1555,14 +1587,6 @@ th {
 .dependency-stack__segment strong {
   margin-top: 3px;
   font-size: clamp(0.78rem, 1.8vw, 0.92rem);
-}
-
-.dependency-stack__note {
-  margin: 0;
-  color: #607872;
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-align: center;
 }
 
 .chart-tooltip {

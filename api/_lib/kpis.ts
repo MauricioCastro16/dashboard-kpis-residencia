@@ -132,9 +132,11 @@ function andFilter(filters: SqlFilter[]) {
 
 function normalizeFilters(filters: DashboardFilters): DashboardFilters {
   const groups = Array.from(new Set((filters.groups ?? []).filter((group) => /^[A-D]$/.test(group)))).sort();
+  const months = Array.from(new Set((filters.months ?? []).filter((month) => /^(0[1-9]|1[0-2])$/.test(month)))).sort();
 
   return {
     ...filters,
+    months: months.length === 12 ? [] : months,
     groups: groups.length === 4 ? [] : groups,
   };
 }

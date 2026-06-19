@@ -59,6 +59,12 @@ const DEFAULT_DASHBOARD_FILTERS: DashboardFilterState = {
 };
 
 const GROUP_VALUES = ['A', 'B', 'C', 'D'];
+const MONTH_VALUES = MONTHS.map((month) => month.value);
+
+function normalizeMonthSelection(months: string[]) {
+  const uniqueMonths = Array.from(new Set(months.filter((month) => MONTH_VALUES.includes(month)))).sort();
+  return uniqueMonths.length === MONTH_VALUES.length ? [] : uniqueMonths;
+}
 
 function normalizeGroupSelection(groups: string[]) {
   const uniqueGroups = Array.from(new Set(groups.filter((group) => GROUP_VALUES.includes(group)))).sort();
@@ -111,7 +117,11 @@ function buildDashboardPath(filters: DashboardFilterState) {
   }
 
   if (filters.months.length) {
-    params.set('months', filters.months.join(','));
+    const months = normalizeMonthSelection(filters.months);
+
+    if (months.length) {
+      params.set('months', months.join(','));
+    }
   }
 
   if (filters.groups.length) {
@@ -1004,11 +1014,13 @@ function DashboardView({
             tooltip="Filtra todo el tablero por uno o varios meses."
             allowMultiple
             onChange={(values) => {
+              const months = values
+                .map((label) => MONTHS.find((month) => month.label === label)?.value)
+                .filter((value): value is string => Boolean(value));
+
               void onFiltersChange({
                 ...filters,
-                months: values
-                  .map((label) => MONTHS.find((month) => month.label === label)?.value)
-                  .filter((value): value is string => Boolean(value)),
+                months: normalizeMonthSelection(months),
               });
             }}
           />
@@ -1312,7 +1324,6 @@ function DependencyStackedBar({
           </div>
         ))}
       </div>
-      <p className="dependency-stack__note">Distribución porcentual del total de residentes filtrados.</p>
     </div>
   );
 }
@@ -1327,10 +1338,26 @@ function ChartDropdown({
   children: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(true);
+  const [isClosing, setIsClosing] = useState(false);
+
+  const toggleDropdown = (event: React.MouseEvent<HTMLElement>) => {
+    event.preventDefault();
+
+    if (isOpen) {
+      setIsClosing(true);
+      window.setTimeout(() => {
+        setIsOpen(false);
+        setIsClosing(false);
+      }, 200);
+      return;
+    }
+
+    setIsOpen(true);
+  };
 
   return (
-    <details className="chart-dropdown" open={isOpen} onToggle={(event) => setIsOpen(event.currentTarget.open)}>
-      <summary title={tooltip}>
+    <details className={`chart-dropdown ${isClosing ? 'is-closing' : ''}`} open={isOpen || isClosing}>
+      <summary onClick={toggleDropdown} title={tooltip}>
         <span>{title}</span>
         <InfoHint text={tooltip} />
         <FontAwesomeChevronDown />

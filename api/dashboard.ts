@@ -16,6 +16,11 @@ function groupsParam(value: string | string[] | undefined) {
   return groups.length === 4 ? [] : groups;
 }
 
+function monthsParam(value: string | string[] | undefined) {
+  const months = Array.from(new Set(csvParam(value).filter((month) => /^(0[1-9]|1[0-2])$/.test(month)))).sort();
+  return months.length === 12 ? [] : months;
+}
+
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   if (handleOptions(request, response)) {
     return;
@@ -30,7 +35,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     const year = firstParam(request.query.year);
     const dashboard = await getDashboardData({
       year: year && /^\d{4}$/.test(year) ? year : undefined,
-      months: csvParam(request.query.months).filter((month) => /^(0[1-9]|1[0-2])$/.test(month)),
+      months: monthsParam(request.query.months),
       groups: groupsParam(request.query.groups),
     });
     sendJson(response, 200, dashboard);
