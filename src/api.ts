@@ -15,5 +15,9 @@ export async function apiRequest<T>(path: string, options?: RequestInit) {
     throw new Error(errorMessage || `HTTP ${response.status}`);
   }
 
+  if (payload === null) {
+    throw new Error(`Respuesta vacia desde ${path}.`);
+  }
+
   return payload as T;
 }

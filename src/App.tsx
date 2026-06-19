@@ -111,6 +111,16 @@ function normalizePayload(config: DatasetConfig, form: Record<string, unknown>, 
   return payload;
 }
 
+async function fetchDatasetRows(datasetName: string) {
+  const data = await apiRequest<DatasetResponse>(`/api/datasets/${datasetName}`);
+
+  if (!data || !Array.isArray(data.rows)) {
+    throw new Error(`La API de ${datasetName} no devolvio una lista de datos valida.`);
+  }
+
+  return data.rows;
+}
+
 function App() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'datos'>('dashboard');
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
@@ -207,129 +217,173 @@ function DashboardView({ dashboard, loading }: { dashboard: DashboardData | null
   }
 
   return (
-    <>
-      <section className="executive-strip">
-        <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años promedio`} />
-        <SummaryTile label="Alertas urgentes" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones EME`} />
-        <SummaryTile label="VGI completa" value={`${dashboard.summary.completitudVgiPct}%`} detail="Sobre admisiones aceptadas" />
-        <SummaryTile label="Satisfacción interna" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Uso de Nexup" />
-      </section>
+    <section className="powerbi-dashboard">
+      <aside className="powerbi-filters" aria-label="Filtros visuales">
+        <div className="filter-logo-card">
+          <img src={laFabianaLogo} alt="La Fabiana" />
+          <strong>LA FABIANA</strong>
+          <span>Control gerencial</span>
+        </div>
 
-      <section className="kpi-grid">
-        {dashboard.cards.map((card) => (
-          <article className="kpi-card" key={card.id}>
-            <div className="kpi-card__head">
-              <span>{card.section}</span>
-              <strong className={`status-pill ${statusClass(card.status)}`}>{card.status}</strong>
-            </div>
-            <h2>{card.title}</h2>
-            <div className="kpi-value">
-              {formatNumber(card.value, card.unit)}
-              {card.delta !== null ? <small>{card.delta >= 0 ? '+' : ''}{formatNumber(card.delta, card.unit)}</small> : null}
-            </div>
-            <p>{card.description}</p>
-            <div className="target-line">
-              <span>{card.targetLabel}</span>
-              {card.target ? <progress max={Math.max(card.target, card.value)} value={Math.min(card.value, card.target)} /> : null}
-            </div>
-          </article>
-        ))}
-      </section>
+        <FilterGroup title="Año" options={['2026', '2025']} checked="2026" />
+        <FilterGroup title="Mes" options={['ene', 'feb', 'mar', 'abr', 'may', 'jun']} checked="jun" />
+        <FilterGroup title="Grupo" options={['A', 'B', 'C', 'D']} checked="Todas" />
 
-      <section className="chart-grid">
-        <Panel title="Evolución de KPIs críticos" subtitle="Último punto recalculado desde la base editable">
-          <ResponsiveContainer width="100%" height={310}>
-            <LineChart data={dashboard.trend}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
-              <YAxis />
-              <Tooltip />
-              <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#155A55" strokeWidth={3} dot={false} />
-              <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#99C259" strokeWidth={3} dot={false} />
-              <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#950346" strokeWidth={3} dot={false} />
-            </LineChart>
-          </ResponsiveContainer>
-        </Panel>
+        <div className="filter-icon-card">
+          <span>▦</span>
+          <strong>Datos vivos</strong>
+          <small>Neon + Vercel</small>
+        </div>
+      </aside>
 
-        <Panel title="Respuesta a alertas" subtitle="Menos minutos es mejor">
-          <ResponsiveContainer width="100%" height={310}>
-            <AreaChart data={dashboard.trend}>
-              <defs>
-                <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="5%" stopColor="#950346" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#950346" stopOpacity={0.02} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
-              <YAxis />
-              <Tooltip />
-              <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#950346" strokeWidth={3} fill="url(#alertGradient)" />
-            </AreaChart>
-          </ResponsiveContainer>
-        </Panel>
-
-        <Panel title="Distribución de dependencia" subtitle="Grupos A-D de residentes">
-          <ResponsiveContainer width="100%" height={285}>
-            <PieChart>
-              <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={70} outerRadius={100} paddingAngle={3}>
-                {dashboard.distribution.map((entry, index) => (
-                  <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip formatter={(value, name) => [`${value} residentes`, `Grupo ${name}`]} />
-            </PieChart>
-          </ResponsiveContainer>
-          <div className="legend-list">
-            {dashboard.distribution.map((item, index) => (
-              <span key={item.grupo}>
-                <i style={{ background: COLORS[index % COLORS.length] }} />
-                Grupo {item.grupo}: {item.porcentaje}%
-              </span>
-            ))}
+      <div className="powerbi-main">
+        <section className="powerbi-titlebar">
+          <div>
+            <span>Residencia para adultos mayores</span>
+            <h2>Tablero ejecutivo de KPIs</h2>
           </div>
-        </Panel>
+          <div className="titlebar-meta">
+            <strong>{new Date(dashboard.generatedAt).toLocaleDateString('es-AR')}</strong>
+            <small>Actualización automática</small>
+          </div>
+        </section>
 
-        <Panel title="Admisiones por resultado" subtitle="Funnel comercial y operativo">
-          <ResponsiveContainer width="100%" height={285}>
-            <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ left: 34 }}>
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-              <XAxis type="number" allowDecimals={false} />
-              <YAxis type="category" dataKey="label" width={128} />
-              <Tooltip />
-              <Bar dataKey="value" fill="#155A55" radius={[0, 10, 10, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </Panel>
-      </section>
+        <section className="executive-strip">
+          <SummaryTile label="Residentes" value={dashboard.summary.totalResidentes} detail={`${dashboard.summary.edadPromedio} años promedio`} />
+          <SummaryTile label="Alertas urgentes" value={dashboard.summary.alertasUrgentes} detail={`${dashboard.summary.derivacionesEme} derivaciones EME`} />
+          <SummaryTile label="VGI completa" value={`${dashboard.summary.completitudVgiPct}%`} detail="Sobre admisiones aceptadas" />
+          <SummaryTile label="Satisfacción interna" value={`${dashboard.summary.satisfaccionUsuarioInternoPct}%`} detail="Uso de Nexup" />
+        </section>
 
-      <section className="bottom-grid">
-        <Panel title="Mix de obra social" subtitle="Base de residentes actual">
-          <ResponsiveContainer width="100%" height={230}>
-            <BarChart data={dashboard.payerMix}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="label" />
-              <YAxis allowDecimals={false} />
-              <Tooltip />
-              <Bar dataKey="value" fill="#99C259" radius={[10, 10, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </Panel>
-
-        <Panel title="Actividades recientes" subtitle="Participación y ejecución">
-          <div className="activity-list">
-            {dashboard.activities.map((activity) => (
-              <div key={activity.id}>
-                <strong>{activity.nombre}</strong>
-                <span>{activity.fecha} · {activity.realizada ? 'Realizada' : 'Suspendida'}</span>
-                <progress max={100} value={activity.participacion_pct} />
-                <small>{activity.participantes}/{activity.residentes_habilitados} participantes · {activity.participacion_pct}%</small>
+        <section className="kpi-grid">
+          {dashboard.cards.slice(0, 7).map((card) => (
+            <article className="kpi-card" key={card.id}>
+              <div className="kpi-card__head">
+                <span>{card.section}</span>
+                <strong className={`status-pill ${statusClass(card.status)}`}>{card.status}</strong>
               </div>
-            ))}
-          </div>
-        </Panel>
-      </section>
-    </>
+              <h2>{card.title}</h2>
+              <div className="kpi-value">
+                {formatNumber(card.value, card.unit)}
+                {card.delta !== null ? <small>{card.delta >= 0 ? '+' : ''}{formatNumber(card.delta, card.unit)}</small> : null}
+              </div>
+              <p>{card.targetLabel}</p>
+              <div className="target-line">
+                {card.target ? <progress max={Math.max(card.target, card.value)} value={Math.min(card.value, card.target)} /> : null}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="chart-grid">
+          <Panel title="Evolución semanal de KPIs" subtitle="Registros, actividades y comunicación familiar">
+            <ResponsiveContainer width="100%" height={278}>
+              <LineChart data={dashboard.trend}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="completitud_registros_pct" name="Registros %" stroke="#99C259" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="participacion_actividades_pct" name="Participación %" stroke="#42d4c8" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="cobertura_familiar_pct" name="Cobertura %" stroke="#ff4f9a" strokeWidth={3} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </Panel>
+
+          <Panel title="Respuesta a alertas" subtitle="Menos minutos es mejor">
+            <ResponsiveContainer width="100%" height={278}>
+              <AreaChart data={dashboard.trend}>
+                <defs>
+                  <linearGradient id="alertGradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="5%" stopColor="#950346" stopOpacity={0.62} />
+                    <stop offset="95%" stopColor="#950346" stopOpacity={0.04} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="semana" tickFormatter={(value) => String(value).slice(5)} />
+                <YAxis />
+                <Tooltip />
+                <Area dataKey="tiempo_respuesta_alertas_min" name="Minutos" stroke="#ff4f9a" strokeWidth={3} fill="url(#alertGradient)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </Panel>
+
+          <Panel title="Distribución de dependencia" subtitle="Grupos A-D de residentes">
+            <ResponsiveContainer width="100%" height={238}>
+              <PieChart>
+                <Pie data={dashboard.distribution} dataKey="cantidad" nameKey="grupo" innerRadius={58} outerRadius={88} paddingAngle={3}>
+                  {dashboard.distribution.map((entry, index) => (
+                    <Cell key={entry.grupo} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip formatter={(value, name) => [`${value} residentes`, `Grupo ${name}`]} />
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="legend-list">
+              {dashboard.distribution.map((item, index) => (
+                <span key={item.grupo}>
+                  <i style={{ background: COLORS[index % COLORS.length] }} />
+                  Grupo {item.grupo}: {item.porcentaje}%
+                </span>
+              ))}
+            </div>
+          </Panel>
+
+          <Panel title="Admisiones por resultado" subtitle="Funnel comercial y operativo">
+            <ResponsiveContainer width="100%" height={238}>
+              <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ left: 34 }}>
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                <XAxis type="number" allowDecimals={false} />
+                <YAxis type="category" dataKey="label" width={128} />
+                <Tooltip />
+                <Bar dataKey="value" fill="#99C259" radius={[0, 10, 10, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </Panel>
+        </section>
+
+        <section className="bottom-grid">
+          <Panel title="Mix de obra social" subtitle="Base de residentes actual">
+            <ResponsiveContainer width="100%" height={216}>
+              <BarChart data={dashboard.payerMix}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="label" />
+                <YAxis allowDecimals={false} />
+                <Tooltip />
+                <Bar dataKey="value" fill="#42d4c8" radius={[10, 10, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </Panel>
+
+          <Panel title="Actividades recientes" subtitle="Participación y ejecución">
+            <div className="activity-list">
+              {dashboard.activities.map((activity) => (
+                <div key={activity.id}>
+                  <strong>{activity.nombre}</strong>
+                  <span>{activity.fecha} · {activity.realizada ? 'Realizada' : 'Suspendida'}</span>
+                  <progress max={100} value={activity.participacion_pct} />
+                  <small>{activity.participantes}/{activity.residentes_habilitados} participantes · {activity.participacion_pct}%</small>
+                </div>
+              ))}
+            </div>
+          </Panel>
+        </section>
+      </div>
+    </section>
+  );
+}
+
+function FilterGroup({ title, options, checked }: { title: string; options: string[]; checked: string }) {
+  return (
+    <section className="filter-group">
+      <h3>{title}</h3>
+      {options.map((option) => (
+        <label key={option}>
+          <input readOnly checked={option === checked || checked === 'Todas'} type="checkbox" />
+          <span>{option}</span>
+        </label>
+      ))}
+    </section>
   );
 }
 
@@ -374,8 +428,7 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
     setMessage(null);
 
     try {
-      const data = await apiRequest<DatasetResponse>(`/api/datasets/${config.name}`);
-      setRows(data.rows);
+      setRows(await fetchDatasetRows(config.name));
     } catch (requestError) {
       setMessage(requestError instanceof Error ? requestError.message : 'No se pudo cargar el dataset.');
     } finally {
@@ -386,10 +439,10 @@ function DataManager({ onChanged }: { onChanged: () => Promise<void> }) {
   useEffect(() => {
     let cancelled = false;
 
-    apiRequest<DatasetResponse>(`/api/datasets/${config.name}`)
-      .then((data) => {
+    fetchDatasetRows(config.name)
+      .then((datasetRows) => {
         if (!cancelled) {
-          setRows(data.rows);
+          setRows(datasetRows);
         }
       })
       .catch((requestError: unknown) => {
