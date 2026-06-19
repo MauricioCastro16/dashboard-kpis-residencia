@@ -1137,13 +1137,6 @@ th {
   line-height: 1;
 }
 
-.cmi-previous {
-  margin: 0;
-  color: #607872;
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-
 .dashboard-dropdowns {
   display: grid;
   gap: 10px;
@@ -1183,15 +1176,16 @@ th {
   display: none;
 }
 
-.chart-dropdown summary::after {
+.dropdown-chevron {
   margin-left: auto;
+  width: 14px;
+  height: 14px;
   color: #950346;
-  content: '⌄';
-  font-size: 1rem;
+  fill: currentcolor;
   transition: transform 0.15s ease;
 }
 
-.chart-dropdown[open] summary::after {
+.chart-dropdown[open] .dropdown-chevron {
   transform: rotate(180deg);
 }
 
@@ -1400,81 +1394,6 @@ th {
 .print-button:disabled {
   cursor: progress;
   opacity: 0.74;
-}
-
-.powerbi-dashboard.pdf-exporting {
-  width: 900px;
-  max-width: none;
-  margin: 0;
-  padding: 16px;
-  background: #ffffff;
-}
-
-.pdf-exporting .print-button,
-.pdf-exporting .powerbi-filters,
-.pdf-exporting .updating-pill {
-  display: none !important;
-}
-
-.pdf-exporting .powerbi-titlebar,
-.pdf-exporting .cmi-section,
-.pdf-exporting .chart-dropdown {
-  box-shadow: none;
-}
-
-.pdf-exporting .powerbi-titlebar {
-  padding: 18px 22px;
-  border-radius: 18px;
-}
-
-.pdf-exporting .cmi-section {
-  padding: 14px;
-}
-
-.pdf-exporting .cmi-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.pdf-exporting .cmi-card {
-  min-height: 172px;
-  padding: 12px;
-}
-
-.pdf-exporting .cmi-card h3 {
-  font-size: 0.86rem;
-}
-
-.pdf-exporting .cmi-value {
-  font-size: 1.6rem;
-}
-
-.pdf-exporting .dashboard-dropdowns,
-.pdf-exporting .dropdown-chart-grid,
-.pdf-exporting .dropdown-bottom-grid {
-  gap: 10px;
-}
-
-.pdf-exporting .dropdown-chart-grid {
-  grid-template-columns: 1fr;
-}
-
-.pdf-exporting .dropdown-bottom-grid {
-  grid-template-columns: 1fr;
-}
-
-.pdf-exporting .chart-dropdown summary {
-  padding: 10px 12px;
-  font-size: 0.78rem;
-}
-
-.pdf-exporting .chart-dropdown summary::after,
-.pdf-exporting .chart-dropdown .info-hint {
-  display: none;
-}
-
-.pdf-exporting .chart-dropdown__content {
-  padding: 0 12px 12px;
 }
 
 .powerbi-dashboard .activity-list div {
@@ -1688,7 +1607,7 @@ th {
     font-size: 0.76rem;
   }
 
-  .chart-dropdown summary::after,
+  .chart-dropdown .dropdown-chevron,
   .chart-dropdown .info-hint {
     display: none;
   }

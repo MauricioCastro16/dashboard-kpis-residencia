@@ -18,7 +18,7 @@ import {
 import './App.css';
 import { apiRequest } from './api';
 import { datasetConfigs } from './datasetConfigs';
-import type { DashboardData, DatasetColumn, DatasetConfig, DatasetResponse, DatasetRow, KpiCard } from './types';
+import type { DashboardData, DatasetColumn, DatasetConfig, DatasetResponse, DatasetRow, KpiCard, LabelValue, TrendPoint } from './types';
 import laFabianaLogo from '../la-fabiana-logo.png';
 import pinguinosLogo from '../pinguinos-del-nordeste.png';
 
@@ -238,6 +238,300 @@ type CmiKpi = {
   lowerIsBetter?: boolean;
 };
 
+function buildCmiKpis(dashboard: DashboardData): CmiKpi[] {
+  const completitudCard = dashboard.cards.find((card) => card.id === 'completitud_registros_pct');
+  const previousWeeklyCompletion =
+    completitudCard?.previousValue ?? (dashboard.trend.length >= 2 ? dashboard.trend[dashboard.trend.length - 2].completitud_registros_pct : null);
+
+  return [
+    {
+      perspective: 'Aprendizaje y Crecimiento',
+      indicator: 'Nivel de satisfacción del usuario interno',
+      formula: '(Cantidad de empleados que califican positivamente la usabilidad de Nexup / Total de empleados evaluados) * 100',
+      frequency: 'Semestral',
+      responsible: 'RRHH / Psicología',
+      value: dashboard.summary.satisfaccionUsuarioInternoPct,
+      previousValue: dashboard.summary.satisfaccionUsuarioInternoPrevPct,
+      unit: '%',
+      status: statusHigherStrict(dashboard.summary.satisfaccionUsuarioInternoPct, 85, 70),
+    },
+    {
+      perspective: 'Procesos Internos',
+      indicator: 'Tasa de completitud de registros al cierre de guardia',
+      formula: '(Cantidad de turnos cerrados con el 100% de signos vitales y novedades cargadas en Nexup / Total de turnos en el mes) * 100',
+      frequency: 'Semanal',
+      responsible: 'Encargada de Enfermería',
+      value: completitudCard?.value ?? 0,
+      previousValue: previousWeeklyCompletion,
+      unit: '%',
+      status: statusHigherStrict(completitudCard?.value ?? 0, 98, 90),
+    },
+    {
+      perspective: 'Clientes',
+      indicator: 'Nivel de satisfacción de familiares respecto a la trazabilidad y calidad de la información',
+      formula: '(Cantidad de encuestas con calificación positiva sobre la claridad de la información clínica / Total de encuestas respondidas tras las reuniones mensuales) * 100',
+      frequency: 'Trimestral',
+      responsible: 'Trabajador Social / Encargada de equipo',
+      value: dashboard.summary.satisfaccionFamiliaresPct,
+      previousValue: dashboard.summary.satisfaccionFamiliaresPrevPct,
+      unit: '%',
+      status: statusHigherStrict(dashboard.summary.satisfaccionFamiliaresPct, 90, 75),
+    },
+    {
+      perspective: 'Financiera',
+      indicator: 'Tasa de incidencias de facturación por discrepancia Nexup-Aconpy',
+      formula: '(Facturas con discrepancias o correcciones por carga manual duplicada / Total de facturas emitidas mensualmente) * 100',
+      frequency: 'Mensual',
+      responsible: 'Administración',
+      value: dashboard.summary.discrepanciasFacturacionPct,
+      previousValue: dashboard.summary.discrepanciasFacturacionPrevPct,
+      unit: '%',
+      status: statusLowerStrict(dashboard.summary.discrepanciasFacturacionPct, 5, 15),
+      lowerIsBetter: true,
+    },
+  ];
+}
+
+type PdfDocument = InstanceType<typeof import('jspdf').jsPDF>;
+
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  return [
+    Number.parseInt(clean.slice(0, 2), 16),
+    Number.parseInt(clean.slice(2, 4), 16),
+    Number.parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function setPdfFill(pdf: PdfDocument, hex: string) {
+  pdf.setFillColor(...hexToRgb(hex));
+}
+
+function setPdfDraw(pdf: PdfDocument, hex: string) {
+  pdf.setDrawColor(...hexToRgb(hex));
+}
+
+function setPdfText(pdf: PdfDocument, hex: string) {
+  pdf.setTextColor(...hexToRgb(hex));
+}
+
+function addPdfPageIfNeeded(pdf: PdfDocument, y: number, neededHeight: number) {
+  const pageHeight = pdf.internal.pageSize.getHeight();
+
+  if (y + neededHeight <= pageHeight - 12) {
+    return y;
+  }
+
+  pdf.addPage();
+  return 14;
+}
+
+function drawPdfSectionTitle(pdf: PdfDocument, title: string, y: number) {
+  y = addPdfPageIfNeeded(pdf, y, 18);
+  setPdfText(pdf, IBCS.brand);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(12);
+  pdf.text(title, 14, y);
+  setPdfDraw(pdf, IBCS.accent);
+  pdf.setLineWidth(0.8);
+  pdf.line(14, y + 3, 196, y + 3);
+  return y + 10;
+}
+
+function drawReportHeader(pdf: PdfDocument, dashboard: DashboardData, filters: DashboardFilterState) {
+  const filterSummary = [
+    `Año: ${filters.year}`,
+    `Meses: ${filters.months.length ? filters.months.map((month) => MONTHS.find((item) => item.value === month)?.label ?? month).join(', ') : ALL_FILTER}`,
+    `Grupos: ${filters.groups.length ? filters.groups.join(', ') : ALL_FILTER}`,
+  ].join(' | ');
+
+  setPdfFill(pdf, IBCS.brand);
+  pdf.rect(0, 0, 210, 32, 'F');
+  setPdfText(pdf, '#ffffff');
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(18);
+  pdf.text('Informe ejecutivo de KPIs', 14, 15);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(9);
+  pdf.text('La Fabiana - Residencia para adultos mayores', 14, 23);
+  setPdfText(pdf, '#cfe7a6');
+  pdf.text(`Generado: ${formatDateDisplay(dashboard.generatedAt)} | ${filterSummary}`, 14, 29);
+}
+
+function drawKpiCards(pdf: PdfDocument, items: CmiKpi[], startY: number) {
+  let y = drawPdfSectionTitle(pdf, 'Cuadro de Mando Integral', startY);
+  const cardWidth = 88;
+  const cardHeight = 34;
+  const gap = 6;
+
+  items.forEach((item, index) => {
+    y = addPdfPageIfNeeded(pdf, y, cardHeight + 8);
+    const x = 14 + (index % 2) * (cardWidth + gap);
+    const cardY = y + Math.floor(index / 2) * (cardHeight + gap);
+    const delta = item.previousValue === null ? null : item.value - item.previousValue;
+    const isFlat = delta !== null && Math.abs(delta) < 0.1;
+    const improved = delta === null || isFlat ? null : item.lowerIsBetter ? delta < 0 : delta > 0;
+    const statusColor = item.status === 'Óptimo' ? IBCS.positive : item.status === 'Deficiente' ? IBCS.negative : '#F6B323';
+    const deltaText = delta === null ? 'Sin histórico' : `${delta >= 0 ? '+' : ''}${formatNumber(delta, item.unit)} ${periodLabel(item.frequency)}`;
+
+    setPdfFill(pdf, '#F8FBF3');
+    setPdfDraw(pdf, '#DDEBDD');
+    pdf.roundedRect(x, cardY, cardWidth, cardHeight, 3, 3, 'FD');
+    setPdfText(pdf, IBCS.brand);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(7);
+    pdf.text(item.perspective.toUpperCase(), x + 4, cardY + 6);
+    setPdfFill(pdf, statusColor);
+    pdf.roundedRect(x + cardWidth - 24, cardY + 3, 20, 6, 3, 3, 'F');
+    setPdfText(pdf, '#ffffff');
+    pdf.setFontSize(5.5);
+    pdf.text(item.status, x + cardWidth - 22, cardY + 7.2);
+    setPdfText(pdf, '#173F3A');
+    pdf.setFontSize(7);
+    pdf.text(pdf.splitTextToSize(item.indicator, cardWidth - 8), x + 4, cardY + 14);
+    setPdfText(pdf, IBCS.brand);
+    pdf.setFontSize(16);
+    pdf.text(formatNumber(item.value, item.unit), x + 4, cardY + 27);
+    setPdfText(pdf, improved === false ? '#9F3D3D' : improved === true ? '#18764F' : '#607872');
+    pdf.setFontSize(6.5);
+    pdf.text(deltaText, x + 38, cardY + 27);
+  });
+
+  return y + Math.ceil(items.length / 2) * (cardHeight + gap) + 4;
+}
+
+function trendValue(row: TrendPoint, key: keyof TrendPoint) {
+  return Number(row[key]);
+}
+
+function drawLineReportChart(
+  pdf: PdfDocument,
+  title: string,
+  rows: TrendPoint[],
+  series: Array<{ key: keyof TrendPoint; label: string; color: string }>,
+  startY: number,
+  suffix = '',
+) {
+  let y = drawPdfSectionTitle(pdf, title, startY);
+  const x = 18;
+  const chartWidth = 174;
+  const chartHeight = 48;
+  const values = rows.flatMap((row) => series.map((item) => trendValue(row, item.key))).filter(Number.isFinite);
+  const min = values.length ? Math.min(...values) : 0;
+  const max = values.length ? Math.max(...values) : 1;
+  const range = max - min || 1;
+
+  y = addPdfPageIfNeeded(pdf, y, chartHeight + 24);
+  setPdfDraw(pdf, '#DDEBDD');
+  pdf.rect(x, y, chartWidth, chartHeight);
+  [0.25, 0.5, 0.75].forEach((line) => {
+    pdf.line(x, y + chartHeight * line, x + chartWidth, y + chartHeight * line);
+  });
+
+  series.forEach((item) => {
+    setPdfDraw(pdf, item.color);
+    pdf.setLineWidth(0.9);
+    rows.forEach((row, index) => {
+      if (index === 0) return;
+      const previous = rows[index - 1];
+      const px = x + ((index - 1) / Math.max(rows.length - 1, 1)) * chartWidth;
+      const py = y + chartHeight - ((trendValue(previous, item.key) - min) / range) * chartHeight;
+      const cx = x + (index / Math.max(rows.length - 1, 1)) * chartWidth;
+      const cy = y + chartHeight - ((trendValue(row, item.key) - min) / range) * chartHeight;
+      pdf.line(px, py, cx, cy);
+    });
+  });
+
+  setPdfText(pdf, '#607872');
+  pdf.setFontSize(6.5);
+  pdf.text(`${formatNumber(min, suffix)} - ${formatNumber(max, suffix)}`, x, y + chartHeight + 6);
+  if (rows.length) {
+    pdf.text(`${formatDateDisplay(rows[0].semana)} / ${formatDateDisplay(rows[rows.length - 1].semana)}`, x + 100, y + chartHeight + 6);
+  }
+
+  series.forEach((item, index) => {
+    setPdfFill(pdf, item.color);
+    pdf.rect(x + index * 56, y + chartHeight + 11, 4, 4, 'F');
+    setPdfText(pdf, '#173F3A');
+    pdf.text(item.label, x + 6 + index * 56, y + chartHeight + 14.5);
+  });
+
+  return y + chartHeight + 22;
+}
+
+function drawHorizontalBars(pdf: PdfDocument, title: string, data: LabelValue[], startY: number, color: string, suffix = '') {
+  let y = drawPdfSectionTitle(pdf, title, startY);
+  const max = Math.max(...data.map((item) => item.value), 1);
+
+  data.forEach((item) => {
+    y = addPdfPageIfNeeded(pdf, y, 10);
+    setPdfText(pdf, '#173F3A');
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(7.5);
+    pdf.text(item.label, 16, y + 4);
+    setPdfFill(pdf, '#F1F6EC');
+    pdf.rect(58, y, 102, 6, 'F');
+    setPdfFill(pdf, color);
+    pdf.rect(58, y, (item.value / max) * 102, 6, 'F');
+    setPdfText(pdf, '#607872');
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(formatNumber(item.value, suffix), 164, y + 4.5);
+    y += 9;
+  });
+
+  return y + 3;
+}
+
+function drawDependencyBars(pdf: PdfDocument, dashboard: DashboardData, startY: number) {
+  return drawHorizontalBars(
+    pdf,
+    'Perfil de dependencia',
+    dashboard.distribution.map((item) => ({ label: `Grupo ${item.grupo}`, value: item.porcentaje })),
+    startY,
+    IBCS.highlight,
+    '%',
+  );
+}
+
+function drawActivities(pdf: PdfDocument, dashboard: DashboardData, startY: number) {
+  let y = drawPdfSectionTitle(pdf, 'Actividades recientes', startY);
+
+  dashboard.activities.slice(0, 8).forEach((activity) => {
+    y = addPdfPageIfNeeded(pdf, y, 13);
+    setPdfFill(pdf, '#F8FBF3');
+    setPdfDraw(pdf, '#DDEBDD');
+    pdf.roundedRect(14, y, 182, 10, 2, 2, 'FD');
+    setPdfText(pdf, '#173F3A');
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(7.5);
+    pdf.text(activity.nombre, 18, y + 4);
+    setPdfText(pdf, '#607872');
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(`${formatDateDisplay(activity.fecha)} | ${activity.realizada ? 'Realizada' : 'Suspendida'} | ${activity.participacion_pct}%`, 18, y + 8);
+    y += 12;
+  });
+
+  return y + 3;
+}
+
+function generateDashboardReportPdf(pdf: PdfDocument, dashboard: DashboardData, filters: DashboardFilterState) {
+  drawReportHeader(pdf, dashboard, filters);
+  let y = 42;
+  y = drawKpiCards(pdf, buildCmiKpis(dashboard), y);
+  y = drawLineReportChart(pdf, 'Evolución semanal', dashboard.trend, [
+    { key: 'completitud_registros_pct', label: 'Registros', color: IBCS.actual },
+    { key: 'participacion_actividades_pct', label: 'Participación', color: IBCS.accent },
+    { key: 'cobertura_familiar_pct', label: 'Cobertura', color: IBCS.highlight },
+  ], y, '%');
+  y = drawLineReportChart(pdf, 'Respuesta a alertas', dashboard.trend, [
+    { key: 'tiempo_respuesta_alertas_min', label: 'Minutos', color: IBCS.highlight },
+  ], y, ' min');
+  y = drawDependencyBars(pdf, dashboard, y);
+  y = drawHorizontalBars(pdf, 'Resultado de admisiones', dashboard.admissionFunnel, y, IBCS.accent);
+  y = drawHorizontalBars(pdf, 'Cobertura por obra social', dashboard.payerMix, y, IBCS.actual);
+  drawActivities(pdf, dashboard, y);
+}
+
 function columnTooltip(column: DatasetColumn) {
   const base = `${column.label}: campo ${column.type}`;
 
@@ -440,7 +734,6 @@ function App() {
   const [dashboardFilters, setDashboardFilters] = useState<DashboardFilterState>(DEFAULT_DASHBOARD_FILTERS);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [printMode, setPrintMode] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
 
   const loadDashboard = async (filters = dashboardFilters) => {
@@ -491,51 +784,22 @@ function App() {
       return;
     }
 
+    if (!dashboard) {
+      setError('No hay datos del dashboard para generar el PDF.');
+      return;
+    }
+
     setExportingPdf(true);
-    setPrintMode(true);
 
     try {
-      await new Promise((resolve) => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
-      const target = document.querySelector<HTMLElement>('.powerbi-dashboard');
-
-      if (!target) {
-        throw new Error('No se encontró el dashboard para exportar.');
-      }
-
-      const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
-        import('html2canvas'),
-        import('jspdf'),
-      ]);
-      const canvas = await html2canvas(target, {
-        backgroundColor: '#ffffff',
-        scale: 2,
-        useCORS: true,
-      });
+      const { jsPDF } = await import('jspdf');
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-      const imageWidth = pageWidth - margin * 2;
-      const imageHeight = (canvas.height * imageWidth) / canvas.width;
-      const image = canvas.toDataURL('image/png', 1);
-      let remainingHeight = imageHeight;
-      let y = margin;
 
-      pdf.addImage(image, 'PNG', margin, y, imageWidth, imageHeight);
-      remainingHeight -= pageHeight - margin * 2;
-
-      while (remainingHeight > 0) {
-        pdf.addPage();
-        y = margin - (imageHeight - remainingHeight);
-        pdf.addImage(image, 'PNG', margin, y, imageWidth, imageHeight);
-        remainingHeight -= pageHeight - margin * 2;
-      }
-
+      generateDashboardReportPdf(pdf, dashboard, dashboardFilters);
       pdf.save(`dashboard-la-fabiana-${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : 'No se pudo generar el PDF.');
     } finally {
-      setPrintMode(false);
       setExportingPdf(false);
     }
   };
@@ -576,7 +840,6 @@ function App() {
           onFiltersChange={updateDashboardFilters}
           exportingPdf={exportingPdf}
           onExportPdf={exportDashboardPdf}
-          printMode={printMode}
         />
       ) : (
         <DataManager onChanged={loadDashboard} />
@@ -600,7 +863,6 @@ function DashboardView({
   onFiltersChange,
   exportingPdf,
   onExportPdf,
-  printMode,
 }: {
   dashboard: DashboardData | null;
   filters: DashboardFilterState;
@@ -608,7 +870,6 @@ function DashboardView({
   onFiltersChange: (filters: DashboardFilterState) => Promise<void>;
   exportingPdf: boolean;
   onExportPdf: () => void;
-  printMode: boolean;
 }) {
   if (!dashboard) {
     return <DashboardSkeleton />;
@@ -620,59 +881,10 @@ function DashboardView({
     .map((value) => MONTHS.find((month) => month.value === value)?.label)
     .filter((value): value is string => Boolean(value));
   const groupOptions = [ALL_FILTER, 'A', 'B', 'C', 'D'];
-  const completitudCard = dashboard.cards.find((card) => card.id === 'completitud_registros_pct');
-  const previousWeeklyCompletion =
-    completitudCard?.previousValue ?? (dashboard.trend.length >= 2 ? dashboard.trend[dashboard.trend.length - 2].completitud_registros_pct : null);
-  const cmiKpis: CmiKpi[] = [
-    {
-      perspective: 'Aprendizaje y Crecimiento',
-      indicator: 'Nivel de satisfacción del usuario interno',
-      formula: '(Cantidad de empleados que califican positivamente la usabilidad de Nexup / Total de empleados evaluados) * 100',
-      frequency: 'Semestral',
-      responsible: 'RRHH / Psicología',
-      value: dashboard.summary.satisfaccionUsuarioInternoPct,
-      previousValue: dashboard.summary.satisfaccionUsuarioInternoPrevPct,
-      unit: '%',
-      status: statusHigherStrict(dashboard.summary.satisfaccionUsuarioInternoPct, 85, 70),
-    },
-    {
-      perspective: 'Procesos Internos',
-      indicator: 'Tasa de completitud de registros al cierre de guardia',
-      formula: '(Cantidad de turnos cerrados con el 100% de signos vitales y novedades cargadas en Nexup / Total de turnos en el mes) * 100',
-      frequency: 'Semanal',
-      responsible: 'Encargada de Enfermería',
-      value: completitudCard?.value ?? 0,
-      previousValue: previousWeeklyCompletion,
-      unit: '%',
-      status: statusHigherStrict(completitudCard?.value ?? 0, 98, 90),
-    },
-    {
-      perspective: 'Clientes',
-      indicator: 'Nivel de satisfacción de familiares respecto a la trazabilidad y calidad de la información',
-      formula: '(Cantidad de encuestas con calificación positiva sobre la claridad de la información clínica / Total de encuestas respondidas tras las reuniones mensuales) * 100',
-      frequency: 'Trimestral',
-      responsible: 'Trabajador Social / Encargada de equipo',
-      value: dashboard.summary.satisfaccionFamiliaresPct,
-      previousValue: dashboard.summary.satisfaccionFamiliaresPrevPct,
-      unit: '%',
-      status: statusHigherStrict(dashboard.summary.satisfaccionFamiliaresPct, 90, 75),
-    },
-    {
-      perspective: 'Financiera',
-      indicator: 'Tasa de incidencias de facturación por discrepancia Nexup-Aconpy',
-      formula: '(Facturas con discrepancias o correcciones por carga manual duplicada / Total de facturas emitidas mensualmente) * 100',
-      frequency: 'Mensual',
-      responsible: 'Administración',
-      value: dashboard.summary.discrepanciasFacturacionPct,
-      previousValue: dashboard.summary.discrepanciasFacturacionPrevPct,
-      unit: '%',
-      status: statusLowerStrict(dashboard.summary.discrepanciasFacturacionPct, 5, 15),
-      lowerIsBetter: true,
-    },
-  ];
+  const cmiKpis = buildCmiKpis(dashboard);
 
   return (
-    <section className={`powerbi-dashboard ${loading ? 'is-updating' : ''} ${printMode ? 'pdf-exporting' : ''}`} aria-busy={loading}>
+    <section className={`powerbi-dashboard ${loading ? 'is-updating' : ''}`} aria-busy={loading}>
       {loading ? <div className="updating-pill">Actualizando tablero...</div> : null}
       <div className="powerbi-main">
         <section className="powerbi-titlebar" title="Resumen ejecutivo del tablero y porcentaje de KPIs actualmente en estado óptimo.">
@@ -725,7 +937,7 @@ function DashboardView({
 
         <CmiSection items={cmiKpis} />
 
-        <DashboardDropdowns dashboard={dashboard} forceOpen={printMode} />
+        <DashboardDropdowns dashboard={dashboard} />
       </div>
     </section>
   );
@@ -762,9 +974,6 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
                 <span>{delta === null ? 'Sin histórico' : `${delta >= 0 ? '+' : ''}${formatNumber(delta, item.unit)}`}</span>
                 <small>{comparisonLabel}</small>
               </div>
-              <p className="cmi-previous">
-                Anterior: {item.previousValue === null ? 'sin dato' : formatNumber(item.previousValue, item.unit)}
-              </p>
             </article>
           );
         })}
@@ -773,7 +982,7 @@ function CmiSection({ items }: { items: CmiKpi[] }) {
   );
 }
 
-function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData; forceOpen: boolean }) {
+function DashboardDropdowns({ dashboard }: { dashboard: DashboardData }) {
   const weeklyTrend = withLinearTrend(
     withLinearTrend(
       withLinearTrend(dashboard.trend, 'completitud_registros_pct', 'tendencia_completitud_registros_pct'),
@@ -788,7 +997,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
   return (
     <section className="dashboard-dropdowns" aria-label="Gráficos desplegables">
       <div className="chart-grid dropdown-chart-grid">
-        <ChartDropdown forceOpen={forceOpen} title="Evolución semanal" tooltip="Tendencia de completitud de registros, participación y cobertura familiar.">
+        <ChartDropdown title="Evolución semanal" tooltip="Tendencia de completitud de registros, participación y cobertura familiar.">
           {dashboard.trend.length ? (
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={weeklyTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -809,7 +1018,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
           )}
         </ChartDropdown>
 
-        <ChartDropdown forceOpen={forceOpen} title="Respuesta a alertas" tooltip="Evolución del tiempo promedio de respuesta ante alertas urgentes.">
+        <ChartDropdown title="Respuesta a alertas" tooltip="Evolución del tiempo promedio de respuesta ante alertas urgentes.">
           {dashboard.trend.length ? (
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={alertTrend} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -832,7 +1041,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
           )}
         </ChartDropdown>
 
-        <ChartDropdown forceOpen={forceOpen} title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia.">
+        <ChartDropdown title="Perfil de dependencia" tooltip="Distribución de residentes por grupo de dependencia.">
           <ResponsiveContainer width="100%" height={204}>
             <PieChart>
               <Pie
@@ -854,7 +1063,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
           </ResponsiveContainer>
         </ChartDropdown>
 
-        <ChartDropdown forceOpen={forceOpen} title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
+        <ChartDropdown title="Resultado de admisiones" tooltip="Cantidad de consultas por resultado del proceso de admisión.">
           <ResponsiveContainer width="100%" height={196}>
             <BarChart data={dashboard.admissionFunnel} layout="vertical" margin={{ top: 4, right: 8, bottom: 4, left: 8 }}>
               <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -868,7 +1077,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
       </div>
 
       <div className="bottom-grid dropdown-bottom-grid">
-        <ChartDropdown forceOpen={forceOpen} title="Cobertura por obra social" tooltip="Cantidad de residentes por obra social o cobertura declarada.">
+        <ChartDropdown title="Cobertura por obra social" tooltip="Cantidad de residentes por obra social o cobertura declarada.">
           <ResponsiveContainer width="100%" height={196}>
             <BarChart data={dashboard.payerMix} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -880,7 +1089,7 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
           </ResponsiveContainer>
         </ChartDropdown>
 
-        <ChartDropdown forceOpen={forceOpen} title="Actividades recientes" tooltip="Últimas actividades registradas y su nivel de participación.">
+        <ChartDropdown title="Actividades recientes" tooltip="Últimas actividades registradas y su nivel de participación.">
           <div className="activity-list">
             {dashboard.activities.length ? dashboard.activities.map((activity) => (
               <div key={activity.id} title={`${activity.participantes} de ${activity.residentes_habilitados} residentes habilitados participaron.`}>
@@ -898,26 +1107,33 @@ function DashboardDropdowns({ dashboard, forceOpen }: { dashboard: DashboardData
 }
 
 function ChartDropdown({
-  forceOpen,
   title,
   tooltip,
   children,
 }: {
-  forceOpen: boolean;
   title: string;
   tooltip: string;
   children: React.ReactNode;
 }) {
   return (
-    <details className="chart-dropdown" {...(forceOpen ? { open: true } : { defaultOpen: true })}>
+    <details className="chart-dropdown" open>
       <summary title={tooltip}>
         <span>{title}</span>
         <InfoHint text={tooltip} />
+        <FontAwesomeChevronDown />
       </summary>
       <div className="chart-dropdown__content">
         {children}
       </div>
     </details>
+  );
+}
+
+function FontAwesomeChevronDown() {
+  return (
+    <svg className="dropdown-chevron" aria-hidden="true" viewBox="0 0 512 512">
+      <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" />
+    </svg>
   );
 }
 
