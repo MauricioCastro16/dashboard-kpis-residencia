@@ -307,14 +307,14 @@ const indicadores = [
     'Satisfaccion del equipo interno con Nexup en el semestre anterior',
   ],
   [
-    'discrepancias_facturacion_pct',
-    kpis.objetivo_1_integracion_tecnologica.discrepancias_facturacion_pct.valor,
-    'Facturas con discrepancias Nexup-Aconpy',
+    'costo_reprocesos_informacion_pct',
+    kpis.objetivo_1_integracion_tecnologica.costo_reprocesos_informacion_pct.valor,
+    'Costo de horas hombre en corregir información faltante o errónea',
   ],
   [
-    'discrepancias_facturacion_previo_pct',
-    kpis.objetivo_1_integracion_tecnologica.discrepancias_facturacion_previo_pct.valor,
-    'Facturas con discrepancias Nexup-Aconpy en el mes anterior',
+    'costo_reprocesos_informacion_previo_pct',
+    kpis.objetivo_1_integracion_tecnologica.costo_reprocesos_informacion_previo_pct.valor,
+    'Costo de horas hombre en corregir información faltante o errónea en el trimestre anterior',
   ],
   [
     'satisfaccion_familiares_pct',

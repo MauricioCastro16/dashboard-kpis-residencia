@@ -40,8 +40,8 @@ export type DashboardData = {
     derivacionesEme: number;
     completitudVgiPct: number;
     asistenciaReunionesPct: number;
-    discrepanciasFacturacionPct: number;
-    discrepanciasFacturacionPrevPct: number;
+    costoReprocesosInformacionPct: number;
+    costoReprocesosInformacionPrevPct: number;
     satisfaccionFamiliaresPct: number;
     satisfaccionFamiliaresPrevPct: number;
     satisfaccionUsuarioInternoPct: number;

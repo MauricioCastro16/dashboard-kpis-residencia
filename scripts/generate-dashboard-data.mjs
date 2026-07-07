@@ -340,8 +340,8 @@ function buildKpis(series) {
       tiempo_respuesta_alertas_min: { valor: latest.tiempo_respuesta_alertas_min, estado: 'Tolerable', meta_optimo: 15 },
       satisfaccion_usuario_interno_pct: { valor: 91.4, estado: 'Óptimo', meta_optimo: 85 },
       satisfaccion_usuario_interno_previo_pct: { valor: 87.6, estado: 'Óptimo', meta_optimo: 85 },
-      discrepancias_facturacion_pct: { valor: 7.2, estado: 'Tolerable', meta_optimo: 5 },
-      discrepancias_facturacion_previo_pct: { valor: 10.4, estado: 'Tolerable', meta_optimo: 5 },
+      costo_reprocesos_informacion_pct: { valor: 7.2, estado: 'Tolerable', meta_optimo: 5 },
+      costo_reprocesos_informacion_previo_pct: { valor: 10.4, estado: 'Deficiente', meta_optimo: 5 },
     },
     objetivo_2_diversificacion_financiera: {
       tasa_conversion_admisiones_pct: { valor: 57.8, estado: 'Tolerable', meta_optimo: 60 },

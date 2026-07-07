@@ -349,7 +349,7 @@ def calcular_kpis(
 
     satisfaccion_usuario_interno = round(random.uniform(78, 92), 1)
 
-    discrepancias_facturacion = round(random.uniform(3, 12), 1)
+    costo_reprocesos_informacion = round(random.uniform(3, 12), 1)
 
     # ── Objetivo 2: Diversificación Financiera y Convenios ──
     admisiones_aceptadas = [a for a in admisiones if a["resultado"] == "Aceptado"]
@@ -424,9 +424,9 @@ def calcular_kpis(
                 "estado": "Óptimo" if satisfaccion_usuario_interno > 85 else ("Tolerable" if satisfaccion_usuario_interno >= 70 else "Deficiente"),
                 "meta_optimo": 85,
             },
-            "discrepancias_facturacion_pct": {
-                "valor": discrepancias_facturacion,
-                "estado": "Óptimo" if discrepancias_facturacion < 5 else ("Tolerable" if discrepancias_facturacion <= 15 else "Deficiente"),
+            "costo_reprocesos_informacion_pct": {
+                "valor": costo_reprocesos_informacion,
+                "estado": "Óptimo" if costo_reprocesos_informacion < 5 else ("Tolerable" if costo_reprocesos_informacion <= 10 else "Deficiente"),
                 "meta_optimo": 5,
             },
         },

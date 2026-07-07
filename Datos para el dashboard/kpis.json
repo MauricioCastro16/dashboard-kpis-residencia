@@ -20,14 +20,14 @@
       "estado": "Óptimo",
       "meta_optimo": 85
     },
-    "discrepancias_facturacion_pct": {
+    "costo_reprocesos_informacion_pct": {
       "valor": 7.2,
       "estado": "Tolerable",
       "meta_optimo": 5
     },
-    "discrepancias_facturacion_previo_pct": {
+    "costo_reprocesos_informacion_previo_pct": {
       "valor": 10.4,
-      "estado": "Tolerable",
+      "estado": "Deficiente",
       "meta_optimo": 5
     }
   },
