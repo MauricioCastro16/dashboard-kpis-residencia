@@ -1,0 +1,182 @@
+[
+  {
+    "id": "REP001",
+    "fecha": "2026-06-15",
+    "area": "Administración",
+    "actividad": "Conciliación de datos de afiliado",
+    "horas_invertidas": 4.5,
+    "costo_hora": 1500.0,
+    "es_reproceso": true,
+    "descripcion": "Corrección manual de ficha de residente por discrepancia de código de prestación de obra social en Nexup y Aconpy."
+  },
+  {
+    "id": "REP002",
+    "fecha": "2026-06-20",
+    "area": "Administración",
+    "actividad": "Reemisión de factura rechazada",
+    "horas_invertidas": 3.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": true,
+    "descripcion": "Anulación y reemisión de factura rechazada por la obra social debido a error en fecha de ingreso cargada."
+  },
+  {
+    "id": "REP003",
+    "fecha": "2026-06-25",
+    "area": "Enfermería",
+    "actividad": "Carga de evolución tardía",
+    "horas_invertidas": 2.0,
+    "costo_hora": 1200.0,
+    "es_reproceso": true,
+    "descripcion": "Búsqueda de registros en papel y carga de signos vitales no ingresados al cierre de guardia."
+  },
+  {
+    "id": "REP004",
+    "fecha": "2026-07-01",
+    "area": "Administración",
+    "actividad": "Gestión mensual de facturación",
+    "horas_invertidas": 40.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": false,
+    "descripcion": "Carga mensual de facturas y control ordinario de cobros en Aconpy."
+  },
+  {
+    "id": "REP005",
+    "fecha": "2026-07-05",
+    "area": "Enfermería",
+    "actividad": "Registro clínico de guardia",
+    "horas_invertidas": 60.0,
+    "costo_hora": 1200.0,
+    "es_reproceso": false,
+    "descripcion": "Carga ordinaria de signos vitales y novedades de turnos en Nexup."
+  },
+  {
+    "id": "REP006",
+    "fecha": "2026-05-10",
+    "area": "Administración",
+    "actividad": "Corrección de liquidación INSSSEP",
+    "horas_invertidas": 3.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": true,
+    "descripcion": "Corrección de montos liquidados erróneamente por diferencias en el grupo de dependencia del residente."
+  },
+  {
+    "id": "REP007",
+    "fecha": "2026-05-20",
+    "area": "Administración",
+    "actividad": "Carga ordinaria de admisiones",
+    "horas_invertidas": 30.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": false,
+    "descripcion": "Procesamiento de preingresos y gestión de contratos en formato digital."
+  },
+  {
+    "id": "REP008",
+    "fecha": "2026-05-25",
+    "area": "Médica",
+    "actividad": "Carga de historias clínicas",
+    "horas_invertidas": 20.0,
+    "costo_hora": 2500.0,
+    "es_reproceso": false,
+    "descripcion": "Control clínico rutinario y actualización de fichas médicas VGI."
+  },
+  {
+    "id": "REP009",
+    "fecha": "2026-04-12",
+    "area": "Administración",
+    "actividad": "Conciliación por doble carga",
+    "horas_invertidas": 8.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": true,
+    "descripcion": "Detección y eliminación de registros duplicados de residentes creados por separado en Nexup y Aconpy."
+  },
+  {
+    "id": "REP010",
+    "fecha": "2026-04-18",
+    "area": "Administración",
+    "actividad": "Facturación mensual ordinaria",
+    "horas_invertidas": 42.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": false,
+    "descripcion": "Emisión rutinaria de facturas del período."
+  },
+  {
+    "id": "REP011",
+    "fecha": "2026-04-22",
+    "area": "Enfermería",
+    "actividad": "Registro ordinario en guardia",
+    "horas_invertidas": 58.0,
+    "costo_hora": 1200.0,
+    "es_reproceso": false,
+    "descripcion": "Carga de novedades clínicas en Nexup."
+  },
+  {
+    "id": "REP012",
+    "fecha": "2026-03-05",
+    "area": "Administración",
+    "actividad": "Reclamación de reintegro rechazado",
+    "horas_invertidas": 10.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": true,
+    "descripcion": "Auditoría interna y corrección de expedientes rechazados por INSSSEP por discrepancias de diagnóstico."
+  },
+  {
+    "id": "REP013",
+    "fecha": "2026-03-15",
+    "area": "Médica",
+    "actividad": "Corrección de recetas médicas",
+    "horas_invertidas": 4.0,
+    "costo_hora": 2500.0,
+    "es_reproceso": true,
+    "descripcion": "Reconfección de recetas de medicamentos por errores de transcripción entre Nexup y el recetario oficial."
+  },
+  {
+    "id": "REP014",
+    "fecha": "2026-03-25",
+    "area": "Administración",
+    "actividad": "Gestión administrativa general",
+    "horas_invertidas": 45.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": false,
+    "descripcion": "Control ordinario de egresos e ingresos del mes."
+  },
+  {
+    "id": "REP015",
+    "fecha": "2026-03-28",
+    "area": "Enfermería",
+    "actividad": "Carga ordinaria clínica",
+    "horas_invertidas": 62.0,
+    "costo_hora": 1200.0,
+    "es_reproceso": false,
+    "descripcion": "Registro diario de signos vitales."
+  },
+  {
+    "id": "REP016",
+    "fecha": "2026-02-10",
+    "area": "Administración",
+    "actividad": "Corrección de padrón de afiliados",
+    "horas_invertidas": 7.5,
+    "costo_hora": 1500.0,
+    "es_reproceso": true,
+    "descripcion": "Actualización manual de datos de afiliados por falta de sincronización de la base de datos."
+  },
+  {
+    "id": "REP017",
+    "fecha": "2026-02-22",
+    "area": "Administración",
+    "actividad": "Facturación y cobros ordinarios",
+    "horas_invertidas": 38.0,
+    "costo_hora": 1500.0,
+    "es_reproceso": false,
+    "descripcion": "Emisión de cuotas y conciliación bancaria ordinaria."
+  },
+  {
+    "id": "REP018",
+    "fecha": "2026-02-25",
+    "area": "Enfermería",
+    "actividad": "Carga de signos vitales",
+    "horas_invertidas": 55.0,
+    "costo_hora": 1200.0,
+    "es_reproceso": false,
+    "descripcion": "Registro de variables clínicas en guardia."
+  }
+]

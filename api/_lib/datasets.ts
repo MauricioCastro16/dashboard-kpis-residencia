@@ -123,6 +123,21 @@ const datasetConfigs = {
       { key: 'descripcion', db: 'descripcion', type: 'text' },
     ],
   },
+  reprocesos_informacion: {
+    table: 'reprocesos_informacion',
+    idKey: 'id',
+    orderBy: 'fecha DESC, id DESC',
+    columns: [
+      { key: 'id', db: 'id', type: 'text' },
+      { key: 'fecha', db: 'fecha', type: 'date' },
+      { key: 'area', db: 'area', type: 'text' },
+      { key: 'actividad', db: 'actividad', type: 'text' },
+      { key: 'horas_invertidas', db: 'horas_invertidas', type: 'number' },
+      { key: 'costo_hora', db: 'costo_hora', type: 'number' },
+      { key: 'es_reproceso', db: 'es_reproceso', type: 'boolean' },
+      { key: 'descripcion', db: 'descripcion', type: 'text' },
+    ],
+  },
 } satisfies Record<string, DatasetConfig>;
 
 export type DatasetName = keyof typeof datasetConfigs;

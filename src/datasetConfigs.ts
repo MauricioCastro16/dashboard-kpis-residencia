@@ -115,4 +115,20 @@ export const datasetConfigs: DatasetConfig[] = [
       { key: 'descripcion', label: 'Descripción', type: 'text' },
     ],
   },
+  {
+    name: 'reprocesos_informacion',
+    label: 'Reprocesos de información',
+    description: 'Registro de horas invertidas en gestión de datos y corrección de inconsistencias (reprocesos).',
+    idKey: 'id',
+    columns: [
+      { key: 'id', label: 'ID', type: 'text' },
+      { key: 'fecha', label: 'Fecha', type: 'date' },
+      { key: 'area', label: 'Área', type: 'text', options: ['Administración', 'Enfermería', 'Médica', 'Otros'] },
+      { key: 'actividad', label: 'Actividad', type: 'text' },
+      { key: 'horas_invertidas', label: 'Horas', type: 'number' },
+      { key: 'costo_hora', label: 'Costo por Hora', type: 'number' },
+      { key: 'es_reproceso', label: '¿Es Reproceso?', type: 'boolean' },
+      { key: 'descripcion', label: 'Descripción del inconveniente', type: 'text' },
+    ],
+  },
 ];

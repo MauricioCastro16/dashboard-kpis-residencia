@@ -126,7 +126,8 @@ await sql.query(`
     comunicacion_reportes_diarios,
     comunicacion_reuniones_mensuales,
     indicadores_operativos,
-    serie_temporal_kpis
+    serie_temporal_kpis,
+    reprocesos_informacion
   RESTART IDENTITY CASCADE
 `);
 
@@ -137,6 +138,7 @@ const comunicacion = readJson('comunicacion_familiar.json');
 const actividades = readJson('actividades_bienestar.json');
 const kpis = readJson('kpis.json');
 const serieTemporal = readJson('serie_temporal_kpis.json');
+const reprocesosInformacion = readJson('reprocesos_informacion.json');
 
 await insertRows(
   'residentes',
@@ -359,4 +361,29 @@ await insertRows(
   ],
 );
 
-console.log(`Base inicializada: ${residentes.length} residentes, ${registrosClinicos.length} registros clinicos.`);
+await insertRows(
+  'reprocesos_informacion',
+  [
+    { name: 'id' },
+    { name: 'fecha' },
+    { name: 'area' },
+    { name: 'actividad' },
+    { name: 'horas_invertidas' },
+    { name: 'costo_hora' },
+    { name: 'es_reproceso' },
+    { name: 'descripcion' },
+  ],
+  reprocesosInformacion,
+  (item) => [
+    item.id,
+    item.fecha,
+    item.area,
+    item.actividad,
+    item.horas_invertidas,
+    item.costo_hora,
+    item.es_reproceso,
+    item.descripcion,
+  ],
+);
+
+console.log(`Base inicializada: ${residentes.length} residentes, ${registrosClinicos.length} registros clinicos, ${reprocesosInformacion.length} registros de reprocesos.`);

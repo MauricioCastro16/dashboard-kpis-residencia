@@ -201,6 +201,8 @@ export async function getDashboardData(filters: DashboardFilters = {}) {
     clinicalPeriodRows,
     admissionPeriodRows,
     reportPeriodRows,
+    reprocesoPeriodRows,
+    filteredReprocesoRows,
   ] = await Promise.all([
     queryRows(`SELECT COUNT(*) AS total, AVG(edad) AS edad_promedio, AVG(dias_internado) AS dias_promedio FROM residentes ${residentFilter.clause}`, residentFilter.params),
     queryRows(`SELECT grupo, descripcion_grupo, COUNT(*) AS cantidad FROM residentes ${residentFilter.clause} GROUP BY grupo, descripcion_grupo ORDER BY grupo`, residentFilter.params),
@@ -293,6 +295,28 @@ export async function getDashboardData(filters: DashboardFilters = {}) {
       WHERE fecha >= bounds.max_fecha - INTERVAL '59 days'
       GROUP BY periodo
     `),
+    queryRows(`
+      WITH bounds AS (
+        SELECT COALESCE(MAX(fecha), CURRENT_DATE)::date AS max_fecha FROM reprocesos_informacion
+      )
+      SELECT
+        CASE
+          WHEN fecha >= bounds.max_fecha - INTERVAL '89 days' THEN 'actual'
+          WHEN fecha >= bounds.max_fecha - INTERVAL '179 days' AND fecha < bounds.max_fecha - INTERVAL '89 days' THEN 'previo'
+        END AS periodo,
+        COALESCE(SUM(CASE WHEN es_reproceso THEN horas_invertidas * costo_hora ELSE 0 END), 0) AS costo_errores,
+        COALESCE(SUM(horas_invertidas * costo_hora), 0) AS costo_total
+      FROM reprocesos_informacion, bounds
+      WHERE fecha >= bounds.max_fecha - INTERVAL '179 days'
+      GROUP BY periodo
+    `),
+    queryRows(`
+      SELECT 
+        COALESCE(SUM(CASE WHEN es_reproceso THEN horas_invertidas * costo_hora ELSE 0 END), 0) AS costo_errores,
+        COALESCE(SUM(horas_invertidas * costo_hora), 0) AS costo_total
+      FROM reprocesos_informacion
+      ${dateFilter('fecha', filters).clause}
+    `, dateFilter('fecha', filters).params),
   ]);
 
   const residentSummary = residentRows[0] ?? {};
@@ -381,6 +405,32 @@ export async function getDashboardData(filters: DashboardFilters = {}) {
     );
     return totals.total ? percent(totals.positive, totals.total) : undefined;
   };
+
+  const periodReprocesos = new Map((reprocesoPeriodRows ?? []).map((row) => [String(row.periodo), row]));
+  const actualReproceso = periodReprocesos.get('actual') ?? {};
+  const previousReproceso = periodReprocesos.get('previo') ?? {};
+
+  const actualReprocesoCost = toNumber(actualReproceso.costo_total);
+  const actualReprocesoErrors = toNumber(actualReproceso.costo_errores);
+  const calculatedCostoReprocesosPct = actualReprocesoCost > 0
+    ? round((actualReprocesoErrors / actualReprocesoCost) * 100, 1)
+    : getIndicator(indicators, 'costo_reprocesos_informacion_pct');
+
+  const previousReprocesoCost = toNumber(previousReproceso.costo_total);
+  const previousReprocesoErrors = toNumber(previousReproceso.costo_errores);
+  const calculatedCostoReprocesosPrevPct = previousReprocesoCost > 0
+    ? round((previousReprocesoErrors / previousReprocesoCost) * 100, 1)
+    : getIndicator(indicators, 'costo_reprocesos_informacion_previo_pct');
+
+  const filteredReprocesoResult = filteredReprocesoRows[0] ?? {};
+  const filteredReprocesoCost = toNumber(filteredReprocesoResult.costo_total);
+  const filteredReprocesoErrors = toNumber(filteredReprocesoResult.costo_errores);
+  const currentFilteredPct = filteredReprocesoCost > 0
+    ? round((filteredReprocesoErrors / filteredReprocesoCost) * 100, 1)
+    : getIndicator(indicators, 'costo_reprocesos_informacion_pct');
+
+  const finalCostoReprocesosPct = hasActiveFilters ? currentFilteredPct : calculatedCostoReprocesosPct;
+  const finalCostoReprocesosPrevPct = calculatedCostoReprocesosPrevPct;
 
   const previousValues = {
     completitud_registros_pct: hasActiveFilters
@@ -529,8 +579,8 @@ export async function getDashboardData(filters: DashboardFilters = {}) {
       derivacionesEme: toNumber(clinical.derivaciones),
       completitudVgiPct: percent(completedVgi, acceptedAdmissions),
       asistenciaReunionesPct: round(toNumber(meetings.asistencia_promedio)),
-      costoReprocesosInformacionPct: getIndicator(indicators, 'costo_reprocesos_informacion_pct'),
-      costoReprocesosInformacionPrevPct: getIndicator(indicators, 'costo_reprocesos_informacion_previo_pct'),
+      costoReprocesosInformacionPct: finalCostoReprocesosPct,
+      costoReprocesosInformacionPrevPct: finalCostoReprocesosPrevPct,
       satisfaccionFamiliaresPct: getIndicator(indicators, 'satisfaccion_familiares_pct'),
       satisfaccionFamiliaresPrevPct: getIndicator(indicators, 'satisfaccion_familiares_previo_pct'),
       satisfaccionUsuarioInternoPct: getIndicator(indicators, 'satisfaccion_usuario_interno_pct'),

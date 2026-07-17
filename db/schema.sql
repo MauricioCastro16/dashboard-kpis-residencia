@@ -84,3 +84,17 @@ CREATE INDEX IF NOT EXISTS idx_registros_clinicos_fecha ON registros_clinicos(fe
 CREATE INDEX IF NOT EXISTS idx_registros_clinicos_residente ON registros_clinicos(residente_id);
 CREATE INDEX IF NOT EXISTS idx_admisiones_fecha_consulta ON admisiones(fecha_consulta);
 CREATE INDEX IF NOT EXISTS idx_actividades_fecha ON actividades_bienestar(fecha);
+
+CREATE TABLE IF NOT EXISTS reprocesos_informacion (
+  id TEXT PRIMARY KEY,
+  fecha DATE NOT NULL,
+  area TEXT NOT NULL CHECK (area IN ('Administración', 'Enfermería', 'Médica', 'Otros')),
+  actividad TEXT NOT NULL,
+  horas_invertidas NUMERIC(5, 2) NOT NULL CHECK (horas_invertidas > 0),
+  costo_hora NUMERIC(10, 2) NOT NULL CHECK (costo_hora > 0),
+  es_reproceso BOOLEAN NOT NULL DEFAULT false,
+  descripcion TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_reprocesos_fecha ON reprocesos_informacion(fecha);
+
